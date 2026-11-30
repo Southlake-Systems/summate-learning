@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ChevronDown, Mail } from "lucide-react";
 import { contactTopics } from "@/lib/pageContent";
 import { site } from "@/lib/siteContent";
+import { trackGA, trackMeta } from "@/lib/analytics";
 
 /**
  * No backend yet: submitting opens the visitor's email app with the message
@@ -34,6 +35,8 @@ export default function ContactForm({ defaultTopic = "course" }: { defaultTopic?
       .filter((line, i) => i < 3 || line)
       .join("\n");
 
+    trackGA("generate_lead", { form: "contact", topic: selected });
+    trackMeta("Contact", { content_category: selected });
     window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setOpened(true);
   }
