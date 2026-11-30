@@ -13,6 +13,7 @@ import {
   Sparkles,
   User,
 } from "lucide-react";
+import { trackGA, trackMeta } from "@/lib/analytics";
 
 export default function ApplyForm() {
   const [agreed, setAgreed] = useState(false);
@@ -26,6 +27,8 @@ export default function ApplyForm() {
     setTimeout(() => {
       setLoading(false);
       setSubmitted(true);
+      trackGA("generate_lead", { form: "apply" });
+      trackMeta("SubmitApplication");
     }, 600);
   };
 

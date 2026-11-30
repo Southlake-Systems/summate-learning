@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import "./globals.css";
 import "./components.css";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Analytics } from "@/components/analytics/Analytics";
 import { SITE_URL } from "@/lib/seo";
 import { site } from "@/lib/siteContent";
 
@@ -110,6 +111,7 @@ export default function RootLayout({
         <JsonLd data={organizationSchema} />
         <JsonLd data={websiteSchema} />
         {children}
+        <Analytics />
       </body>
     </html>
   );
