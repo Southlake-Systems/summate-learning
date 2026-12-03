@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: "%s | Summate Learning",
   },
   description:
-    "A 12-week live online full-stack developer course from Kochi, Kerala. Build one real project, learn engineering workflows, and use AI as a tool without handing over the thinking.",
+    "A 12-week live online and in-person full-stack developer course from Kochi, Kerala. Build one real project, learn engineering workflows, and use AI as a tool without handing over the thinking.",
   applicationName: "Summate Learning",
   authors: [{ name: site.legalName, url: SITE_URL }],
   creator: site.legalName,
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     title: "Summate Learning — AI-Augmented Full-Stack Developer Course",
     description:
-      "A 12-week live online full-stack developer course from Kochi, Kerala. Build one real project, learn engineering workflows, and use AI as a tool without handing over the thinking.",
+      "A 12-week live online and in-person full-stack developer course from Kochi, Kerala. Build one real project, learn engineering workflows, and use AI as a tool without handing over the thinking.",
     images: [
       {
         url: "/opengraph-image",
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Summate Learning — AI-Augmented Full-Stack Developer Course",
     description:
-      "A 12-week live online full-stack developer course from Kochi, Kerala. Build one real project, learn engineering workflows, and use AI as a tool without handing over the thinking.",
+      "A 12-week live online and in-person full-stack developer course from Kochi, Kerala. Build one real project, learn engineering workflows, and use AI as a tool without handing over the thinking.",
     images: ["/opengraph-image"],
   },
 };

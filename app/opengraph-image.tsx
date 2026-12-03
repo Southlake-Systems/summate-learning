@@ -36,7 +36,7 @@ export default function OpengraphImage() {
             AI-Augmented Full-Stack Developer Course
           </div>
           <div style={{ fontSize: 30, opacity: 0.9 }}>
-            12 weeks · Live online · Batch 1, January 2027
+            12 weeks · Online & offline · Batch 1, January 2027
           </div>
         </div>
       </div>

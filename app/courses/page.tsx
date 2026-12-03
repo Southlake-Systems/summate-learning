@@ -7,9 +7,9 @@ import { APPLY_URL, community } from "@/lib/siteContent";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Live Online Full-Stack & AI Courses",
+  title: "Full-Stack & AI Courses, Online & Offline",
   description:
-    "Live online courses from Summate Learning in Kochi, Kerala, starting with the AI-Augmented Full-Stack Developer Course in January 2027. 12 weeks, one real project, mentor-led reviews.",
+    "Online and offline courses from Summate Learning in Kochi, Kerala, starting with the AI-Augmented Full-Stack Developer Course in January 2027. 12 weeks, one real project, mentor-led reviews.",
   path: "/courses",
 });
 

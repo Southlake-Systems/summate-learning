@@ -220,7 +220,7 @@ export function Hero() {
 
                 {[
                   {
-                    label: "Live Online",
+                    label: "Online & Offline",
                     icon: "Users",
                     color: "#1C5E6E",
                     bg: "#E6F3EC",
@@ -3448,7 +3448,7 @@ export function EnquirySection({ children }: { children: React.ReactNode }) {
             </p>
 
             <div className="mt-8 space-y-3 text-xs font-medium text-slate-600">
-              <p>• Live online across Kerala, Tamil Nadu, Karnataka, Telangana & AP</p>
+              <p>• Live online and in person across Kerala, Tamil Nadu, Karnataka, Telangana & AP</p>
               <p>• Designed for early-career developers & career-switchers</p>
               <p>• Cohort 1 commences January 2027</p>
             </div>

@@ -16,7 +16,7 @@ export const CIRCLE_FORM_URL =
 
 export const site = {
   name: "Summate Learning",
-  tagline: "Founding Program: AI-Augmented Full-Stack Developer Course Live Online January 2027",
+  tagline: "Founding Program: AI-Augmented Full-Stack Developer Course Online & Offline January 2027",
   legalName: "Summate Learning LLP",
   email: "hello@summatelearning.com",
   /** Job applications go to their own inbox so they never sit in the general queue. */
@@ -78,7 +78,7 @@ export const nav: {
 export const banners = {
   announcement: {
     enabled: true,
-    text: "Founding Program: AI-Augmented Full-Stack Developer Course Live Online January 2027",
+    text: "Founding Program: AI-Augmented Full-Stack Developer Course Online & Offline January 2027",
     cta: "Apply now",
     href: APPLY_URL,
   },
@@ -113,13 +113,13 @@ export const banners = {
  * HERO (Section 3)
  * ------------------------------------------------------------------ */
 export const hero = {
-  eyebrow: "Summate Learning · Founding Batch · Live Online · January 2027",
+  eyebrow: "Summate Learning · Founding Batch · Online & Offline · January 2027",
   headline: "You are more than what you already know",
   body: [
     "You've finished a degree, picked up a few skills, watched a few tutorials and still find yourself wondering, “Am I actually ready?”",
     "Learning has this interesting way of taking off when you throw the right combination of things at it. A lesson turns into a skill, a skill turns into confidence, confidence turns into an opportunity, and a single opportunity is sometimes all it takes to veer off on an entirely different path.",
     "Summate Learning is for that next thing.",
-    "We are kicking off with our founding program AI-Augmented Full-Stack Developer which is a 12-week, live online programme built around immersive, application-driven learning, and the judicious use of AI.",
+    "We are kicking off with our founding program AI-Augmented Full-Stack Developer which is a 12-week, live online and in-person programme built around immersive, application-driven learning, and the judicious use of AI.",
   ],
   primaryCta: { label: "Apply for Batch 1", href: APPLY_URL },
   secondaryCta: { label: "Meet the team", href: "/leadership" },
@@ -130,7 +130,7 @@ export const hero = {
     "AI used as a tool, without handing over the thinking",
     "Mock interviews and interview readiness",
   ],
-  meta: { value: "12 weeks", label: "Live Online · January 2027" },
+  meta: { value: "12 weeks", label: "Online & Offline · January 2027" },
 };
 
 /* ------------------------------------------------------------------ *
@@ -145,7 +145,7 @@ export const partners = {
 export const stats = {
   placeholder: true,
   items: [
-    { value: 12, suffix: "", label: "Weeks, live online" },
+    { value: 12, suffix: "", label: "Weeks, online & offline" },
     { value: 1, suffix: "", label: "Founding cohort" },
     { value: 100, suffix: "%", label: "Live sessions, not recordings" },
     { value: 1, suffix: "", label: "Substantial capstone project" },
@@ -246,14 +246,14 @@ export const founders = {
  * ------------------------------------------------------------------ */
 export const program = {
   eyebrow: "Founding Program",
-  badges: ["AI-Augmented", "Full-Stack", "Live Online"],
+  badges: ["AI-Augmented", "Full-Stack", "Online & Offline"],
   title: "AI-Augmented Full-Stack Developer Course",
-  subtitle: "A 12-week live online program designed to turn learning into practical, demonstrable ability.",
+  subtitle: "A 12-week live online and in-person program designed to turn learning into practical, demonstrable ability.",
   description:
     "Learn the foundations of full-stack development, build a real project, practise engineering workflows and learn to use AI as a tool without handing over the thinking. The goal is not simply to finish a course. It is to leave with work you understand, skills you can explain and experience you can take into your next opportunity.",
   meta: [
     { label: "Duration", value: "12 Weeks" },
-    { label: "Format", value: "Live Online" },
+    { label: "Format", value: "Online & Offline" },
     { label: "Cohort", value: "January 2027" },
   ],
   comingSoon: [
@@ -391,7 +391,7 @@ export const steps = [
     step: "02",
     icon: "Video",
     title: "Learn Where You Are",
-    body: "Join live online sessions without the commute. Keep learning alongside your existing routine.",
+    body: "Join live online sessions or learn in person. Keep learning alongside your existing routine.",
   },
   {
     step: "03",
@@ -493,8 +493,8 @@ export const faqs = [
     a: "No. Summate Learning is being built as a broader educational institution. We are starting with one live program: the AI-Augmented Full-Stack Developer Course, with more learning pathways planned as the institution grows.",
   },
   {
-    q: "Is the course fully online?",
-    a: "Yes. Batch 1 is fully live online, making the program accessible to learners across Kerala, Tamil Nadu, Karnataka, Telangana and Andhra Pradesh.",
+    q: "Is the course online or offline?",
+    a: "Both. Batch 1 is available live online and in person, making the program accessible to learners across Kerala, Tamil Nadu, Karnataka, Telangana and Andhra Pradesh, as well as those who prefer to attend in Kochi.",
   },
   {
     q: "Do I need prior coding experience?",
@@ -502,7 +502,7 @@ export const faqs = [
   },
   {
     q: "Can working professionals join?",
-    a: "Yes. The live online format is designed to make the program accessible to working professionals as well as fresh graduates.",
+    a: "Yes. The online and offline format is designed to make the program accessible to working professionals as well as fresh graduates.",
   },
   {
     q: "Who teaches the classes?",
@@ -532,7 +532,7 @@ export const finalCta = {
  * ------------------------------------------------------------------ */
 export const footer = {
   brand: "Summate Learning",
-  foundingNote: "Founding Program: AI-Augmented Full-Stack Developer Course · Live Online January 2027",
+  foundingNote: "Founding Program: AI-Augmented Full-Stack Developer Course · Online & Offline January 2027",
   copyright: "© 2026 Summate Learning. All rights reserved.",
   columns: [
     {

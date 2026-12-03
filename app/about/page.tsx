@@ -149,7 +149,7 @@ export default function AboutPage() {
 
       <CtaBand
         title="Batch 1 is where Summate begins."
-        body="Live online from January 2027. Seats in the founding cohort are limited."
+        body="Live online and in person from January 2027. Seats in the founding cohort are limited."
         primary={{ label: "Apply for Batch 1", href: APPLY_URL }}
         secondary={{ label: "Talk to us", href: "/contact" }}
       />

@@ -1,7 +1,7 @@
 # Summate Learning — Website
 
 Marketing site for Summate Learning's founding program, the **AI-Augmented Full-Stack
-Developer Course** (12-week, live online, Batch 1 — September 2026).
+Developer Course** (12-week, live online and in person, Batch 1 — September 2026).
 
 Built with **Next.js 14 (App Router) + TypeScript**. Styling uses the tokens and type
 scale from the *Summate Learning Design System* (`app/globals.css`), with component

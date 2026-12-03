@@ -44,7 +44,7 @@ Add near the top (after the hero, before the philosophy section):
 - **“At a glance” block (6 facts):**
   - Founded / based: Kochi, Kerala (Palarivattom, Ernakulam)
   - Founding program: AI-Augmented Full-Stack Developer Course
-  - Format: live online, 12 weeks
+  - Format: live online and in person, 12 weeks
   - Batch 1: January 2027
   - Who it is for: graduates, early-career learners, career changers, working professionals
   - Fee: link to `/fees` (publish the number, or state the policy)
@@ -145,7 +145,7 @@ Word target: 1,000–1,200.
 ### Required sections
 
 1. **H1:** Full-Stack Developer Course in Kochi
-2. **Local intro (80–120 words):** live online, taught from/based in Kochi, who it suits in Kochi and Ernakulam.
+2. **Local intro (80–120 words):** live online and in person, taught from/based in Kochi, who it suits in Kochi and Ernakulam.
 3. **Why study from Kochi:** reference real local context — the Kochi/Infopark tech market, local hiring companies, commute/working-professional schedules. Every claim must be sourced or removed.
 4. **Cohort schedule for IST:** session times that suit working professionals in Kerala.
 5. **Where we are:** address, map embed, “book a visit” CTA.

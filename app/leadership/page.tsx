@@ -213,7 +213,7 @@ export default function LeadershipPage() {
 
       <CtaBand
         title="Learn from people who have built real things."
-        body="Our first program, the AI-Augmented Full-Stack Developer course, starts online in January 2027."
+        body="Our first program, the AI-Augmented Full-Stack Developer course, starts online and in person in January 2027."
         primary={{ label: "Apply for Batch 1", href: APPLY_URL }}
         secondary={{ label: "Careers at Summate", href: "/careers" }}
       />

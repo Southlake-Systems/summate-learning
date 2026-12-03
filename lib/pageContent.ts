@@ -33,7 +33,7 @@ export const courses: Course[] = [
     tagline:
       "Build real applications end to end, and learn to use AI as a tool without handing over the thinking.",
     duration: "12 weeks",
-    format: "Live online",
+    format: "Online & offline",
     status: "open",
     skills: ["Next.js", "TypeScript", "Python", "APIs", "Testing", "AI workflows"],
     accent: "#1C5E6E",
@@ -531,7 +531,7 @@ export const careers = {
       summary:
         "Teach the AI-Augmented Full-Stack Developer program: live sessions, real projects and honest code review, for students who need to walk out employable.",
       responsibilities: [
-        "Teach live online sessions across the technical curriculum.",
+        "Teach live online and in-person sessions across the technical curriculum.",
         "Design project briefs and exercises that mirror real engineering work.",
         "Review student code and give feedback on correctness, security and maintainability.",
         "Mentor learners from their first commit to portfolio-ready projects.",
@@ -698,7 +698,7 @@ export const faqGroups = [
       },
       {
         q: "Where is Summate based?",
-        a: "Summate Learning LLP is based in Palarivattom, Ernakulam, Kerala. Our programs are live online, so you can join from anywhere.",
+        a: "Summate Learning LLP is based in Palarivattom, Ernakulam, Kerala. Our programs are live online, and the full-stack course is also available in person.",
       },
     ],
   },
@@ -706,8 +706,8 @@ export const faqGroups = [
     title: "The course",
     items: [
       {
-        q: "Is the course fully online?",
-        a: "Yes. Batch 1 is fully live online, making the program accessible to learners across Kerala, Tamil Nadu, Karnataka, Telangana and Andhra Pradesh.",
+        q: "Is the course online or offline?",
+        a: "Both. Batch 1 is available live online and in person, making the program accessible to learners across Kerala, Tamil Nadu, Karnataka, Telangana and Andhra Pradesh, as well as those who prefer to attend in Kochi.",
       },
       {
         q: "When does Batch 1 start?",
@@ -723,7 +723,7 @@ export const faqGroups = [
       },
       {
         q: "Can working professionals join?",
-        a: "Yes. The live online format is designed to make the program accessible to working professionals as well as fresh graduates.",
+        a: "Yes. The online and offline format is designed to make the program accessible to working professionals as well as fresh graduates.",
       },
       {
         q: "Who teaches the classes?",

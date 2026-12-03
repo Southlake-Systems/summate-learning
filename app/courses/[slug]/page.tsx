@@ -24,7 +24,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   return pageMeta({
     title: `${course.title} Course`,
     description:
-      "Live online from Kochi, Kerala: build one real project over 12 weeks, practise Git, testing and deployment, and use AI as a tool without handing over the thinking. Batch 1 starts January 2027.",
+      "Live online and in person from Kochi, Kerala: build one real project over 12 weeks, practise Git, testing and deployment, and use AI as a tool without handing over the thinking. Batch 1 starts January 2027.",
     path: `/courses/${course.slug}`,
   });
 }
@@ -51,10 +51,19 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
     hasCourseInstance: [
       {
         "@type": "CourseInstance",
-        courseMode: "online",
+        courseMode: "blended",
         location: {
-          "@type": "VirtualLocation",
-          url: `${SITE_URL}/courses/${course.slug}`,
+          "@type": "Place",
+          name: "Summate Learning, Kochi",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress:
+              "43/1574, Suite No. 053, Calm Workspaces, Kochappilly Road, Palarivattom",
+            addressLocality: "Ernakulam",
+            addressRegion: "Kerala",
+            postalCode: "682025",
+            addressCountry: "IN",
+          },
         },
       },
     ],
