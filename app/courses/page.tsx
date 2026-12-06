@@ -2,36 +2,47 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Bell } from "lucide-react";
 import { PageShell, PageHero, Section, Split, H2, CtaBand, ButtonLink } from "@/components/site/Page";
+import CourseJumpNav from "@/components/site/CourseJumpNav";
 import { courses } from "@/lib/pageContent";
 import { APPLY_URL, community } from "@/lib/siteContent";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Full-Stack, DevOps & AI Courses, Online & Offline",
+  title: "Forward Deployed Engineer, Full-Stack & DevOps Courses",
   description:
-    "Online and offline courses from Summate Learning in Kochi, Kerala: Full-Stack Developer, DevOps Engineer and the Forward Deployed Engineer program, starting January 2027.",
+    "Online and offline courses from Summate Learning in Kochi, Kerala. Start with the flagship Forward Deployed Engineer program, or take the Full-Stack Developer or DevOps Engineer course on its own. Batch 1 starts January 2027.",
   path: "/courses",
 });
 
 export default function CoursesPage() {
   const featured =
-    courses.find((c) => c.slug === "ai-augmented-full-stack-developer") ??
+    courses.find((c) => c.flagship) ??
+    courses.find((c) => c.slug === "ai-augmented-forward-deployed-engineer") ??
     courses.find((c) => c.status === "open") ??
     courses[0];
   const enrolling = courses.filter((c) => c.status === "open" && c.slug !== featured.slug);
   const upcoming = courses.filter((c) => c.status !== "open");
+  const jumpItems = [featured, ...enrolling, ...upcoming].map((c) => ({
+    id: `course-${c.slug}`,
+    label: c.shortTitle ?? c.title,
+  }));
 
   return (
     <PageShell>
       <PageHero
         crumbs={[{ label: "Courses" }]}
         title="Courses built around what you'll do next."
-        lede="Every Summate course pairs live teaching with practice, projects and feedback, so what you learn turns into something you can use. Start with one course, or take the full Forward Deployed Engineer program."
+        lede="Every Summate course pairs live teaching with practice, projects and feedback, so what you learn turns into something you can use. Start with our flagship Forward Deployed Engineer program, or take a single course on its own."
       />
+
+      <CourseJumpNav items={jumpItems} applyHref={APPLY_URL} label="Courses" />
 
       {/* Featured course */}
       <Section>
-        <article className="relative isolate overflow-hidden rounded-[32px] bg-[#0F2A31] text-white">
+        <article
+          id={`course-${featured.slug}`}
+          className="relative isolate scroll-mt-[128px] overflow-hidden rounded-[32px] bg-[#0F2A31] text-white"
+        >
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 -z-10"
@@ -44,7 +55,7 @@ export default function CoursesPage() {
             <div>
               <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-[13px] font-semibold text-white ring-1 ring-inset ring-white/15">
                 <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#9FDEAF]" />
-                Now enrolling for Batch 1
+                Flagship program · Now enrolling for Batch 1
               </p>
               <h2 className="mt-6 max-w-[16ch] font-display text-[36px] font-bold leading-[1.04] tracking-[-0.035em] sm:text-[52px]">
                 {featured.title}
@@ -102,7 +113,8 @@ export default function CoursesPage() {
               {enrolling.map((c) => (
                 <li
                   key={c.slug}
-                  className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 pl-9 sm:p-8 sm:pl-10"
+                  id={`course-${c.slug}`}
+                  className="relative scroll-mt-[128px] overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 pl-9 sm:p-8 sm:pl-10"
                 >
                   <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1.5" style={{ background: c.accent }} />
                   <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
@@ -121,13 +133,21 @@ export default function CoursesPage() {
                         </li>
                       ))}
                     </ul>
-                    <Link
-                      href={`/courses/${c.slug}`}
-                      className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#1C5E6E] hover:text-[#14454F]"
-                    >
-                      View the course
-                      <ArrowUpRight size={15} aria-hidden="true" />
-                    </Link>
+                    <div className="ml-auto flex flex-wrap items-center gap-3">
+                      <Link
+                        href={`/courses/${c.slug}`}
+                        className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#1C5E6E] hover:text-[#14454F]"
+                      >
+                        View the course
+                        <ArrowUpRight size={15} aria-hidden="true" />
+                      </Link>
+                      <Link
+                        href={APPLY_URL}
+                        className="inline-flex min-h-11 items-center rounded-full bg-[#F2A93B] px-4 text-sm font-bold text-[#0F2A31] transition-colors hover:bg-[#D98A1F]"
+                      >
+                        Apply now
+                      </Link>
+                    </div>
                   </div>
                 </li>
               ))}
@@ -147,7 +167,8 @@ export default function CoursesPage() {
               {upcoming.map((c) => (
                 <li
                   key={c.slug}
-                  className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 pl-9 sm:p-8 sm:pl-10"
+                  id={`course-${c.slug}`}
+                  className="relative scroll-mt-[128px] overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 pl-9 sm:p-8 sm:pl-10"
                 >
                   <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1.5" style={{ background: c.accent }} />
                   <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">

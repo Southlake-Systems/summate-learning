@@ -52,7 +52,7 @@
   --su-danger-soft: rgba(192, 57, 43, 0.12);
 
   /* Typography */
-  --su-font-display: var(--font-display), 'Figtree', -apple-system, sans-serif;
+  --su-font-display: var(--font-display), var(--font-body), -apple-system, sans-serif;
   --su-font-body: var(--font-body), -apple-system, sans-serif;
   --su-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -111,6 +111,10 @@ a:hover { color: var(--su-primary-active); }
 
 img { max-width: 100%; display: block; }
 
+/* Horizontal course/menu rails: keep the swipe affordance, hide the bar. */
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+
 /* ---- Typography Scale ---- */
 .su-text-display-mega { font-family: var(--su-font-display); font-size: 76px; font-weight: 700; line-height: 1.05; letter-spacing: -1.5px; }
 .su-text-display-xl { font-family: var(--su-font-display); font-size: 60px; font-weight: 700; line-height: 1.08; letter-spacing: -1.2px; }
@@ -128,7 +132,7 @@ img { max-width: 100%; display: block; }
 .su-text-number { font-family: var(--su-font-mono); font-size: 16px; font-weight: 600; line-height: 1.4; }
 
 h1, h2, h3, p { margin: 0; text-wrap: pretty; }
-h1, h2, h3 { text-wrap: balance; font-weight: 700; font-family: var(--su-font-display); }
+h1, h2, h3, h4 { text-wrap: balance; font-weight: 700; font-family: var(--su-font-display); }
 
 /* ---- Layout Helpers ---- */
 .su-wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }

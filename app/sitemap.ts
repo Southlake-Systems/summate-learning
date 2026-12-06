@@ -38,7 +38,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         url: `${SITE_URL}/courses/${course.slug}`,
         lastModified: now,
         changeFrequency: "weekly" as const,
-        priority: 0.9,
+        priority: course.flagship ? 1 : 0.9,
       })),
     ...careers.openings.map((role) => ({
       url: `${SITE_URL}/careers/${role.slug}`,

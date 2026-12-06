@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 const links = [
-  { label: "The full-stack course", href: "/courses/ai-augmented-full-stack-developer" },
+  { label: "The FDE program", href: "/courses/ai-augmented-forward-deployed-engineer" },
   { label: "All courses", href: "/courses" },
   { label: "FAQ", href: "/faq" },
   { label: "Contact us", href: "/contact" },

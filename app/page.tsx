@@ -3,9 +3,9 @@ import HomeView from "@/components/home/HomeView";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Summate Learning — AI-Augmented Full-Stack Developer Course",
+  title: "Summate Learning — AI-Augmented Forward Deployed Engineer Program",
   description:
-    "A 12-week live online and in-person full-stack developer course from Kochi, Kerala. Build one real project, practise Git, testing and deployment, and use AI as a tool — not a crutch. Batch 1 starts January 2027.",
+    "Summate's flagship 24-week Forward Deployed Engineer program, live online and in person from Kochi, Kerala: full-stack, DevOps, applied AI and client delivery. Full-Stack and DevOps courses also available on their own. Batch 1 starts January 2027.",
   path: "/",
 });
 

@@ -22,11 +22,11 @@ const body = Figtree({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Summate Learning — AI-Augmented Full-Stack Developer Course",
+    default: "Summate Learning — AI-Augmented Forward Deployed Engineer Program",
     template: "%s | Summate Learning",
   },
   description:
-    "A 12-week live online and in-person full-stack developer course from Kochi, Kerala. Build one real project, learn engineering workflows, and use AI as a tool without handing over the thinking.",
+    "Summate's flagship 24-week Forward Deployed Engineer program, live online and in person from Kochi, Kerala. Build, ship and run real software and AI for real businesses. Full-Stack and DevOps courses also available on their own.",
   applicationName: "Summate Learning",
   authors: [{ name: site.legalName, url: SITE_URL }],
   creator: site.legalName,
@@ -48,23 +48,23 @@ export const metadata: Metadata = {
     url: "/",
     siteName: "Summate Learning",
     locale: "en_IN",
-    title: "Summate Learning — AI-Augmented Full-Stack Developer Course",
+    title: "Summate Learning — AI-Augmented Forward Deployed Engineer Program",
     description:
-      "A 12-week live online and in-person full-stack developer course from Kochi, Kerala. Build one real project, learn engineering workflows, and use AI as a tool without handing over the thinking.",
+      "Summate's flagship 24-week Forward Deployed Engineer program, live online and in person from Kochi, Kerala. Build, ship and run real software and AI for real businesses. Full-Stack and DevOps courses also available on their own.",
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Summate Learning — AI-Augmented Full-Stack Developer Course",
+        alt: "Summate Learning — AI-Augmented Forward Deployed Engineer Program",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Summate Learning — AI-Augmented Full-Stack Developer Course",
+    title: "Summate Learning — AI-Augmented Forward Deployed Engineer Program",
     description:
-      "A 12-week live online and in-person full-stack developer course from Kochi, Kerala. Build one real project, learn engineering workflows, and use AI as a tool without handing over the thinking.",
+      "Summate's flagship 24-week Forward Deployed Engineer program, live online and in person from Kochi, Kerala. Build, ship and run real software and AI for real businesses.",
     images: ["/opengraph-image"],
   },
 };

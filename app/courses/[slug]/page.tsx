@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 import { PageShell, PageHero, Section, Split, H2, CtaBand, ButtonLink } from "@/components/site/Page";
+import CourseJumpNav from "@/components/site/CourseJumpNav";
 import { courses } from "@/lib/pageContent";
 import { courseDetails } from "@/lib/courseDetails";
 import { APPLY_URL, batchBenefits } from "@/lib/siteContent";
@@ -97,11 +98,33 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
           </div>
         }
       >
-        <p className="text-[15px] font-semibold text-[#1C5E6E]">{detail.alt}</p>
+        <div className="flex flex-wrap items-center gap-3">
+          {course.flagship && (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2A93B] px-3 py-1 text-[12px] font-bold uppercase tracking-[0.06em] text-[#0F2A31]">
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#0F2A31]" />
+              Flagship program
+            </span>
+          )}
+          <p className="text-[15px] font-semibold text-[#1C5E6E]">{detail.alt}</p>
+        </div>
       </PageHero>
 
+      <CourseJumpNav
+        items={[
+          { id: "overview", label: "Overview" },
+          { id: "batches", label: "Batches" },
+          { id: "curriculum", label: "Curriculum" },
+          { id: "week", label: "A typical week" },
+          { id: "tools", label: "Tools" },
+          { id: "how-it-works", label: "How it works" },
+          { id: "faq", label: "FAQ" },
+        ]}
+        applyHref={APPLY_URL}
+        label="On this course"
+      />
+
       {/* Overview */}
-      <Section>
+      <Section id="overview" className="scroll-mt-[128px]">
         <Split title="The course at a glance">
           <p className="max-w-[62ch] text-[19px] leading-[1.65] text-[#0F2A31]">{detail.glance}</p>
           <h3 className="mt-12 font-display text-xl font-bold tracking-[-0.01em] text-[#1C5E6E]">What you&apos;ll leave with</h3>
@@ -119,7 +142,7 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
       </Section>
 
       {/* Batches */}
-      <Section tone="mist">
+      <Section tone="mist" id="batches" className="scroll-mt-[128px]">
         <Split title="Choose your batch" lede={detail.batches.lede}>
           <div className="grid gap-4 sm:grid-cols-2">
             {detail.batches.cards.map((b) => (
@@ -212,7 +235,7 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
       )}
 
       {/* Curriculum */}
-      <Section tone="mist" id="curriculum">
+      <Section tone="mist" id="curriculum" className="scroll-mt-[128px]">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <H2>{detail.phases.title}</H2>
           <p className="text-[14px] text-slate-500">Indicative outline. The final curriculum is confirmed before the batch starts.</p>
@@ -283,7 +306,7 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
       </Section>
 
       {/* Typical week */}
-      <Section>
+      <Section id="week" className="scroll-mt-[128px]">
         <H2>A typical week</H2>
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           {detail.week.map((w) => (
@@ -321,7 +344,7 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
       </Section>
 
       {/* Tools */}
-      <Section>
+      <Section id="tools" className="scroll-mt-[128px]">
         <Split title="Tools you'll use" lede="Indicative stack — the final toolset is confirmed before the batch starts.">
           <ul className="flex flex-wrap gap-3">
             {detail.tools.map((t) => (
@@ -334,7 +357,7 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
       </Section>
 
       {/* How it works */}
-      <Section tone="mist">
+      <Section tone="mist" id="how-it-works" className="scroll-mt-[128px]">
         <H2>How it works</H2>
         <ol className="mt-12 grid gap-10 md:grid-cols-5 md:gap-6">
           {detail.steps.map((s, i) => (
@@ -367,7 +390,7 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
       </Section>
 
       {/* FAQ */}
-      <Section>
+      <Section id="faq" className="scroll-mt-[128px]">
         <Split
           title="Questions about the course"
           lede={

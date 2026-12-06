@@ -143,7 +143,7 @@ export function Hero() {
 
             {/* Heading */}
             <h1
-              className="mt-6 max-w-[650px] text-4xl font-extrabold leading-[1.02] tracking-[-0.045em] text-[#0F2A31] sm:text-5xl lg:text-[60px] xl:text-[66px]"
+              className="mt-6 max-w-[650px] font-display text-4xl font-extrabold leading-[1.02] tracking-[-0.045em] text-[#0F2A31] sm:text-5xl lg:text-[60px] xl:text-[66px]"
             >
               <span className="block" data-reveal="line"><span>You are more than</span></span>
               <span className="block" data-reveal="line"><span>what you already</span></span>
@@ -165,6 +165,17 @@ export function Hero() {
               className="mt-7 max-w-xl text-[15px] leading-7 text-slate-600 sm:text-base lg:text-[17px]"
             >
               {hero.body[0]}
+            </p>
+
+            {/* Flagship focus — the FDE program leads the site */}
+            <p className="mt-4 flex max-w-xl flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-bold text-[#1C5E6E]">
+              <span className="inline-flex items-center gap-1.5">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#F2A93B]" />
+                Flagship program:
+              </span>
+              <span className="font-medium text-slate-500">
+                Forward Deployed Engineer · 24 weeks. Full-Stack and DevOps also available on their own.
+              </span>
             </p>
 
             {/* CTA */}
@@ -195,10 +206,10 @@ export function Hero() {
               </StarBorder>
 
               <Link
-                href="/#programs"
+                href="/courses/ai-augmented-forward-deployed-engineer"
                 className="group inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-3.5 text-sm font-semibold text-[#0F2A31] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1C5E6E]/20 hover:shadow-md"
               >
-                Explore Programs
+                Explore the FDE program
 
                 <Icon
                   name="ArrowUpRight"
@@ -829,8 +840,11 @@ export function TrackCatalog() {
   const tracks = courses.map((course, index) => ({
     ...course,
     number: String(index + 1).padStart(2, "0"),
-    featured: course.status === "open",
   }));
+  // FDE is the flagship: it always leads the shelf, whatever the array order.
+  const primary = tracks.find((track) => track.flagship) ?? tracks[0];
+  const others = tracks.filter((track) => track.slug !== primary.slug);
+  const ordered = [primary, ...others];
   const categories = courses
     .map((course) => course.category)
     .filter((category, index, all) => all.indexOf(category) === index);
@@ -860,7 +874,7 @@ export function TrackCatalog() {
             SECTION HEADER
         ==================================================== */}
 
-        <div className="mb-8">
+        <div className="mb-6">
           <div className="mb-4 flex items-center gap-3">
             <span data-reveal="draw" className="h-px w-10 bg-[#1C5E6E]" />
 
@@ -869,7 +883,7 @@ export function TrackCatalog() {
             </span>
           </div>
 
-          <h2 className="max-w-2xl text-4xl font-extrabold leading-[1.02] tracking-[-0.045em] text-[#1C5E6E] sm:text-5xl lg:text-[56px]">
+          <h2 className="max-w-2xl font-display text-4xl font-extrabold leading-[1.02] tracking-[-0.045em] text-[#1C5E6E] sm:text-5xl lg:text-[56px]">
             <span data-reveal="line">
               <span>
                 Learning that leads
@@ -878,10 +892,50 @@ export function TrackCatalog() {
             </span>
           </h2>
 
-          <p data-reveal="rise" className="mt-5 max-w-xl text-sm leading-7 text-slate-500 sm:text-base">
-            Explore learning paths designed around practical skills,
-            real work and what comes next.
+          <p data-reveal="rise" className="mt-5 max-w-2xl text-sm leading-7 text-slate-500 sm:text-base">
+            Start with our flagship Forward Deployed Engineer program, or take
+            Full-Stack or DevOps on its own. Every path is built around
+            practical skills, real work and what comes next.
           </p>
+        </div>
+
+        {/* ===================================================
+            COURSE JUMP NAV — headings double as scroll links
+        ==================================================== */}
+
+        <div
+          data-reveal="rise"
+          className="mb-5 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white/85 p-2.5 shadow-[0_8px_30px_-18px_rgba(15,42,49,0.2)] backdrop-blur-sm sm:flex-row sm:items-center"
+        >
+          <span className="hidden shrink-0 pl-2 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400 sm:block">
+            Jump to a course
+          </span>
+
+          <nav
+            aria-label="Course sections"
+            className="flex min-w-0 flex-1 flex-wrap items-center gap-1 scrollbar-hide sm:flex-nowrap sm:overflow-x-auto"
+          >
+            {ordered.map((track) => (
+              <a
+                key={track.slug}
+                href={`#program-${track.slug}`}
+                className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold text-slate-600 transition-colors hover:bg-[#F4FAF7] hover:text-[#1C5E6E]"
+              >
+                {track.flagship && (
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#F2A93B]" />
+                )}
+                {track.shortTitle ?? track.title}
+              </a>
+            ))}
+          </nav>
+
+          <Link
+            href={APPLY_URL}
+            className="inline-flex min-h-9 shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#F2A93B] px-4 text-[13px] font-bold text-[#0F2A31] transition-colors hover:bg-[#D98A1F]"
+          >
+            Apply now
+            <Icon name="ArrowUpRight" size={13} strokeWidth={2.4} />
+          </Link>
         </div>
 
         {/* ===================================================
@@ -946,9 +1000,9 @@ export function TrackCatalog() {
           <div className="relative z-10 grid gap-4 lg:grid-cols-[220px_1fr]">
 
             {/* LEFT INTRO */}
-            <div data-reveal="rise" className="flex flex-col justify-center px-2 py-6 lg:px-3">
+            <div data-reveal="rise" className="flex flex-col justify-start px-2 py-6 lg:px-3">
 
-              <p className="text-[26px] font-extrabold leading-[1.08] tracking-[-0.035em] text-white sm:text-3xl">
+              <p className="font-display text-[26px] font-extrabold leading-[1.08] tracking-[-0.035em] text-white sm:text-3xl">
                 Find the path
                 <br />
                 that moves
@@ -962,7 +1016,7 @@ export function TrackCatalog() {
               </p>
 
               <Link
-                href={APPLY_URL}
+                href={`/courses/${primary.slug}`}
                 className="
                   mt-6 inline-flex min-h-11 w-fit items-center gap-2
                   rounded-xl bg-white px-4 py-2.5
@@ -972,7 +1026,7 @@ export function TrackCatalog() {
                   hover:-translate-y-0.5 hover:shadow-lg
                 "
               >
-                Explore programs
+                Explore the FDE program
 
                 <Icon
                   name="ArrowRight"
@@ -983,89 +1037,74 @@ export function TrackCatalog() {
             </div>
 
             {/* PROGRAM CARDS */}
-            <div
-              className="
-                grid gap-3
-                sm:grid-cols-2
-                xl:grid-cols-3
-              "
-              data-reveal-step="140"
-            >
-              {tracks.map((track) => (
-                <SpotlightCard
-                  key={track.slug}
-                  theme="light"
-                  spotlightColor="#9FDEAF"
-                  intensity={0.65}
-                  spotlightSize={280}
-                  softness={0.55}
-                  proximity={120}
-                  className="group p-0 transition-transform duration-300 hover:-translate-y-1"
-                >
-                  <Link
-                    data-reveal="rise"
-                    href={track.featured ? `/courses/${track.slug}` : "/courses"}
-                    className="block h-full overflow-hidden rounded-[inherit]"
-                  >
+            <div className="flex flex-col gap-3">
 
-                  {/* =========================================
-                      VISUAL
-                  ========================================== */}
+              {/* ---------- Flagship card ---------- */}
+              <SpotlightCard
+                id={`program-${primary.slug}`}
+                data-reveal="rise"
+                theme="light"
+                spotlightColor="#F2A93B"
+                intensity={0.6}
+                spotlightSize={340}
+                softness={0.55}
+                proximity={140}
+                className="group relative scroll-mt-[128px] p-0 transition-transform duration-300 hover:-translate-y-1"
+              >
+                <div className="grid h-full sm:grid-cols-[210px_minmax(0,1fr)]">
 
+                  {/* Flagship visual */}
                   <div
-                    className="relative h-[145px] overflow-hidden"
-                    style={{
-                      background: track.gradient,
-                    }}
+                    className="relative min-h-[150px] overflow-hidden"
+                    style={{ background: primary.gradient }}
                   >
-
-                    {/* Abstract geometry */}
                     <div className="absolute -right-8 -top-10 h-36 w-36 rounded-full border-[18px] border-white/20 transition-transform duration-700 group-hover:scale-125" />
-
                     <div className="absolute -bottom-10 left-8 h-28 w-28 rotate-12 rounded-[28px] border border-white/25 bg-white/10 backdrop-blur-sm transition-transform duration-700 group-hover:rotate-6 group-hover:scale-110" />
 
                     <div className="absolute left-5 top-5 flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 text-white backdrop-blur-md">
                       <span className="font-mono text-[10px] font-bold">
-                        {track.number}
+                        {primary.number}
                       </span>
                     </div>
 
-                    {/* Decorative lines */}
+                    <span className="absolute right-4 top-4 rounded-full bg-[#0F2A31] px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.1em] text-[#F2A93B]">
+                      Flagship
+                    </span>
+
                     <div className="absolute bottom-5 left-5 flex gap-1">
                       <span className="h-1 w-8 rounded-full bg-white/70" />
                       <span className="h-1 w-3 rounded-full bg-white/35" />
                     </div>
-
-                    {/* Status */}
-                    <span className="absolute right-4 top-4 rounded-full bg-white/90 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.1em] text-[#0F2A31]">
-                      {track.featured ? "Featured" : "Coming Soon"}
-                    </span>
                   </div>
 
-                  {/* =========================================
-                      CONTENT
-                  ========================================== */}
-
-                  <div className="p-5">
+                  {/* Flagship content */}
+                  <div className="flex flex-col p-5 sm:p-6">
 
                     <p
                       className="text-[9px] font-bold uppercase tracking-[0.16em]"
-                      style={{ color: track.accent }}
+                      style={{ color: primary.accent }}
                     >
-                      {track.category}
+                      {primary.category}
                     </p>
 
-                    <h3 className="mt-2 min-h-[52px] text-[17px] font-extrabold leading-[1.15] tracking-[-0.025em] text-[#0F2A31]">
-                      {track.title}
+                    <h3 className="mt-2 text-xl font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0F2A31] sm:text-2xl">
+                      <Link
+                        href={`/courses/${primary.slug}`}
+                        className="after:absolute after:inset-0 after:z-0 after:content-['']"
+                      >
+                        {primary.title}
+                      </Link>
                     </h3>
 
-                    <p className="mt-3 line-clamp-2 text-[11px] leading-5 text-slate-500">
-                      {track.tagline}
+                    <p className="mt-2 max-w-2xl text-[13px] leading-6 text-slate-500">
+                      {primary.tagline}
                     </p>
 
-                    {/* Metadata */}
-                    <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
+                    <p className="mt-2 max-w-2xl text-[12px] leading-5 text-slate-500">
+                      {primary.highlight}
+                    </p>
 
+                    <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-slate-100 pt-4">
                       <div className="flex items-center gap-1.5">
                         <Icon
                           name="Calendar"
@@ -1073,33 +1112,150 @@ export function TrackCatalog() {
                           strokeWidth={1.8}
                           className="text-slate-400"
                         />
-
-                        <span className="text-[10px] font-semibold text-slate-600">
-                          {track.duration}
+                        <span className="text-[11px] font-semibold text-slate-600">
+                          {primary.duration}
                         </span>
                       </div>
 
-                      <span
-                        className="flex h-7 w-7 items-center justify-center rounded-full text-white transition-all duration-300 group-hover:translate-x-1"
-                        style={{ backgroundColor: track.accent }}
+                      <Link
+                        href={APPLY_URL}
+                        className="relative z-10 inline-flex min-h-9 items-center gap-1.5 rounded-full bg-[#F2A93B] px-3.5 text-[11px] font-bold text-[#0F2A31] transition-colors hover:bg-[#D98A1F]"
                       >
-                        <Icon
-                          name="ArrowUpRight"
-                          size={13}
-                          strokeWidth={2}
-                        />
-                      </span>
+                        Apply now
+                        <Icon name="ArrowUpRight" size={12} strokeWidth={2.4} />
+                      </Link>
+
+                      <Link
+                        href={`/courses/${primary.slug}`}
+                        className="relative z-10 inline-flex min-h-9 items-center gap-1 text-[11px] font-bold text-[#1C5E6E] hover:text-[#14454F]"
+                      >
+                        Explore program
+                        <Icon name="ArrowRight" size={12} strokeWidth={2.2} />
+                      </Link>
                     </div>
                   </div>
+                </div>
+              </SpotlightCard>
 
-                  {/* Bottom accent */}
-                  <div
-                    className="absolute bottom-0 left-0 h-1 w-0 transition-all duration-500 group-hover:w-full"
-                    style={{ backgroundColor: track.accent }}
-                  />
-                  </Link>
-                </SpotlightCard>
-              ))}
+              {/* ---------- Stand-alone courses ---------- */}
+              <div
+                className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"
+                data-reveal-step="110"
+              >
+                {others.map((track) => (
+                  <SpotlightCard
+                    key={track.slug}
+                    id={`program-${track.slug}`}
+                    data-reveal="rise"
+                    theme="light"
+                    spotlightColor="#9FDEAF"
+                    intensity={0.65}
+                    spotlightSize={280}
+                    softness={0.55}
+                    proximity={120}
+                    className="group relative scroll-mt-[128px] p-0 transition-transform duration-300 hover:-translate-y-1"
+                  >
+                    <div className="flex h-full flex-col">
+
+                      {/* =========================================
+                          VISUAL
+                      ========================================== */}
+
+                      <div
+                        className="relative h-[130px] overflow-hidden"
+                        style={{
+                          background: track.gradient,
+                        }}
+                      >
+
+                        {/* Abstract geometry */}
+                        <div className="absolute -right-8 -top-10 h-36 w-36 rounded-full border-[18px] border-white/20 transition-transform duration-700 group-hover:scale-125" />
+
+                        <div className="absolute -bottom-10 left-8 h-28 w-28 rotate-12 rounded-[28px] border border-white/25 bg-white/10 backdrop-blur-sm transition-transform duration-700 group-hover:rotate-6 group-hover:scale-110" />
+
+                        <div className="absolute left-5 top-5 flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 text-white backdrop-blur-md">
+                          <span className="font-mono text-[10px] font-bold">
+                            {track.number}
+                          </span>
+                        </div>
+
+                        {/* Decorative lines */}
+                        <div className="absolute bottom-5 left-5 flex gap-1">
+                          <span className="h-1 w-8 rounded-full bg-white/70" />
+                          <span className="h-1 w-3 rounded-full bg-white/35" />
+                        </div>
+
+                        {/* Status */}
+                        <span className="absolute right-4 top-4 rounded-full bg-white/90 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.1em] text-[#0F2A31]">
+                          {track.status === "open" ? "Open" : "Coming Soon"}
+                        </span>
+                      </div>
+
+                      {/* =========================================
+                          CONTENT
+                      ========================================== */}
+
+                      <div className="flex flex-1 flex-col p-5">
+
+                        <p
+                          className="text-[9px] font-bold uppercase tracking-[0.16em]"
+                          style={{ color: track.accent }}
+                        >
+                          {track.category}
+                        </p>
+
+                        <h3 className="mt-2 min-h-[52px] text-[17px] font-extrabold leading-[1.15] tracking-[-0.025em] text-[#0F2A31]">
+                          <Link
+                            href={
+                              track.status === "open"
+                                ? `/courses/${track.slug}`
+                                : "/courses"
+                            }
+                            className="after:absolute after:inset-0 after:z-0 after:content-['']"
+                          >
+                            {track.title}
+                          </Link>
+                        </h3>
+
+                        <p className="mt-3 line-clamp-2 text-[11px] leading-5 text-slate-500">
+                          {track.tagline}
+                        </p>
+
+                        {/* Metadata */}
+                        <div className="mt-auto flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
+
+                          <div className="flex items-center gap-1.5">
+                            <Icon
+                              name="Calendar"
+                              size={12}
+                              strokeWidth={1.8}
+                              className="text-slate-400"
+                            />
+
+                            <span className="text-[10px] font-semibold text-slate-600">
+                              {track.duration}
+                            </span>
+                          </div>
+
+                          {track.status === "open" ? (
+                            <Link
+                              href={APPLY_URL}
+                              className="relative z-10 inline-flex min-h-8 items-center gap-1 rounded-full bg-[#1C5E6E] px-3 text-[10px] font-bold text-white transition-colors hover:bg-[#14454F]"
+                            >
+                              Apply
+                              <Icon name="ArrowUpRight" size={11} strokeWidth={2.4} />
+                            </Link>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1 text-[10px] font-bold text-slate-500">
+                              Soon
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </SpotlightCard>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -1135,6 +1291,7 @@ export function TrackCatalog() {
     </section>
   );
 }
+
 /* ---------------- 05. Persona Cards ---------------- */
 export function PersonaCards() {
   const cards = [
@@ -1327,7 +1484,7 @@ export function PersonaCards() {
                     className="
                       rounded-full border border-slate-100
                       bg-slate-50 px-3 py-1
-                      font-serif text-[11px] italic
+                      text-[11px] font-medium italic
                       text-slate-500
                     "
                   >
@@ -1583,7 +1740,7 @@ export function ProgramSpotlight() {
     { from: "Watching lessons", to: "Using what you learn", body: "Practise every concept yourself before reaching for AI.", accent: "#1C5E6E" },
     { from: "Learning alone, on recordings", to: "Learning live, with your batch", body: "A small cohort, with questions and feedback in real time.", accent: "#9FDEAF" },
     { from: "Forum replies, if you're lucky", to: "Mentors who review your work", body: "Working professionals review your project at regular checkpoints.", accent: "#1C5E6E" },
-    { from: "A certificate at the end", to: "Work you can show and explain", body: "One 12-week project with Git, tests and deployment, plus mock interviews.", accent: "#F2A93B" },
+    { from: "A certificate at the end", to: "Work you can show and explain", body: "One real project with Git, tests and deployment, plus mock interviews.", accent: "#F2A93B" },
     { from: "Done when the course ends", to: "A network that keeps going", body: "Graduates join the Summate Circle of peers, mentors and professionals.", accent: "#1C5E6E", href: "/circle" },
   ];
 
@@ -1753,10 +1910,10 @@ export function ProgramSpotlight() {
             </div>
 
             <Link
-              href="/courses/ai-augmented-full-stack-developer"
+              href="/courses/ai-augmented-forward-deployed-engineer"
               className="mt-auto inline-flex h-11 w-fit items-center gap-2 self-start rounded-full bg-white px-5 text-[14px] font-semibold text-[#0F2A31] transition-colors hover:bg-[#E9F4EF] hover:text-[#1C5E6E] lg:mt-5"
             >
-              See how the course works
+              Explore the FDE program
               <Icon name="ArrowUpRight" size={15} strokeWidth={2.2} />
             </Link>
           </div>

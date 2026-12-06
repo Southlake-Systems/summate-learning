@@ -113,24 +113,24 @@ export const banners = {
  * HERO (Section 3)
  * ------------------------------------------------------------------ */
 export const hero = {
-  eyebrow: "Summate Learning · Founding Batch · Online & Offline · January 2027",
+  eyebrow: "Flagship · Forward Deployed Engineer · Online & Offline · Jan 2027",
   headline: "You are more than what you already know",
   body: [
     "You've finished a degree, picked up a few skills, watched a few tutorials and still find yourself wondering, “Am I actually ready?”",
     "Learning has this interesting way of taking off when you throw the right combination of things at it. A lesson turns into a skill, a skill turns into confidence, confidence turns into an opportunity, and a single opportunity is sometimes all it takes to veer off on an entirely different path.",
     "Summate Learning is for that next thing.",
-    "We are kicking off with our founding program AI-Augmented Full-Stack Developer which is a 12-week, live online and in-person programme built around immersive, application-driven learning, and the judicious use of AI.",
+    "We are kicking off with our flagship AI-Augmented Forward Deployed Engineer program: a 24-week, live online and in-person programme built around immersive, application-driven learning and the judicious use of AI. Our Full-Stack Developer and DevOps Engineer courses are also available on their own.",
   ],
   primaryCta: { label: "Apply for Batch 1", href: APPLY_URL },
   secondaryCta: { label: "Meet the team", href: "/leadership" },
   capabilities: [
-    "Foundations of full-stack development",
-    "One substantial project, built across 12 weeks",
+    "Full-stack, DevOps, applied AI and client delivery",
+    "One substantial project, built and shipped across 24 weeks",
     "Real engineering workflows — Git, testing, deployment",
     "AI used as a tool, without handing over the thinking",
     "Mock interviews and interview readiness",
   ],
-  meta: { value: "12 weeks", label: "Online & Offline · January 2027" },
+  meta: { value: "24 weeks", label: "Flagship · Online & Offline · January 2027" },
 };
 
 /* ------------------------------------------------------------------ *
@@ -539,9 +539,9 @@ export const footer = {
       title: "Courses",
       links: [
         { label: "All courses", href: "/courses" },
+        { label: "Forward Deployed Engineer (Flagship)", href: "/courses/ai-augmented-forward-deployed-engineer" },
         { label: "AI-Augmented Full-Stack Developer", href: "/courses/ai-augmented-full-stack-developer" },
         { label: "AI-Augmented DevOps Engineer", href: "/courses/devops-engineering" },
-        { label: "Forward Deployed Engineer", href: "/courses/ai-augmented-forward-deployed-engineer" },
         { label: "Apply for Batch 1", href: APPLY_URL },
       ],
     },

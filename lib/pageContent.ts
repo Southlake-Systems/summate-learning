@@ -14,6 +14,8 @@ import { CIRCLE_FORM_URL } from "./siteContent";
 export type Course = {
   slug: string;
   title: string;
+  /** Compact label for the jump nav and other tight spaces. */
+  shortTitle?: string;
   category: string;
   tagline: string;
   duration: string;
@@ -23,18 +25,47 @@ export type Course = {
   accent: string;
   /** Card artwork on the home page Programs shelf. */
   gradient: string;
+  /** The flagship program: featured first across the site. */
+  flagship?: boolean;
+  /** Short reason to choose it, shown on the home-page card. */
+  highlight?: string;
 };
 
+/**
+ * Ordered deliberately: the Forward Deployed Engineer program is Summate's
+ * flagship, so it leads every course list. The stand-alone courses follow.
+ */
 export const courses: Course[] = [
+  {
+    slug: "ai-augmented-forward-deployed-engineer",
+    title: "AI-Augmented Forward Deployed Engineer",
+    shortTitle: "FDE (flagship)",
+    category: "Delivery",
+    tagline:
+      "Full-stack, DevOps, applied AI and client delivery in one 24-week program.",
+    duration: "24 weeks offline · 30 weeks online",
+    format: "Offline & online",
+    status: "open",
+    flagship: true,
+    highlight:
+      "Our most complete program: build the product, ship it to the cloud, add AI, then deliver a real solution to a client.",
+    skills: ["Full-stack", "DevOps", "LLMs & RAG", "Agents & MCP", "Client delivery"],
+    accent: "#F2A93B",
+    gradient:
+      "linear-gradient(135deg, #1C5E6E 0%, #F2A93B 55%, #9FDEAF 100%)",
+  },
   {
     slug: "ai-augmented-full-stack-developer",
     title: "AI-Augmented Full-Stack Developer",
+    shortTitle: "Full-Stack",
     category: "Technology",
     tagline:
       "Build complete web apps, front to back, with AI as your working tool.",
     duration: "12 weeks offline · 16 weeks online",
     format: "Offline & online",
     status: "open",
+    highlight:
+      "One real product, built front to back and deployed. Also the first half of the FDE program.",
     skills: ["JavaScript", "TypeScript", "React", "Node.js", "PostgreSQL", "AI workflows"],
     accent: "#1C5E6E",
     gradient:
@@ -43,34 +74,24 @@ export const courses: Course[] = [
   {
     slug: "devops-engineering",
     title: "AI-Augmented DevOps Engineer",
+    shortTitle: "DevOps",
     category: "Infrastructure",
     tagline:
       "Take apps from code to cloud, then automate, secure and monitor them.",
     duration: "14 weeks offline · 18 weeks online",
     format: "Offline & online",
     status: "open",
+    highlight:
+      "Real cloud, CI/CD and Kubernetes work. Also combines into the FDE program.",
     skills: ["Linux", "Azure", "AWS", "CI/CD", "Docker", "Kubernetes", "Terraform"],
     accent: "#9FDEAF",
     gradient:
       "linear-gradient(135deg, #1C5E6E 0%, #9FDEAF 50%, #9FDEAF 100%)",
   },
   {
-    slug: "ai-augmented-forward-deployed-engineer",
-    title: "AI-Augmented Forward Deployed Engineer",
-    category: "Delivery",
-    tagline:
-      "Full-stack, DevOps, applied AI and client delivery in one 24-week program.",
-    duration: "24 weeks offline · 30 weeks online",
-    format: "Offline & online",
-    status: "open",
-    skills: ["Full-stack", "DevOps", "LLMs & RAG", "Agents & MCP", "Client delivery"],
-    accent: "#F2A93B",
-    gradient:
-      "linear-gradient(135deg, #1C5E6E 0%, #F2A93B 55%, #9FDEAF 100%)",
-  },
-  {
     slug: "performance-digital-marketing",
     title: "Performance & Digital Marketing",
+    shortTitle: "Marketing",
     category: "Growth",
     tagline:
       "Learn how modern marketing teams use experimentation, analytics and technology to grow.",
