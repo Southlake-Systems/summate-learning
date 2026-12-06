@@ -31,28 +31,42 @@ export const courses: Course[] = [
     title: "AI-Augmented Full-Stack Developer",
     category: "Technology",
     tagline:
-      "Build real applications end to end, and learn to use AI as a tool without handing over the thinking.",
-    duration: "12 weeks",
-    format: "Online & offline",
+      "Build complete web apps, front to back, with AI as your working tool.",
+    duration: "12 weeks offline · 16 weeks online",
+    format: "Offline & online",
     status: "open",
-    skills: ["Next.js", "TypeScript", "Python", "APIs", "Testing", "AI workflows"],
+    skills: ["JavaScript", "TypeScript", "React", "Node.js", "PostgreSQL", "AI workflows"],
     accent: "#1C5E6E",
     gradient:
       "linear-gradient(135deg, #1C5E6E 0%, #24707F 48%, #9FDEAF 100%)",
   },
   {
     slug: "devops-engineering",
-    title: "DevOps Engineering",
+    title: "AI-Augmented DevOps Engineer",
     category: "Infrastructure",
     tagline:
-      "Learn to build, ship and run software reliably with the tooling and practices modern engineering teams depend on.",
-    duration: "12 weeks",
-    format: "Live online",
-    status: "soon",
-    skills: ["Linux", "Git", "CI/CD", "Docker", "Kubernetes", "Cloud"],
+      "Take apps from code to cloud, then automate, secure and monitor them.",
+    duration: "14 weeks offline · 18 weeks online",
+    format: "Offline & online",
+    status: "open",
+    skills: ["Linux", "Azure", "AWS", "CI/CD", "Docker", "Kubernetes", "Terraform"],
     accent: "#9FDEAF",
     gradient:
       "linear-gradient(135deg, #1C5E6E 0%, #9FDEAF 50%, #9FDEAF 100%)",
+  },
+  {
+    slug: "ai-augmented-forward-deployed-engineer",
+    title: "AI-Augmented Forward Deployed Engineer",
+    category: "Delivery",
+    tagline:
+      "Full-stack, DevOps, applied AI and client delivery in one 24-week program.",
+    duration: "24 weeks offline · 30 weeks online",
+    format: "Offline & online",
+    status: "open",
+    skills: ["Full-stack", "DevOps", "LLMs & RAG", "Agents & MCP", "Client delivery"],
+    accent: "#F2A93B",
+    gradient:
+      "linear-gradient(135deg, #1C5E6E 0%, #F2A93B 55%, #9FDEAF 100%)",
   },
   {
     slug: "performance-digital-marketing",
@@ -690,7 +704,7 @@ export const faqGroups = [
     items: [
       {
         q: "Is Summate just a coding institute?",
-        a: "No. Summate Learning is being built as a broader educational institution. We are starting with one live program, the AI-Augmented Full-Stack Developer Course, with more learning pathways planned as the institution grows.",
+        a: "No. Summate Learning is being built as a broader educational institution. We are starting with three technology programs: the AI-Augmented Full-Stack Developer Course, the AI-Augmented DevOps Engineer Course and the Forward Deployed Engineer program, with more learning pathways planned as the institution grows.",
       },
       {
         q: "Who is Summate for?",

@@ -3,9 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 import { PageShell, PageHero, Section, Split, H2, CtaBand, ButtonLink } from "@/components/site/Page";
-import FaqList from "@/components/site/FaqList";
-import { courses, faqGroups } from "@/lib/pageContent";
-import { APPLY_URL, program, hero, curriculum, comparison, tools, steps, batchBenefits } from "@/lib/siteContent";
+import { courses } from "@/lib/pageContent";
+import { courseDetails } from "@/lib/courseDetails";
+import { APPLY_URL, batchBenefits } from "@/lib/siteContent";
 import { pageMeta, SITE_URL } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 
@@ -20,28 +20,29 @@ export const dynamicParams = false;
 
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const course = openCourses.find((c) => c.slug === params.slug);
-  if (!course) return {};
+  const detail = course ? courseDetails[course.slug] : undefined;
+  if (!course || !detail) return {};
   return pageMeta({
-    title: `${course.title} Course`,
-    description:
-      "Live online and in person from Kochi, Kerala: build one real project over 12 weeks, practise Git, testing and deployment, and use AI as a tool without handing over the thinking. Batch 1 starts January 2027.",
+    title: detail.seo.title,
+    description: detail.seo.description,
     path: `/courses/${course.slug}`,
   });
 }
 
-const phaseColors = ["#1C5E6E", "#9FDEAF", "#F2A93B", "#F2A93B"];
+const phaseColors = ["#1C5E6E", "#9FDEAF", "#F2A93B", "#24707F"];
 
 export default function CoursePage({ params }: { params: { slug: string } }) {
   const course = openCourses.find((c) => c.slug === params.slug);
-  if (!course) notFound();
+  const detail = course ? courseDetails[course.slug] : undefined;
+  if (!course || !detail) notFound();
 
-  const courseFaqs = faqGroups.find((g) => g.title === "The course")?.items ?? [];
+  const flow = detail.flow;
 
   const courseSchema = {
     "@context": "https://schema.org",
     "@type": "Course",
     name: course.title,
-    description: program.description,
+    description: detail.seo.description,
     url: `${SITE_URL}/courses/${course.slug}`,
     provider: {
       "@type": "EducationalOrganization",
@@ -76,18 +77,18 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
       <PageHero
         crumbs={[{ label: "Courses", href: "/courses" }, { label: course.title }]}
         title={course.title}
-        lede={program.subtitle}
+        lede={detail.lede}
         aside={
           <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_24px_60px_rgba(15, 42, 49,0.06)]">
-            <dl className="grid grid-cols-3 gap-4 border-b border-slate-100 pb-5">
-              {program.meta.map((m) => (
-                <div key={m.label}>
-                  <dt className="text-[12px] font-medium text-slate-500">{m.label}</dt>
-                  <dd className="mt-1 text-[15px] font-semibold text-[#0F2A31]">{m.value}</dd>
+            <dl className="divide-y divide-slate-100">
+              {detail.meta.map((m) => (
+                <div key={m.label} className="flex items-baseline justify-between gap-4 py-4 first:pt-0 last:pb-0">
+                  <dt className="text-[13px] font-medium text-slate-500">{m.label}</dt>
+                  <dd className="text-right text-[15px] font-semibold text-[#0F2A31]">{m.value}</dd>
                 </div>
               ))}
             </dl>
-            <p className="pt-5 text-[14px] leading-[1.6] text-slate-600">
+            <p className="mt-5 border-t border-slate-100 pt-5 text-[14px] leading-[1.6] text-slate-600">
               Founding batch. Seats are limited so every learner gets attention and feedback.
             </p>
             <ButtonLink href={APPLY_URL} className="mt-5 w-full justify-center">
@@ -95,15 +96,17 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
             </ButtonLink>
           </div>
         }
-      />
+      >
+        <p className="text-[15px] font-semibold text-[#1C5E6E]">{detail.alt}</p>
+      </PageHero>
 
       {/* Overview */}
       <Section>
         <Split title="The course at a glance">
-          <p className="max-w-[62ch] text-[19px] leading-[1.65] text-[#0F2A31]">{program.description}</p>
+          <p className="max-w-[62ch] text-[19px] leading-[1.65] text-[#0F2A31]">{detail.glance}</p>
           <h3 className="mt-12 font-display text-xl font-bold tracking-[-0.01em] text-[#1C5E6E]">What you&apos;ll leave with</h3>
           <ul className="mt-5 grid gap-x-8 gap-y-4 sm:grid-cols-2">
-            {hero.capabilities.map((c) => (
+            {detail.outcomes.map((c) => (
               <li key={c} className="flex gap-3 text-[16px] leading-[1.55] text-slate-700">
                 <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E9F4EF] text-[#1C5E6E]">
                   <Check size={14} strokeWidth={2.6} aria-hidden="true" />
@@ -115,35 +118,126 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
         </Split>
       </Section>
 
+      {/* Batches */}
+      <Section tone="mist">
+        <Split title="Choose your batch" lede={detail.batches.lede}>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {detail.batches.cards.map((b) => (
+              <div
+                key={b.tag}
+                className={`rounded-3xl border p-7 ${
+                  b.highlight ? "border-[#9FDEAF] bg-white ring-2 ring-[#9FDEAF]/40" : "border-slate-200 bg-white"
+                }`}
+              >
+                <p className="text-[13px] font-bold uppercase tracking-[0.08em] text-[#1C5E6E]">{b.tag}</p>
+                <h3 className="mt-2 font-display text-2xl font-bold tracking-[-0.02em] text-[#1C5E6E]">{b.title}</h3>
+                <ul className="mt-5 space-y-2.5 border-t border-slate-100 pt-5">
+                  {b.points.map((p) => (
+                    <li key={p} className="flex gap-2.5 text-[15px] leading-[1.55] text-slate-700">
+                      <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#1C5E6E]" />
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          {detail.batches.note && <p className="mt-4 text-[14px] text-slate-500">{detail.batches.note}</p>}
+        </Split>
+      </Section>
+
+      {/* On its own / part of FDE */}
+      {flow && (
+        <Section>
+          <Split title={flow.title} lede={flow.lede}>
+            <ol className="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-stretch">
+              {flow.blocks.map((block, i) => (
+                <li key={block.title} className="flex flex-1 basis-[150px] flex-col gap-3 lg:flex-row lg:items-stretch">
+                  <div
+                    className={`flex-1 rounded-2xl border p-5 ${
+                      block.total
+                        ? "border-[#0F2A31] bg-[#0F2A31] text-white"
+                        : block.here
+                          ? "border-[#1C5E6E] bg-white ring-2 ring-[#9FDEAF]/50"
+                          : "border-slate-200 bg-white"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <p
+                        className={`text-[12px] font-bold uppercase tracking-[0.08em] ${
+                          block.total ? "text-[#9FDEAF]" : "text-[#1C5E6E]"
+                        }`}
+                      >
+                        {block.weeks}
+                      </p>
+                      {block.here && !block.total && (
+                        <span className="rounded-full bg-[#1C5E6E] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.06em] text-white">
+                          You are here
+                        </span>
+                      )}
+                      {block.solo && !block.here && (
+                        <span className="rounded-full bg-[#E9F4EF] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.06em] text-[#1C5E6E]">
+                          Also on its own
+                        </span>
+                      )}
+                    </div>
+                    <h3 className={`mt-2 font-display text-[17px] font-bold tracking-[-0.01em] ${block.total ? "text-white" : "text-[#1C5E6E]"}`}>
+                      {block.title}
+                    </h3>
+                    <p className={`mt-1 text-[14px] leading-[1.55] ${block.total ? "text-slate-300" : "text-slate-600"}`}>
+                      {block.body}
+                    </p>
+                  </div>
+                  {i < flow.blocks.length - 1 && (
+                    <span
+                      aria-hidden="true"
+                      className="flex items-center justify-center font-display text-2xl font-bold text-[#1C5E6E] lg:w-4"
+                    >
+                      {flow.blocks[i + 1].total ? "=" : "+"}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ol>
+            <ul className="mt-8 space-y-3">
+              {flow.notes.map((note) => (
+                <li key={note} className="flex gap-3 text-[15px] leading-[1.6] text-slate-700">
+                  <Check size={18} strokeWidth={2.4} aria-hidden="true" className="mt-0.5 shrink-0 text-[#1C5E6E]" />
+                  {note}
+                </li>
+              ))}
+            </ul>
+          </Split>
+        </Section>
+      )}
+
       {/* Curriculum */}
       <Section tone="mist" id="curriculum">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <H2>Twelve weeks, four phases</H2>
-          {curriculum.placeholder && (
-            <p className="text-[14px] text-slate-500">Indicative outline. The final curriculum is confirmed before the batch starts.</p>
-          )}
+          <H2>{detail.phases.title}</H2>
+          <p className="text-[14px] text-slate-500">Indicative outline. The final curriculum is confirmed before the batch starts.</p>
         </div>
+        <p className="mt-4 max-w-[62ch] text-[17px] leading-[1.7] text-slate-600">{detail.phases.lede}</p>
         <ol className="mt-12 grid gap-4 lg:grid-cols-4">
-          {curriculum.phases.map((phase, i) => {
-            const [label, name] = phase.name.split(" · ");
+          {detail.phases.items.map((phase, i) => {
+            const color = phaseColors[i % phaseColors.length];
             return (
               <li key={phase.name} className="relative flex flex-col rounded-3xl border border-slate-200 bg-white p-7">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-3">
                   <span
-                    className="flex h-10 w-10 items-center justify-center rounded-full font-display text-base font-bold text-white"
-                    style={{ background: phaseColors[i] }}
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-display text-base font-bold text-white"
+                    style={{ background: color }}
                   >
                     {i + 1}
                   </span>
-                  <span className="text-[13px] font-semibold text-slate-500">{phase.weeks}</span>
+                  <span className="text-right text-[13px] font-semibold text-slate-500">{phase.weeks}</span>
                 </div>
-                <p className="sr-only">{label}</p>
-                <h3 className="mt-6 font-display text-xl font-bold tracking-[-0.02em] text-[#1C5E6E]">{name}</h3>
+                <h3 className="mt-6 font-display text-xl font-bold tracking-[-0.02em] text-[#1C5E6E]">{phase.name}</h3>
                 <p className="mt-2 text-[15px] leading-[1.6] text-slate-600">{phase.summary}</p>
                 <ul className="mt-5 space-y-2.5 border-t border-slate-100 pt-5">
                   {phase.points.map((p) => (
                     <li key={p} className="flex gap-2.5 text-[14px] leading-[1.55] text-slate-700">
-                      <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: phaseColors[i] }} />
+                      <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: color }} />
                       {p}
                     </li>
                   ))}
@@ -152,30 +246,72 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
             );
           })}
         </ol>
+
+        <details className="mt-10 rounded-3xl border border-slate-200 bg-white">
+          <summary className="cursor-pointer px-6 py-5 font-display text-lg font-bold text-[#1C5E6E]">
+            See the full week-by-week syllabus
+          </summary>
+          <div className="overflow-x-auto px-6 pb-6">
+            <table className="w-full min-w-[720px] border-collapse text-left text-[15px]">
+              <thead>
+                <tr className="bg-[#F4FAF7]">
+                  {detail.syllabus.headers.map((h) => (
+                    <th key={h} scope="col" className="px-4 py-3 font-semibold text-[#1C5E6E]">
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {detail.syllabus.rows.map((row) => (
+                  <tr key={row[0]} className="border-t border-slate-200 align-top">
+                    {row.map((cell, i) => (
+                      <td
+                        key={`${row[0]}-${i}`}
+                        className={i === 0 ? "px-4 py-3 font-semibold text-[#1C5E6E]" : "px-4 py-3 text-slate-600"}
+                      >
+                        {cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="mt-4 text-[14px] text-slate-500">The syllabus is indicative and will be confirmed before the batch starts.</p>
+          </div>
+        </details>
+      </Section>
+
+      {/* Typical week */}
+      <Section>
+        <H2>A typical week</H2>
+        <div className="mt-10 grid gap-4 md:grid-cols-3">
+          {detail.week.map((w) => (
+            <div key={w.title} className="rounded-3xl border border-slate-200 bg-white p-7">
+              <h3 className="font-display text-lg font-bold tracking-[-0.01em] text-[#1C5E6E]">{w.title}</h3>
+              <p className="mt-2 text-[15px] leading-[1.6] text-slate-600">{w.body}</p>
+            </div>
+          ))}
+        </div>
       </Section>
 
       {/* Comparison */}
-      <Section>
+      <Section tone="mist">
         <H2 className="max-w-[24ch]">How this course is different</H2>
-        <p className="mt-4 max-w-[60ch] text-[17px] leading-[1.7] text-slate-600">
-          What a typical course covers, what real work asks of you, and what Batch 1 does about it.
-        </p>
-        <div className="mt-10 overflow-x-auto rounded-3xl border border-slate-200">
-          <table className="w-full min-w-[760px] border-collapse text-left text-[15px]">
+        <div className="mt-10 overflow-x-auto rounded-3xl border border-slate-200 bg-white">
+          <table className="w-full min-w-[640px] border-collapse text-left text-[15px]">
             <thead>
               <tr className="bg-[#F4FAF7]">
-                <th scope="col" className="w-[16%] px-6 py-4 font-semibold text-slate-500">Area</th>
-                <th scope="col" className="w-[26%] px-6 py-4 font-semibold text-slate-500">Typical course</th>
-                <th scope="col" className="w-[29%] px-6 py-4 font-semibold text-slate-500">What real work needs</th>
-                <th scope="col" className="w-[29%] bg-[#0F2A31] px-6 py-4 font-semibold text-white">At Summate</th>
+                <th scope="col" className="w-[18%] px-6 py-4 font-semibold text-slate-500">Area</th>
+                <th scope="col" className="w-[41%] px-6 py-4 font-semibold text-slate-500">Typical courses</th>
+                <th scope="col" className="w-[41%] bg-[#0F2A31] px-6 py-4 font-semibold text-white">At Summate</th>
               </tr>
             </thead>
             <tbody>
-              {comparison.map((row) => (
+              {detail.comparison.map((row) => (
                 <tr key={row.area} className="border-t border-slate-200 align-top">
                   <th scope="row" className="px-6 py-5 font-display font-bold text-[#1C5E6E]">{row.area}</th>
                   <td className="px-6 py-5 text-slate-500">{row.traditional}</td>
-                  <td className="px-6 py-5 text-slate-700">{row.real}</td>
                   <td className="bg-[#E9F4EF] px-6 py-5 font-medium text-[#0F2A31]">{row.batch}</td>
                 </tr>
               ))}
@@ -185,12 +321,12 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
       </Section>
 
       {/* Tools */}
-      <Section tone="mist">
-        <Split title="Tools you'll use" lede={tools.note}>
+      <Section>
+        <Split title="Tools you'll use" lede="Indicative stack — the final toolset is confirmed before the batch starts.">
           <ul className="flex flex-wrap gap-3">
-            {tools.items.map((t) => (
-              <li key={t.label} className="rounded-2xl border border-slate-200 bg-white px-5 py-3 text-[15px] font-semibold text-[#0F2A31]">
-                {t.label}
+            {detail.tools.map((t) => (
+              <li key={t} className="rounded-2xl border border-slate-200 bg-white px-5 py-3 text-[15px] font-semibold text-[#0F2A31]">
+                {t}
               </li>
             ))}
           </ul>
@@ -198,16 +334,16 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
       </Section>
 
       {/* How it works */}
-      <Section>
+      <Section tone="mist">
         <H2>How it works</H2>
         <ol className="mt-12 grid gap-10 md:grid-cols-5 md:gap-6">
-          {steps.map((s, i) => (
+          {detail.steps.map((s, i) => (
             <li key={s.title} className="relative">
               <div className="flex items-center gap-3">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-[#0F2A31] font-display text-sm font-bold text-[#1C5E6E]">
                   {i + 1}
                 </span>
-                {i < steps.length - 1 && <span aria-hidden="true" className="hidden h-px flex-1 bg-slate-300 md:block" />}
+                {i < detail.steps.length - 1 && <span aria-hidden="true" className="hidden h-px flex-1 bg-slate-300 md:block" />}
               </div>
               <h3 className="mt-5 font-display text-lg font-bold tracking-[-0.01em] text-[#1C5E6E]">{s.title}</h3>
               <p className="mt-2 text-[15px] leading-[1.6] text-slate-600">{s.body}</p>
@@ -232,12 +368,22 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
 
       {/* FAQ */}
       <Section>
-        <Split title="Questions about the course" lede={
+        <Split
+          title="Questions about the course"
+          lede={
             <>
               More answers on the <Link href="/faq" className="font-semibold">FAQ page</Link>.
             </>
-          }>
-          <FaqList items={courseFaqs} />
+          }
+        >
+          <div className="divide-y divide-slate-200 rounded-3xl border border-slate-200 bg-white">
+            {detail.faqs.map((f) => (
+              <details key={f.q} className="group px-6 py-5">
+                <summary className="cursor-pointer font-display text-[17px] font-bold text-[#1C5E6E]">{f.q}</summary>
+                <p className="mt-3 text-[15px] leading-[1.65] text-slate-600">{f.a}</p>
+              </details>
+            ))}
+          </div>
         </Split>
       </Section>
 

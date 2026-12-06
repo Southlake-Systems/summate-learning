@@ -490,7 +490,7 @@ export const insights = {
 export const faqs = [
   {
     q: "Is Summate just a coding institute?",
-    a: "No. Summate Learning is being built as a broader educational institution. We are starting with one live program: the AI-Augmented Full-Stack Developer Course, with more learning pathways planned as the institution grows.",
+    a: "No. Summate Learning is being built as a broader educational institution. We are starting with three technology programs: the AI-Augmented Full-Stack Developer Course, the AI-Augmented DevOps Engineer Course and the Forward Deployed Engineer program, with more learning pathways planned as the institution grows.",
   },
   {
     q: "Is the course online or offline?",
@@ -540,6 +540,8 @@ export const footer = {
       links: [
         { label: "All courses", href: "/courses" },
         { label: "AI-Augmented Full-Stack Developer", href: "/courses/ai-augmented-full-stack-developer" },
+        { label: "AI-Augmented DevOps Engineer", href: "/courses/devops-engineering" },
+        { label: "Forward Deployed Engineer", href: "/courses/ai-augmented-forward-deployed-engineer" },
         { label: "Apply for Batch 1", href: APPLY_URL },
       ],
     },

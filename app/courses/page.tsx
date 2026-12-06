@@ -7,21 +7,26 @@ import { APPLY_URL, community } from "@/lib/siteContent";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Full-Stack & AI Courses, Online & Offline",
+  title: "Full-Stack, DevOps & AI Courses, Online & Offline",
   description:
-    "Online and offline courses from Summate Learning in Kochi, Kerala, starting with the AI-Augmented Full-Stack Developer Course in January 2027. 12 weeks, one real project, mentor-led reviews.",
+    "Online and offline courses from Summate Learning in Kochi, Kerala: Full-Stack Developer, DevOps Engineer and the Forward Deployed Engineer program, starting January 2027.",
   path: "/courses",
 });
 
 export default function CoursesPage() {
-  const [featured, ...upcoming] = courses;
+  const featured =
+    courses.find((c) => c.slug === "ai-augmented-full-stack-developer") ??
+    courses.find((c) => c.status === "open") ??
+    courses[0];
+  const enrolling = courses.filter((c) => c.status === "open" && c.slug !== featured.slug);
+  const upcoming = courses.filter((c) => c.status !== "open");
 
   return (
     <PageShell>
       <PageHero
         crumbs={[{ label: "Courses" }]}
         title="Courses built around what you'll do next."
-        lede="Every Summate course pairs live teaching with practice, projects and feedback, so what you learn turns into something you can use. We're starting with one program and adding more pathways as we grow."
+        lede="Every Summate course pairs live teaching with practice, projects and feedback, so what you learn turns into something you can use. Start with one course, or take the full Forward Deployed Engineer program."
       />
 
       {/* Featured course */}
@@ -59,15 +64,15 @@ export default function CoursesPage() {
             </div>
 
             <div className="flex flex-col justify-end gap-8">
-              <dl className="grid grid-cols-3 gap-px overflow-hidden rounded-2xl bg-white/10">
+              <dl className="divide-y divide-white/10 overflow-hidden rounded-2xl bg-[#0F2A31]/60 backdrop-blur">
                 {[
                   { k: "Duration", v: featured.duration },
                   { k: "Format", v: featured.format },
                   { k: "Starts", v: "Jan 2027" },
                 ].map((m) => (
-                  <div key={m.k} className="bg-[#0F2A31]/60 p-4 backdrop-blur">
+                  <div key={m.k} className="flex items-baseline justify-between gap-5 px-4 py-3.5">
                     <dt className="text-[12px] font-medium text-slate-500">{m.k}</dt>
-                    <dd className="mt-1 text-[15px] font-semibold text-white">{m.v}</dd>
+                    <dd className="text-right text-[15px] font-semibold text-white">{m.v}</dd>
                   </div>
                 ))}
               </dl>
@@ -86,50 +91,95 @@ export default function CoursesPage() {
         </article>
       </Section>
 
+      {/* Also enrolling */}
+      {enrolling.length > 0 && (
+        <Section tone="mist">
+          <Split
+            title="Also enrolling for Batch 1"
+            lede="Each course is complete on its own. Take one, or build up to the Forward Deployed Engineer program."
+          >
+            <ul className="space-y-4">
+              {enrolling.map((c) => (
+                <li
+                  key={c.slug}
+                  className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 pl-9 sm:p-8 sm:pl-10"
+                >
+                  <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1.5" style={{ background: c.accent }} />
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                    <p className="text-[13px] font-semibold text-[#1C5E6E]">{c.category}</p>
+                    <p className="text-[13px] font-medium text-slate-500">
+                      {c.duration}, {c.format.toLowerCase()}
+                    </p>
+                  </div>
+                  <h3 className="mt-2 font-display text-2xl font-bold tracking-[-0.02em] text-[#1C5E6E]">{c.title}</h3>
+                  <p className="mt-2 max-w-[60ch] text-[15px] leading-[1.65] text-slate-600">{c.tagline}</p>
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+                    <ul className="flex flex-wrap gap-2">
+                      {c.skills.map((s) => (
+                        <li key={s} className="rounded-full bg-slate-100 px-3 py-1 text-[13px] font-medium text-slate-600">
+                          {s}
+                        </li>
+                      ))}
+                    </ul>
+                    <Link
+                      href={`/courses/${c.slug}`}
+                      className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#1C5E6E] hover:text-[#14454F]"
+                    >
+                      View the course
+                      <ArrowUpRight size={15} aria-hidden="true" />
+                    </Link>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </Split>
+        </Section>
+      )}
+
       {/* Upcoming */}
-      <Section tone="mist">
-        <Split
-          title="Coming next"
-          lede="These pathways are in development. Durations are indicative and will be confirmed before each launch."
-        >
-          <ul className="space-y-4">
-            {upcoming.map((c) => (
-              <li
-                key={c.slug}
-                className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 pl-9 sm:p-8 sm:pl-10"
-              >
-                <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1.5" style={{ background: c.accent }} />
-                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                  <p className="text-[13px] font-semibold text-[#1C5E6E]">
-                    {c.category}
-                  </p>
-                  <p className="text-[13px] font-medium text-slate-500">
-                    {c.duration}, {c.format.toLowerCase()}
-                  </p>
-                </div>
-                <h3 className="mt-2 font-display text-2xl font-bold tracking-[-0.02em] text-[#1C5E6E]">{c.title}</h3>
-                <p className="mt-2 max-w-[60ch] text-[15px] leading-[1.65] text-slate-600">{c.tagline}</p>
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-                  <ul className="flex flex-wrap gap-2">
-                    {c.skills.map((s) => (
-                      <li key={s} className="rounded-full bg-slate-100 px-3 py-1 text-[13px] font-medium text-slate-600">
-                        {s}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link
-                    href="/contact?topic=course-updates"
-                    className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#1C5E6E] hover:text-[#14454F]"
-                  >
-                    <Bell size={15} aria-hidden="true" />
-                    Get notified
-                  </Link>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </Split>
-      </Section>
+      {upcoming.length > 0 && (
+        <Section>
+          <Split
+            title="Coming next"
+            lede="These pathways are in development. Durations are indicative and will be confirmed before each launch."
+          >
+            <ul className="space-y-4">
+              {upcoming.map((c) => (
+                <li
+                  key={c.slug}
+                  className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 pl-9 sm:p-8 sm:pl-10"
+                >
+                  <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1.5" style={{ background: c.accent }} />
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                    <p className="text-[13px] font-semibold text-[#1C5E6E]">{c.category}</p>
+                    <p className="text-[13px] font-medium text-slate-500">
+                      {c.duration}, {c.format.toLowerCase()}
+                    </p>
+                  </div>
+                  <h3 className="mt-2 font-display text-2xl font-bold tracking-[-0.02em] text-[#1C5E6E]">{c.title}</h3>
+                  <p className="mt-2 max-w-[60ch] text-[15px] leading-[1.65] text-slate-600">{c.tagline}</p>
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+                    <ul className="flex flex-wrap gap-2">
+                      {c.skills.map((s) => (
+                        <li key={s} className="rounded-full bg-slate-100 px-3 py-1 text-[13px] font-medium text-slate-600">
+                          {s}
+                        </li>
+                      ))}
+                    </ul>
+                    <Link
+                      href="/contact?topic=course-updates"
+                      className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#1C5E6E] hover:text-[#14454F]"
+                    >
+                      <Bell size={15} aria-hidden="true" />
+                      Get notified
+                    </Link>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </Split>
+        </Section>
+      )}
 
       {/* How every course works */}
       <Section>
