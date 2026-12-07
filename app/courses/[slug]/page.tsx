@@ -45,6 +45,10 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
     name: course.title,
     description: detail.seo.description,
     url: `${SITE_URL}/courses/${course.slug}`,
+    ...(course.flagship
+      ? { alternateName: ["FDE course", "Forward Deployed Engineer program"] }
+      : {}),
+    keywords: course.skills.join(", "),
     provider: {
       "@type": "EducationalOrganization",
       name: "Summate Learning",

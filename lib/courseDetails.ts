@@ -471,16 +471,16 @@ export const courseDetails: Record<string, CourseDetail> = {
 
   "ai-augmented-forward-deployed-engineer": {
     seo: {
-      title: "AI-Augmented Forward Deployed Engineer Program",
+      title: "Forward Deployed Engineer Course (FDE) in Kochi & Online",
       description:
-        "A 24-week Full-Stack + DevOps + AI program in Kochi and online. Build, deploy and run real software and AI for businesses. Batch 1 starts in January 2027.",
+        "Join Summate's 24-week AI-Augmented Forward Deployed Engineer (FDE) course in Kochi or online. Learn full-stack, DevOps, applied AI and client delivery. Batch 1 starts in January 2027.",
     },
     meta: [
       { label: "Duration", value: "24 weeks offline · 30 weeks online" },
       { label: "Mode", value: "Offline (Kochi) · Online" },
       { label: "Batch 1 starts", value: "January 2027" },
     ],
-    lede: "Full-Stack + DevOps + AI Engineering + Business Analysis, in one program. Build, ship and run real software and AI for real businesses.",
+    lede: "Full-Stack + DevOps + AI Engineering + Business Analysis, in one program. Also known as the FDE course. Build, ship and run real software and AI for real businesses.",
     alt: "Or take Full-Stack Developer or DevOps Engineer on its own.",
     glance:
       "A Forward Deployed Engineer works where software meets the customer. In this program you build one real product from scratch, ship it to the cloud, add AI to it, and then deliver a new solution to a real partner business. No prior coding experience is needed, just commitment to a full-time, hands-on program.",
