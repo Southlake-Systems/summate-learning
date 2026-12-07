@@ -9,8 +9,8 @@ export default function SiteFooter() {
       title: "Programs",
       links: [
         {
-          label: "AI-Augmented Full-Stack",
-          href: "/#programs",
+          label: "AI-Augmented Forward Deployed Engineer",
+          href: "/courses/ai-augmented-forward-deployed-engineer",
         },
         // {
         //   label: "How It Works",

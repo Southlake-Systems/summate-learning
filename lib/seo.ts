@@ -7,7 +7,7 @@ const OG_IMAGE = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: "Summate Learning — AI-Augmented Full-Stack Developer Course",
+  alt: "Summate Learning — AI-Augmented Forward Deployed Engineer Program",
 };
 
 /**

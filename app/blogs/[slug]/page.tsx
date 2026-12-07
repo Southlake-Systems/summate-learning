@@ -156,7 +156,7 @@ export default async function BlogPostPage({ params }: Props) {
 
       <CtaBand
         title="Learning to build, with people who have shipped."
-        body="The AI-Augmented Full-Stack Developer Course is a 12-week live program built around one real project, honest feedback and a working process you can keep."
+        body="The AI-Augmented Forward Deployed Engineer program is Summate's flagship: 24 weeks of full-stack, DevOps, applied AI and client delivery, built around real work and honest feedback."
         primary={{ label: "Explore the course", href: "/courses" }}
         secondary={{ label: "Talk to us", href: "/contact" }}
       />

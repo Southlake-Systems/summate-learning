@@ -725,7 +725,7 @@ export const faqGroups = [
     items: [
       {
         q: "Is Summate just a coding institute?",
-        a: "No. Summate Learning is being built as a broader educational institution. We are starting with three technology programs: the AI-Augmented Full-Stack Developer Course, the AI-Augmented DevOps Engineer Course and the Forward Deployed Engineer program, with more learning pathways planned as the institution grows.",
+        a: "No. Summate Learning is being built as a broader educational institution. We are starting with three technology programs: the AI-Augmented Forward Deployed Engineer program (our flagship), the AI-Augmented Full-Stack Developer Course and the AI-Augmented DevOps Engineer Course, with more learning pathways planned as the institution grows.",
       },
       {
         q: "Who is Summate for?",
@@ -733,7 +733,7 @@ export const faqGroups = [
       },
       {
         q: "Where is Summate based?",
-        a: "Summate Learning LLP is based in Palarivattom, Ernakulam, Kerala. Our programs are live online, and the full-stack course is also available in person.",
+        a: "Summate Learning LLP is based in Palarivattom, Ernakulam, Kerala. Our programs are live online, and all three technology courses are also available in person in Kochi.",
       },
     ],
   },

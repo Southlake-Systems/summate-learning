@@ -16,7 +16,7 @@ export const CIRCLE_FORM_URL =
 
 export const site = {
   name: "Summate Learning",
-  tagline: "Founding Program: AI-Augmented Full-Stack Developer Course Online & Offline January 2027",
+  tagline: "Flagship Program: AI-Augmented Forward Deployed Engineer Online & Offline January 2027",
   legalName: "Summate Learning LLP",
   email: "hello@summatelearning.com",
   /** Job applications go to their own inbox so they never sit in the general queue. */
@@ -78,7 +78,7 @@ export const nav: {
 export const banners = {
   announcement: {
     enabled: true,
-    text: "Founding Program: AI-Augmented Full-Stack Developer Course Online & Offline January 2027",
+    text: "Flagship Program: AI-Augmented Forward Deployed Engineer Online & Offline January 2027",
     cta: "Apply now",
     href: APPLY_URL,
   },
@@ -245,14 +245,14 @@ export const founders = {
  * FOUNDING PROGRAM (Section 7)
  * ------------------------------------------------------------------ */
 export const program = {
-  eyebrow: "Founding Program",
-  badges: ["AI-Augmented", "Full-Stack", "Online & Offline"],
-  title: "AI-Augmented Full-Stack Developer Course",
-  subtitle: "A 12-week live online and in-person program designed to turn learning into practical, demonstrable ability.",
+  eyebrow: "Flagship Program",
+  badges: ["Full-Stack", "DevOps", "Applied AI", "Online & Offline"],
+  title: "AI-Augmented Forward Deployed Engineer",
+  subtitle: "A 24-week live online and in-person flagship program designed to turn learning into practical, demonstrable ability.",
   description:
-    "Learn the foundations of full-stack development, build a real project, practise engineering workflows and learn to use AI as a tool without handing over the thinking. The goal is not simply to finish a course. It is to leave with work you understand, skills you can explain and experience you can take into your next opportunity.",
+    "Learn full-stack development, cloud and DevOps, applied AI and client delivery by building one real product and taking it all the way to a real partner business. Full-Stack Developer and DevOps Engineer are also available as stand-alone courses. The goal is not simply to finish a program. It is to leave with work you understand, skills you can explain and experience you can take into your next opportunity.",
   meta: [
-    { label: "Duration", value: "12 Weeks" },
+    { label: "Duration", value: "24 Weeks" },
     { label: "Format", value: "Online & Offline" },
     { label: "Cohort", value: "January 2027" },
   ],
@@ -451,7 +451,7 @@ export const testimonials = {
     body: "There are no learner stories to show — because the first ones are still being written. Apply, and be one of the first voices of Summate Learning.",
   },
   items: [
-    { quote: "Real learner stories will appear here after Batch 1.", name: "Batch 1 learner", detail: "AI-Augmented Full-Stack Developer" },
+    { quote: "Real learner stories will appear here after Batch 1.", name: "Batch 1 learner", detail: "AI-Augmented Forward Deployed Engineer" },
   ],
 };
 
@@ -490,7 +490,7 @@ export const insights = {
 export const faqs = [
   {
     q: "Is Summate just a coding institute?",
-    a: "No. Summate Learning is being built as a broader educational institution. We are starting with three technology programs: the AI-Augmented Full-Stack Developer Course, the AI-Augmented DevOps Engineer Course and the Forward Deployed Engineer program, with more learning pathways planned as the institution grows.",
+    a: "No. Summate Learning is being built as a broader educational institution. We are starting with three technology programs: the AI-Augmented Forward Deployed Engineer program (our flagship), the AI-Augmented Full-Stack Developer Course and the AI-Augmented DevOps Engineer Course, with more learning pathways planned as the institution grows.",
   },
   {
     q: "Is the course online or offline?",
@@ -498,7 +498,7 @@ export const faqs = [
   },
   {
     q: "Do I need prior coding experience?",
-    a: "Basic familiarity with coding from your degree or previous learning is helpful. The program covers the foundations before moving into full-stack development and advanced practice.",
+    a: "Basic familiarity with coding from your degree or previous learning is helpful. Every program covers the foundations before moving into advanced practice.",
   },
   {
     q: "Can working professionals join?",
@@ -532,7 +532,7 @@ export const finalCta = {
  * ------------------------------------------------------------------ */
 export const footer = {
   brand: "Summate Learning",
-  foundingNote: "Founding Program: AI-Augmented Full-Stack Developer Course · Online & Offline January 2027",
+  foundingNote: "Flagship Program: AI-Augmented Forward Deployed Engineer · Online & Offline January 2027",
   copyright: "© 2026 Summate Learning. All rights reserved.",
   columns: [
     {

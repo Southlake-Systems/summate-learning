@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Summate Learning — AI-Augmented Full-Stack Developer Course";
+export const alt = "Summate Learning — AI-Augmented Forward Deployed Engineer Program";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -30,13 +30,13 @@ export default function OpengraphImage() {
               fontSize: 66,
               fontWeight: 800,
               lineHeight: 1.05,
-              maxWidth: 900,
+              maxWidth: 1000,
             }}
           >
-            AI-Augmented Full-Stack Developer Course
+            AI-Augmented Forward Deployed Engineer
           </div>
           <div style={{ fontSize: 30, opacity: 0.9 }}>
-            12 weeks · Online & offline · Batch 1, January 2027
+            Flagship program · 24 weeks · Online & offline · Batch 1, January 2027
           </div>
         </div>
       </div>

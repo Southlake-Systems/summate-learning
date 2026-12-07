@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Analytics } from "@/components/analytics/Analytics";
 import { SITE_URL } from "@/lib/seo";
 import { site } from "@/lib/siteContent";
+import { courses } from "@/lib/pageContent";
 
 const display = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -89,6 +90,27 @@ const organizationSchema = {
   },
   areaServed: site.regions,
   sameAs: site.social.map((entry) => entry.href),
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Summate Learning programs",
+    itemListElement: courses
+      .filter((course) => course.status === "open")
+      .map((course) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Course",
+          name: course.title,
+          description: course.tagline,
+          url: `${SITE_URL}/courses/${course.slug}`,
+          courseMode: "blended",
+          provider: {
+            "@type": "EducationalOrganization",
+            name: "Summate Learning",
+            sameAs: SITE_URL,
+          },
+        },
+      })),
+  },
 };
 
 const websiteSchema = {
