@@ -193,14 +193,14 @@ export const features = [
     icon: "Target",
     title: "Skills Need Somewhere to Go",
     subtitle: "A skill becomes valuable when you can use it.",
-    body: "What you learn should have somewhere to land; maybe a project, a problem, a conversation, an interview, a workplace or the next thing you are choosing to pursue. Summate connects learning with application and you're building something with it.",
+    body: "What you learn should have somewhere to land; maybe a project, a problem, a conversation, an interview, a workplace or the next thing you are choosing to pursue. Summate connects learning with application, so you're always building something with it.",
   },
   {
     number: "03",
     icon: "Cpu",
     title: "The way we work is changing. Learning has to change with it.",
     subtitle: "Technology, AI and workplaces are moving faster than traditional curricula can keep up.",
-    body: "We want learners to understand the tool, but also make them efficiently think around it, work with it and adapt when the tool changes.",
+    body: "We want learners to understand the tool, but also help them think around it, work with it and adapt when the tool changes.",
   },
 ];
 
@@ -224,14 +224,14 @@ export const personas = [
   {
     icon: "TrendingUp",
     title: "Moving Forward",
-    subtitle: "Having said that, your career has started but that doesn't mean your learning ends there.",
+    subtitle: "Your career has started, but your learning doesn't have to stop.",
     body: "For working professionals who want to stay relevant, add new capabilities, move into a different role or even for the ones who refuse to be left behind as their industry changes.",
     cta: { label: "Apply for Batch 1", href: APPLY_URL },
   },
   {
     icon: "Signpost",
     title: "Changing Course",
-    subtitle: "Sometimes the next step is going in a different path.",
+    subtitle: "Sometimes the next step is taking a different path.",
     body: "For anyone considering a new career, returning to learning after a break, or exploring a field they never had the opportunity to pursue before.",
     cta: { label: "Apply for Batch 1", href: APPLY_URL },
   },
@@ -511,11 +511,11 @@ export const faqs = [
   },
   {
     q: "Do I need prior coding experience?",
-    a: "Basic familiarity with coding from your degree or previous learning is helpful. Every program covers the foundations before moving into advanced practice.",
+    a: "No. Every course starts from the basics, and we send a warm-up pack before classes begin.",
   },
   {
     q: "Can working professionals join?",
-    a: "Yes. The online and offline format is designed to make the program accessible to working professionals as well as fresh graduates.",
+    a: "Yes, through the online batch, which runs live in the evenings. The offline batch is Monday to Friday, in person, so it suits freshers and full-time learners.",
   },
   {
     q: "Who teaches the classes?",

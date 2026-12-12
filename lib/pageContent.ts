@@ -88,6 +88,13 @@ export const courses: Course[] = [
     gradient:
       "linear-gradient(135deg, #1C5E6E 0%, #9FDEAF 50%, #9FDEAF 100%)",
   },
+];
+
+/**
+ * Pathways in development. Kept out of `courses` so they do not show in course
+ * lists or jump links, or pull attention from FDE, until they launch.
+ */
+export const plannedCourses: Course[] = [
   {
     slug: "performance-digital-marketing",
     title: "Performance & Digital Marketing",
@@ -224,12 +231,9 @@ export const founder = {
       year: "2024",
       body: "Remesan received the Gurushrestha Award in 2024 in recognition of his contribution to education.",
     },
-    others: [
-      "Individual Sports Champion at his B.Ed. college affiliated with Calicut University.",
-      "First prize in an extempore speech competition at an intercollegiate festival.",
-      "First prize in an essay-writing competition at Calicut University.",
-    ],
-    note: "These achievements reflect interests and accomplishments extending beyond his professional teaching responsibilities.",
+    /** Earlier college prizes were removed on review: they do not help a learner choose a tech course. */
+    others: [] as string[],
+    note: "",
   },
   leadership: [
     "Education has been central to Remesan's professional life for more than three decades. His experience across teaching, curriculum development, examination systems, teacher training, and educational media gives him a broad understanding of how learning is delivered and supported.",
@@ -790,11 +794,11 @@ export const faqGroups = [
       },
       {
         q: "Do I need prior coding experience?",
-        a: "Basic familiarity with coding from your degree or previous learning is helpful. The program covers the foundations before moving into full-stack development and advanced practice.",
+        a: "No. Every course starts from the basics, and we send a warm-up pack before classes begin.",
       },
       {
         q: "Can working professionals join?",
-        a: "Yes. The online and offline format is designed to make the program accessible to working professionals as well as fresh graduates.",
+        a: "Yes, through the online batch, which runs live in the evenings. The offline batch is Monday to Friday, in person, so it suits freshers and full-time learners.",
       },
       {
         q: "Who teaches the classes?",
