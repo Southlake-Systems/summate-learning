@@ -600,6 +600,42 @@ export const careers = {
       ],
       subject: "Application – AI Software Engineering Trainer",
     },
+    {
+      slug: "devops-trainer",
+      title: "DevOps Trainer",
+      area: "Faculty & Mentors",
+      location: "Hybrid (Kochi)",
+      employment: "Full-time",
+      joining: "Within one month",
+      postedOn: "2026-12-12",
+      summary:
+        "Train future-ready DevOps engineers with real-world tools, practices and industry workflows.",
+      responsibilities: [
+        "Teach live, hands-on sessions across Linux, networking, scripting and automation.",
+        "Build and run labs on CI/CD pipelines, Docker, Kubernetes and Terraform.",
+        "Walk learners through deploying and operating workloads on AWS, GCP and Azure.",
+        "Cover monitoring, logging and the day-to-day practices of a real DevOps team.",
+        "Mentor learners through projects and review their pipelines, configs and infrastructure code.",
+        "Keep labs and course material current as the tooling changes.",
+      ],
+      lookingFor: [
+        "Strong foundation in Linux, networking, scripting and automation",
+        "Hands-on experience with CI/CD, containerisation (Docker, Kubernetes) and infrastructure as code (Terraform)",
+        "Experience with cloud platforms (AWS, GCP and Azure)",
+        "Experience with monitoring, logging and real-world DevOps practices (Git, Jenkins, etc.)",
+        "Ability to explain concepts clearly, conduct hands-on sessions and mentor learners",
+      ],
+      competencies: [
+        "Linux & Networking",
+        "Scripting & Automation",
+        "CI/CD",
+        "Docker & Kubernetes",
+        "Terraform",
+        "AWS, GCP & Azure",
+        "Monitoring & Logging",
+      ],
+      subject: "Application – DevOps Trainer",
+    },
   ] as JobOpening[],
 
   /* Shared hiring copy, used by the careers index and every role page. */
