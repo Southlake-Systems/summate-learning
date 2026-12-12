@@ -36,7 +36,7 @@ export default function OpengraphImage() {
             AI-Augmented Forward Deployed Engineer
           </div>
           <div style={{ fontSize: 30, opacity: 0.9 }}>
-            Flagship program · 24 weeks · Online & offline · Batch 1, January 2027
+            Flagship program · 24 weeks · Online & offline · Batch 1 starts 10 January 2027
           </div>
         </div>
       </div>

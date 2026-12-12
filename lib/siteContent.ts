@@ -16,7 +16,7 @@ export const CIRCLE_FORM_URL =
 
 export const site = {
   name: "Summate Learning",
-  tagline: "Flagship Program: AI-Augmented Forward Deployed Engineer Online & Offline January 2027",
+  tagline: "Flagship Program: AI-Augmented Forward Deployed Engineer Online & Offline · Batch 1 starts 10 January 2027",
   legalName: "Summate Learning LLP",
   email: "hello@summatelearning.com",
   /** Job applications go to their own inbox so they never sit in the general queue. */
@@ -51,6 +51,11 @@ export function whatsappUrl(
   message = "Hi Summate Learning, I have a question about the FDE program."
 ) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
+/** WhatsApp link that asks for fee details, so every fee enquiry opens with context. */
+export function feeDetailsUrl(course = "the FDE program") {
+  return whatsappUrl(`Hi Summate, please share the fee details for ${course}, including the early-bird offer and instalments.`);
 }
 
 /* ------------------------------------------------------------------ *
@@ -91,7 +96,7 @@ export const nav: {
 export const banners = {
   announcement: {
     enabled: true,
-    text: "Flagship Program: AI-Augmented Forward Deployed Engineer Online & Offline January 2027",
+    text: "Flagship Program: AI-Augmented Forward Deployed Engineer Online & Offline · Batch 1 starts 10 January 2027",
     cta: "Apply now",
     href: APPLY_URL,
   },
@@ -99,15 +104,15 @@ export const banners = {
     enabled: true,
     kicker: "Founding Batch",
     title: "Batch 1 is kept small on purpose.",
-    body: "A close-knit first cohort means more attention, more feedback, and a stronger group to learn alongside. Seats are limited.",
+    body: "A close-knit first cohort means more attention, more feedback, and a stronger group to learn alongside. 30 seats per batch.",
     cta: "Apply for Batch 1",
     href: APPLY_URL,
   },
   placement: {
     enabled: true,
     kicker: "Placements",
-    title: "Placement support is part of the program.",
-    body: "Placement support is part of the program offering. The exact scope, process and terms should be published clearly once finalised.",
+    title: "Maximum placement support, in partnership with ellow Launchpad.",
+    body: "Interview Lab, resume and LinkedIn reviews, mock interviews, job matching, recruiter connections and a dedicated career manager, included in every course.",
     cta: "Talk to us about hiring",
     href: "/contact?topic=partnership",
     placeholder: true,
@@ -126,7 +131,7 @@ export const banners = {
  * HERO (Section 3)
  * ------------------------------------------------------------------ */
 export const hero = {
-  eyebrow: "Flagship · Forward Deployed Engineer · Online & Offline · Jan 2027",
+  eyebrow: "Flagship · Forward Deployed Engineer · Online & Offline · Starts 10 Jan 2027",
   headline: "You are more than what you already know",
   body: [
     "You've finished a degree, picked up a few skills, watched a few tutorials and still find yourself wondering, “Am I actually ready?”",
@@ -143,7 +148,7 @@ export const hero = {
     "AI used as a tool, without handing over the thinking",
     "Mock interviews and interview readiness",
   ],
-  meta: { value: "24 weeks", label: "Flagship · Online & Offline · January 2027" },
+  meta: { value: "24 weeks", label: "Flagship · Online & Offline · Starts 10 January 2027" },
 };
 
 /* ------------------------------------------------------------------ *
@@ -267,7 +272,7 @@ export const program = {
   meta: [
     { label: "Duration", value: "24 Weeks" },
     { label: "Format", value: "Online & Offline" },
-    { label: "Cohort", value: "January 2027" },
+    { label: "Batch 1 starts", value: "10 January 2027" },
   ],
   comingSoon: [
     "Data & Analytics pathway",
@@ -527,7 +532,7 @@ export const faqs = [
   },
   {
     q: "Will there be placement support?",
-    a: "Placement support is part of the program offering. The exact scope, process and terms should be published clearly once finalised.",
+    a: "Yes, maximum placement support, in partnership with ellow Launchpad: the weekly Interview Lab, resume and LinkedIn reviews, mock interviews with HR professionals, job recommendations, recruiter connections, a dedicated career manager and a placement drive. It is included in every course.",
   },
 ];
 
@@ -545,7 +550,7 @@ export const finalCta = {
  * ------------------------------------------------------------------ */
 export const footer = {
   brand: "Summate Learning",
-  foundingNote: "Flagship Program: AI-Augmented Forward Deployed Engineer · Online & Offline January 2027",
+  foundingNote: "Flagship Program: AI-Augmented Forward Deployed Engineer · Online & Offline · Batch 1 starts 10 January 2027",
   copyright: "© 2026 Summate Learning. All rights reserved.",
   columns: [
     {

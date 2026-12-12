@@ -1,8 +1,12 @@
 /**
  * Full detail-page content for each course.
  * Copy follows the course detail briefs for the Full-Stack, DevOps and
- * Forward Deployed Engineer programmes (Batch 1, January 2027).
+ * Forward Deployed Engineer programmes (Batch 1, 10 January 2027).
  */
+
+import { BATCH_START, SEATS_LINE } from "./batch";
+import { placementFaqs } from "./placement";
+import { site } from "./siteContent";
 
 export type CourseDetail = {
   seo: { title: string; description: string };
@@ -69,7 +73,7 @@ export type CourseDetail = {
 
 const batchFaq = {
   q: "When does the course start?",
-  a: "Batch 1 starts in January 2027. Exact dates will be confirmed in writing before enrolment.",
+  a: `Batch 1 starts on ${BATCH_START}. There are ${SEATS_LINE}.`,
 };
 const noExperienceFaq = {
   q: "Do I need coding experience?",
@@ -89,12 +93,9 @@ const certificateFaq = {
 };
 const costFaq = {
   q: "How much does it cost?",
-  a: "Fees, instalment options and refund terms will be shared in writing before you enrol.",
+  a: `Contact us for fee details: call or WhatsApp ${site.phone}. There is an early-bird offer for Batch 1, and instalments are available. Refund terms are shared in writing before you enrol.`,
 };
-const placementFaq = {
-  q: "Is there placement support?",
-  a: "Yes. It includes the Saturday Interview Lab, resume and LinkedIn reviews, and placement drives. The full scope and terms will be published once finalised.",
-};
+const placementFaq = placementFaqs[0];
 
 const offlineWeek = (days: string) => ({
   mode: "Offline batch",
@@ -181,12 +182,12 @@ export const courseDetails: Record<string, CourseDetail> = {
     seo: {
       title: "AI-Augmented Full-Stack Developer Course",
       description:
-        "A 12-week live Full-Stack Developer course in Kochi and online: JavaScript, TypeScript, React, Node.js, PostgreSQL and AI. Batch 1 starts in January 2027.",
+        "A 12-week live Full-Stack Developer course in Kochi and online: JavaScript, TypeScript, React, Node.js, PostgreSQL and AI. Batch 1 starts on 10 January 2027.",
     },
     meta: [
       { label: "Duration", value: "12 weeks offline · 16 weeks online" },
       { label: "Mode", value: "Offline (Kochi) · Online" },
-      { label: "Batch 1 starts", value: "January 2027" },
+      { label: "Batch 1 starts", value: BATCH_START },
     ],
     lede: "Build complete web apps, front to back, with AI as your working tool.",
     alt: "Take it on its own, or as part of the 24-week Forward Deployed Engineer program.",
@@ -359,12 +360,12 @@ export const courseDetails: Record<string, CourseDetail> = {
     seo: {
       title: "AI-Augmented DevOps Engineer Course",
       description:
-        "A 14-week live DevOps Engineer course in Kochi and online: Linux, Azure, AWS, CI/CD, Docker, Kubernetes, Terraform and monitoring. Batch 1 starts in January 2027.",
+        "A 14-week live DevOps Engineer course in Kochi and online: Linux, Azure, AWS, CI/CD, Docker, Kubernetes, Terraform and monitoring. Batch 1 starts on 10 January 2027.",
     },
     meta: [
       { label: "Duration", value: "14 weeks offline · 18 weeks online" },
       { label: "Mode", value: "Offline (Kochi) · Online" },
-      { label: "Batch 1 starts", value: "January 2027" },
+      { label: "Batch 1 starts", value: BATCH_START },
     ],
     lede: "Take apps from code to cloud, then automate, secure and monitor them.",
     alt: "Take it on its own, or as part of the 24-week Forward Deployed Engineer program.",
@@ -555,12 +556,12 @@ export const courseDetails: Record<string, CourseDetail> = {
     seo: {
       title: "Forward Deployed Engineer Course (FDE) in Kochi & Online",
       description:
-        "Join Summate's 24-week AI-Augmented Forward Deployed Engineer (FDE) course in Kochi or online. Learn full-stack, DevOps, applied AI and client delivery. Batch 1 starts in January 2027.",
+        "Join Summate's 24-week AI-Augmented Forward Deployed Engineer (FDE) course in Kochi or online. Learn full-stack, DevOps, applied AI and client delivery. Batch 1 starts on 10 January 2027.",
     },
     meta: [
       { label: "Duration", value: "24 weeks offline · 30 weeks online" },
       { label: "Mode", value: "Offline (Kochi) · Online" },
-      { label: "Batch 1 starts", value: "January 2027" },
+      { label: "Batch 1 starts", value: BATCH_START },
     ],
     lede: "FDE: Full-Stack + DevOps + AI, plus Business Analysis, in one program. Build, ship and run real software and AI for real businesses.",
     alt: "Or take Full-Stack Developer or DevOps Engineer on its own.",

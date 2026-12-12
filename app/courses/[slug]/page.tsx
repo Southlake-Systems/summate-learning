@@ -7,7 +7,9 @@ import CourseJumpNav from "@/components/site/CourseJumpNav";
 import { courses } from "@/lib/pageContent";
 import { courseDetails, fdeAfterSyllabus } from "@/lib/courseDetails";
 import FdeComparison from "@/components/site/FdeComparison";
-import { APPLY_URL, batchBenefits, whatsappUrl } from "@/lib/siteContent";
+import { APPLY_URL, batchBenefits, feeDetailsUrl, whatsappUrl } from "@/lib/siteContent";
+import { BATCH_START_ISO, SEATS_LINE } from "@/lib/batch";
+import PlacementBlock from "@/components/site/PlacementBlock";
 import { pageMeta, SITE_URL } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 
@@ -61,6 +63,7 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
       {
         "@type": "CourseInstance",
         courseMode: "blended",
+        startDate: BATCH_START_ISO,
         location: {
           "@type": "Place",
           name: "Summate Learning, Kochi",
@@ -97,7 +100,7 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
               ))}
             </dl>
             <p className="mt-5 border-t border-slate-100 pt-5 text-[14px] leading-[1.6] text-slate-600">
-              Founding batch. Seats are limited so every learner gets attention and feedback.
+              Founding batch: {SEATS_LINE}, so every learner gets attention and feedback.
             </p>
             <ButtonLink href={APPLY_URL} className="mt-5 w-full justify-center">
               {course.flagship ? "Apply for FDE" : "Apply for Batch 1"}
@@ -110,6 +113,14 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
             >
               <MessageCircle size={15} strokeWidth={2} aria-hidden="true" />
               Ask a question on WhatsApp
+            </a>
+            <a
+              href={feeDetailsUrl(`the ${course.title} course`)}
+              target="_blank"
+              rel="noreferrer"
+              className="flex min-h-11 items-center justify-center text-[14px] font-semibold text-[#1C5E6E] transition-colors hover:text-[#0F2A31]"
+            >
+              Get fee details
             </a>
           </div>
         }
@@ -135,6 +146,7 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
           ...(course.flagship ? [{ id: "compare", label: "FDE vs single courses" }] : []),
           { id: "tools", label: "Tools" },
           { id: "how-it-works", label: "How it works" },
+          { id: "placement", label: "Placement" },
           { id: "faq", label: "FAQ" },
         ]}
         applyHref={APPLY_URL}
@@ -241,6 +253,24 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
             ))}
           </div>
           {detail.batches.note && <p className="mt-4 text-[14px] text-slate-500">{detail.batches.note}</p>}
+
+          <div className="mt-6 flex flex-col gap-4 rounded-3xl border border-[#F2A93B]/50 bg-[#FEF6E8] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+            <div>
+              <p className="font-display text-lg font-bold text-[#0F2A31]">Fees for Batch 1</p>
+              <p className="mt-1 text-[15px] leading-[1.6] text-slate-700">
+                Early-bird offer for Batch 1. Instalments available. {SEATS_LINE}.
+              </p>
+            </div>
+            <a
+              href={feeDetailsUrl(`the ${course.title} course`)}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-[#F2A93B] px-6 text-[15px] font-semibold text-[#0F2A31] transition-colors hover:bg-[#D98A1F]"
+            >
+              <MessageCircle size={16} strokeWidth={2} aria-hidden="true" />
+              Get fee details
+            </a>
+          </div>
         </Split>
       </Section>
 
@@ -507,6 +537,11 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
             </li>
           ))}
         </ol>
+      </Section>
+
+      {/* Placement support */}
+      <Section id="placement" className="scroll-mt-[128px]">
+        <PlacementBlock />
       </Section>
 
       {/* Batch 1 */}

@@ -7,6 +7,7 @@
  */
 
 import { CIRCLE_FORM_URL } from "./siteContent";
+import { placementFaqs } from "./placement";
 
 /* ------------------------------------------------------------------ *
  * COURSES
@@ -786,11 +787,11 @@ export const faqGroups = [
       },
       {
         q: "When does Batch 1 start?",
-        a: "Batch 1 is scheduled to start in January 2027. We confirm the exact start date, weekly schedule and session times with applicants in writing before enrolment.",
+        a: "Batch 1 starts on 10 January 2027. There are 30 seats per batch. We share the weekly schedule and session times with applicants before enrolment.",
       },
       {
         q: "What does the course cost?",
-        a: "Fees, instalment options and refund terms are shared in writing before you enrol and form part of the program terms. There are no hidden charges after that.",
+        a: "Contact us for fee details: call or WhatsApp +91 92928 38222, or message us from the Contact page. There is an early-bird offer for Batch 1, and instalments are available. Refund terms are shared in writing before you enrol, and there are no hidden charges after that.",
       },
       {
         q: "Do I need prior coding experience?",
@@ -808,9 +809,10 @@ export const faqGroups = [
         q: "Will I receive a certificate?",
         a: "Yes. Learners who successfully complete the program will receive a Summate Learning certificate.",
       },
+      ...placementFaqs,
       {
-        q: "Will there be placement support?",
-        a: "Placement support is part of the program offering. The exact scope, process and terms will be published once finalised.",
+        q: "Will I become a Forward Deployed Engineer straight away?",
+        a: "Usually not. Most companies hire Forward Deployed Engineers with a few years of experience. FDE graduates start in solutions, implementation, deployment, developer or junior AI roles, with a real client project that most freshers do not have, and move into FDE from there.",
       },
     ],
   },

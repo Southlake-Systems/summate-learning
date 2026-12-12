@@ -16,6 +16,7 @@ import {
   FinalCta,
 } from "@/components/marketing/sections";
 import SiteNav from "@/components/SiteNav";
+import PlacementBlock from "@/components/site/PlacementBlock";
 import SiteFooter from "@/components/SiteFooter";
 
 /**
@@ -34,6 +35,11 @@ export default function HomeView() {
       <TrackCatalog />
       <PersonaCards />
       <ProgramSpotlight />
+      <section id="placements" className="bg-[#F4FAF7] py-16 lg:py-24">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <PlacementBlock />
+        </div>
+      </section>
       <BatchBenefits />
       <ToolStrip />
       {/* <StepPath /> */}

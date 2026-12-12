@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Check, Minus, MessageCircle } from "lucide-react";
 import { fdeComparison } from "@/lib/fdeComparison";
-import { whatsappUrl } from "@/lib/siteContent";
+import { feeDetailsUrl } from "@/lib/siteContent";
 
 const FDE_HREF = "/courses/ai-augmented-forward-deployed-engineer";
 
@@ -86,7 +86,7 @@ export default function FdeComparison({ showProgramLink = false }: { showProgram
 
       <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
         <a
-          href={whatsappUrl("Hi Summate, please share the fee details for the FDE program and the single courses.")}
+          href={feeDetailsUrl("the FDE program and the single courses")}
           target="_blank"
           rel="noreferrer"
           className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F2A93B] px-5 text-[15px] font-semibold text-[#0F2A31] transition-colors hover:bg-[#D98A1F]"
