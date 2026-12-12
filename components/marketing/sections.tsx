@@ -20,6 +20,8 @@ import {
   founders,
   insights,
   banners,
+  site,
+  whatsappUrl,
 } from "@/lib/siteContent";
 
 /* ---------------- 01. Hero ---------------- */
@@ -220,6 +222,16 @@ export function Hero() {
               </Link>
 
             </div>
+
+            <a
+              href={whatsappUrl("Hi Summate, I have a question about the FDE program.")}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#1C5E6E] transition-colors hover:text-[#0F2A31]"
+            >
+              <Icon name="MessageCircle" size={16} strokeWidth={2} />
+              Or WhatsApp us on {site.phone}
+            </a>
 
             {/* =================================================
                 FEATURE STRIP

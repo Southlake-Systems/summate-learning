@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 import Icon from "@/components/ui/Icon";
-import { nav, type NavItem } from "@/lib/siteContent";
+import { nav, whatsappUrl, type NavItem } from "@/lib/siteContent";
 
 function isActive(pathname: string, item: NavItem) {
   if (item.children) return item.children.some((c) => pathname === c.href);
@@ -153,7 +153,18 @@ export default function SiteNav() {
           })}
         </nav>
 
-        <div className="hidden lg:flex">
+        <div className="hidden items-center gap-2 lg:flex">
+          <a
+            href={whatsappUrl()}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Chat with us on WhatsApp"
+            title="Chat with us on WhatsApp"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#25D366]/40 bg-[#25D366]/10 text-[#128C4A] transition-colors duration-200 hover:bg-[#25D366]/20"
+          >
+            <Icon name="MessageCircle" size={19} strokeWidth={2} />
+          </a>
+
           <Link
             href={nav.primaryCta.href}
             className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F2A93B] px-5 py-2.5 text-[14px] font-semibold text-[#0F2A31] transition-colors duration-200 hover:bg-[#D98A1F] hover:text-[#0F2A31]"
@@ -225,7 +236,17 @@ export default function SiteNav() {
             )}
           </ul>
 
-          <div className="mt-4 border-t border-slate-100 pt-4">
+          <div className="mt-4 flex flex-col gap-2 border-t border-slate-100 pt-4">
+            <a
+              href={whatsappUrl()}
+              target="_blank"
+              rel="noreferrer"
+              className="flex w-full items-center justify-center gap-2 rounded-2xl border border-[#25D366]/50 bg-[#25D366]/10 py-3.5 text-[15px] font-semibold text-[#0F2A31] transition-colors hover:bg-[#25D366]/20"
+            >
+              <Icon name="MessageCircle" size={17} strokeWidth={2} />
+              WhatsApp us
+            </a>
+
             <Link
               href={nav.primaryCta.href}
               className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#0F2A31] py-3.5 text-[15px] font-semibold text-white hover:bg-[#1C5E6E] hover:text-white"

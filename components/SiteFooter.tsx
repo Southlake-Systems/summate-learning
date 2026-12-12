@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Icon from "@/components/ui/Icon";
-import { APPLY_URL, footer, site } from "@/lib/siteContent";
+import { APPLY_URL, footer, site, whatsappUrl } from "@/lib/siteContent";
 
 export default function SiteFooter() {
   const columns = footer?.columns ?? [
@@ -252,6 +252,18 @@ export default function SiteFooter() {
               className="inline-flex min-h-11 items-center text-[#A9BDB8] transition-colors hover:text-[#F4FAF7]"
             >
               {phone}
+            </a>
+
+            <span aria-hidden="true" className="text-white/25">·</span>
+
+            <a
+              href={whatsappUrl()}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-11 items-center gap-1.5 text-[#A9BDB8] transition-colors hover:text-[#F4FAF7]"
+            >
+              <Icon name="MessageCircle" size={15} strokeWidth={1.8} />
+              WhatsApp
             </a>
 
             <span aria-hidden="true" className="hidden text-white/25 sm:inline">·</span>

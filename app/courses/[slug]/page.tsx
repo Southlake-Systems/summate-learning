@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check } from "lucide-react";
+import { Check, MessageCircle } from "lucide-react";
 import { PageShell, PageHero, Section, Split, H2, CtaBand, ButtonLink } from "@/components/site/Page";
 import CourseJumpNav from "@/components/site/CourseJumpNav";
 import { courses } from "@/lib/pageContent";
 import { courseDetails } from "@/lib/courseDetails";
-import { APPLY_URL, batchBenefits } from "@/lib/siteContent";
+import { APPLY_URL, batchBenefits, whatsappUrl } from "@/lib/siteContent";
 import { pageMeta, SITE_URL } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 
@@ -99,6 +99,15 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
             <ButtonLink href={APPLY_URL} className="mt-5 w-full justify-center">
               Apply for Batch 1
             </ButtonLink>
+            <a
+              href={whatsappUrl(`Hi Summate, I have a question about the ${course.title} course.`)}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-3 flex min-h-11 items-center justify-center gap-2 text-[14px] font-semibold text-[#1C5E6E] transition-colors hover:text-[#0F2A31]"
+            >
+              <MessageCircle size={15} strokeWidth={2} aria-hidden="true" />
+              Ask a question on WhatsApp
+            </a>
           </div>
         }
       >

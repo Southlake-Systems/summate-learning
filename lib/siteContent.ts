@@ -40,6 +40,19 @@ export const site = {
   ],
 };
 
+/**
+ * WhatsApp is the primary contact channel until a lead form exists.
+ * The number is derived from `site.phone` so there is one place to change it.
+ */
+export const WHATSAPP_NUMBER = site.phone.replace(/\D/g, "");
+
+/** Deep link to WhatsApp, optionally with a prefilled message. */
+export function whatsappUrl(
+  message = "Hi Summate Learning, I have a question about the FDE program."
+) {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
 /* ------------------------------------------------------------------ *
  * NAVIGATION (Section 1)
  * ------------------------------------------------------------------ */
