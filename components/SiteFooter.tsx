@@ -74,7 +74,7 @@ export default function SiteFooter() {
   const { email, phone, address } = site;
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-[#0F2A31] text-[#A9BDB8]">
+    <footer className="relative overflow-hidden border-t border-white/10 bg-[#0F2A31] pb-[84px] text-[#A9BDB8] lg:pb-0">
 
       {/* Subtle top transition */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#9FDEAF]/40 to-transparent" />

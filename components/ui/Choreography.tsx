@@ -120,7 +120,7 @@ export function BackToTop() {
       onClick={() =>
         window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" })
       }
-      className={`fixed bottom-5 right-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white/90 text-[#0F2A31] shadow-[0_10px_30px_rgba(15, 42, 49,0.12)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:text-[#1C5E6E] sm:bottom-7 sm:right-7 ${
+      className={`fixed bottom-[92px] right-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white/90 text-[#0F2A31] shadow-[0_10px_30px_rgba(15, 42, 49,0.12)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:text-[#1C5E6E] sm:right-7 lg:bottom-7 ${
         visible ? "opacity-100" : "pointer-events-none translate-y-3 opacity-0"
       }`}
     >

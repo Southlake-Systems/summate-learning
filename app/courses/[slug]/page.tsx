@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check, MessageCircle } from "lucide-react";
+import { ArrowRight, Check, MessageCircle } from "lucide-react";
 import { PageShell, PageHero, Section, Split, H2, CtaBand, ButtonLink } from "@/components/site/Page";
 import CourseJumpNav from "@/components/site/CourseJumpNav";
 import { courses } from "@/lib/pageContent";
-import { courseDetails } from "@/lib/courseDetails";
+import { courseDetails, fdeAfterSyllabus } from "@/lib/courseDetails";
+import FdeComparison from "@/components/site/FdeComparison";
 import { APPLY_URL, batchBenefits, whatsappUrl } from "@/lib/siteContent";
 import { pageMeta, SITE_URL } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -31,6 +32,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 }
 
 const phaseColors = ["#1C5E6E", "#9FDEAF", "#F2A93B", "#24707F"];
+
+const FDE_HREF = "/courses/ai-augmented-forward-deployed-engineer";
 
 export default function CoursePage({ params }: { params: { slug: string } }) {
   const course = openCourses.find((c) => c.slug === params.slug);
@@ -97,7 +100,7 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
               Founding batch. Seats are limited so every learner gets attention and feedback.
             </p>
             <ButtonLink href={APPLY_URL} className="mt-5 w-full justify-center">
-              Apply for Batch 1
+              {course.flagship ? "Apply for FDE" : "Apply for Batch 1"}
             </ButtonLink>
             <a
               href={whatsappUrl(`Hi Summate, I have a question about the ${course.title} course.`)}
@@ -124,10 +127,12 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
 
       <CourseJumpNav
         items={[
+          ...(detail.role ? [{ id: "role", label: "The FDE role" }] : []),
           { id: "overview", label: "Overview" },
           { id: "batches", label: "Batches" },
           { id: "curriculum", label: "Curriculum" },
           { id: "week", label: "A typical week" },
+          ...(course.flagship ? [{ id: "compare", label: "FDE vs single courses" }] : []),
           { id: "tools", label: "Tools" },
           { id: "how-it-works", label: "How it works" },
           { id: "faq", label: "FAQ" },
@@ -135,6 +140,63 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
         applyHref={APPLY_URL}
         label="On this course"
       />
+
+      {/* FDE: the role in plain words, and the jobs it leads to */}
+      {detail.role && (
+        <Section tone="mist" id="role" className="scroll-mt-[128px]">
+          <Split title={detail.role.title}>
+            <p className="max-w-[62ch] text-[19px] leading-[1.65] text-[#0F2A31]">{detail.role.body}</p>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2">
+              <div className="rounded-3xl border border-[#9FDEAF] bg-white p-7 ring-2 ring-[#9FDEAF]/40">
+                <h3 className="font-display text-lg font-bold tracking-[-0.01em] text-[#1C5E6E]">Roles you can apply for after the course</h3>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {detail.role.roles.map((r) => (
+                    <li key={r} className="rounded-full bg-[#E9F4EF] px-3 py-1.5 text-[14px] font-medium text-[#0F2A31]">
+                      {r}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="rounded-3xl border border-slate-200 bg-white p-7">
+                <h3 className="font-display text-lg font-bold tracking-[-0.01em] text-[#1C5E6E]">Where it can lead with experience</h3>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {detail.role.later.map((r) => (
+                    <li key={r} className="rounded-full bg-slate-100 px-3 py-1.5 text-[14px] font-medium text-slate-700">
+                      {r}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <p className="mt-6 max-w-[62ch] text-[15px] leading-[1.65] text-slate-600">{detail.role.note}</p>
+          </Split>
+        </Section>
+      )}
+
+      {/* Single courses: the case for FDE, near the top */}
+      {detail.upsell && (
+        <Section className="!pb-0">
+          <aside className="rounded-3xl border border-[#F2A93B]/50 bg-[#FEF6E8] p-7 sm:p-9">
+            <div className="flex flex-wrap items-start justify-between gap-6">
+              <div className="max-w-[64ch]">
+                <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-[#0F2A31]">{detail.upsell.title}</h2>
+                <ul className="mt-5 space-y-3">
+                  {detail.upsell.points.map((pt) => (
+                    <li key={pt} className="flex gap-3 text-[15px] leading-[1.6] text-slate-700">
+                      <Check size={18} strokeWidth={2.4} aria-hidden="true" className="mt-0.5 shrink-0 text-[#1C5E6E]" />
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <ButtonLink href={FDE_HREF} variant="secondary" className="shrink-0">
+                See the FDE program
+                <ArrowRight size={16} aria-hidden="true" />
+              </ButtonLink>
+            </div>
+          </aside>
+        </Section>
+      )}
 
       {/* Overview */}
       <Section id="overview" className="scroll-mt-[128px]">
@@ -181,6 +243,37 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
           {detail.batches.note && <p className="mt-4 text-[14px] text-slate-500">{detail.batches.note}</p>}
         </Split>
       </Section>
+
+      {/* FDE: honest guidance for freshers */}
+      {detail.freshers && (
+        <Section>
+          <Split title={detail.freshers.title} lede={detail.freshers.intro}>
+            <div className="space-y-5 text-[16px] leading-[1.65] text-slate-700">
+              <p>{detail.freshers.roles}</p>
+              <p>{detail.freshers.edge}</p>
+            </div>
+            <h3 className="mt-10 font-display text-lg font-bold tracking-[-0.01em] text-[#1C5E6E]">Your path</h3>
+            <ol className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-stretch">
+              {detail.freshers.path.map((step, i) => (
+                <li key={step} className="flex flex-1 flex-col gap-3 sm:flex-row sm:items-center">
+                  <span
+                    className={`flex-1 rounded-2xl border p-5 text-[15px] font-semibold ${
+                      i === detail.freshers!.path.length - 1
+                        ? "border-[#0F2A31] bg-[#0F2A31] text-white"
+                        : "border-slate-200 bg-white text-[#0F2A31]"
+                    }`}
+                  >
+                    {step}
+                  </span>
+                  {i < detail.freshers!.path.length - 1 && (
+                    <ArrowRight size={20} aria-hidden="true" className="mx-auto shrink-0 rotate-90 text-[#1C5E6E] sm:rotate-0" />
+                  )}
+                </li>
+              ))}
+            </ol>
+          </Split>
+        </Section>
+      )}
 
       {/* On its own / part of FDE */}
       {flow && (
@@ -316,20 +409,48 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
             <p className="mt-4 text-[14px] text-slate-500">The syllabus is indicative and will be confirmed before the batch starts.</p>
           </div>
         </details>
+
+        {!course.flagship && (
+          <p className="mt-6 text-[16px] font-medium text-[#0F2A31]">
+            {fdeAfterSyllabus}{" "}
+            <Link href={FDE_HREF} className="font-semibold">
+              See the FDE program
+            </Link>
+          </p>
+        )}
       </Section>
 
       {/* Typical week */}
       <Section id="week" className="scroll-mt-[128px]">
         <H2>A typical week</H2>
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
-          {detail.week.map((w) => (
-            <div key={w.title} className="rounded-3xl border border-slate-200 bg-white p-7">
-              <h3 className="font-display text-lg font-bold tracking-[-0.01em] text-[#1C5E6E]">{w.title}</h3>
-              <p className="mt-2 text-[15px] leading-[1.6] text-slate-600">{w.body}</p>
+        {detail.week.map((group) => (
+          <div key={group.mode} className="mt-10">
+            <p className="text-[13px] font-bold uppercase tracking-[0.08em] text-[#1C5E6E]">{group.mode}</p>
+            <div className="mt-4 grid gap-4 md:grid-cols-3">
+              {group.items.map((w) => (
+                <div key={w.title} className="rounded-3xl border border-slate-200 bg-white p-7">
+                  <h3 className="font-display text-lg font-bold tracking-[-0.01em] text-[#1C5E6E]">{w.title}</h3>
+                  <p className="mt-2 text-[15px] leading-[1.6] text-slate-600">{w.body}</p>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </Section>
+
+      {/* FDE against the single courses */}
+      {course.flagship && (
+        <Section id="compare" className="scroll-mt-[128px]">
+          <H2 className="max-w-[24ch]">FDE or a single course?</H2>
+          <p className="mt-4 max-w-[62ch] text-[17px] leading-[1.7] text-slate-600">
+            FDE covers Full-Stack and DevOps side by side, then adds AI Engineering, Business Analysis and a real
+            client project, in less time than taking the two courses one after the other.
+          </p>
+          <div className="mt-10">
+            <FdeComparison />
+          </div>
+        </Section>
+      )}
 
       {/* Comparison */}
       <Section tone="mist">
@@ -426,7 +547,7 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
       <CtaBand
         title="Your next chapter can start here."
         body="Apply for the founding batch. We review applications on a rolling basis and will get in touch with next steps."
-        primary={{ label: "Apply for Batch 1", href: APPLY_URL }}
+        primary={{ label: course.flagship ? "Apply for FDE" : "Apply for Batch 1", href: APPLY_URL }}
         secondary={{
           label: "Ask a question on WhatsApp",
           href: whatsappUrl(`Hi Summate, I have a question about the ${course.title} course.`),

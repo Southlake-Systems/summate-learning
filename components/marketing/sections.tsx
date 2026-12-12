@@ -176,7 +176,7 @@ export function Hero() {
                 Flagship program:
               </span>
               <span className="font-medium text-slate-500">
-                Forward Deployed Engineer · 24 weeks. Full-Stack and DevOps also available on their own.
+                FDE: Full-Stack + DevOps + AI · 24 weeks offline in Kochi, or live online.
               </span>
             </p>
 
@@ -197,7 +197,7 @@ export function Hero() {
                 textColor="#0F2A31"
                 className="group px-7 py-3.5 text-sm font-bold shadow-[0_10px_28px_rgba(242, 169, 59,0.28)] transition-transform duration-300 hover:-translate-y-1"
               >
-                Apply for Batch 1
+                Apply for FDE
 
                 <Icon
                   name="ArrowRight"
@@ -849,7 +849,7 @@ export function WhySummate() {
   );
 }
 export function TrackCatalog() {
-  const tracks = courses.map((course, index) => ({
+  const tracks = courses.filter((course) => course.status === "open").map((course, index) => ({
     ...course,
     number: String(index + 1).padStart(2, "0"),
   }));
@@ -857,7 +857,7 @@ export function TrackCatalog() {
   const primary = tracks.find((track) => track.flagship) ?? tracks[0];
   const others = tracks.filter((track) => track.slug !== primary.slug);
   const ordered = [primary, ...others];
-  const categories = courses
+  const categories = tracks
     .map((course) => course.category)
     .filter((category, index, all) => all.indexOf(category) === index);
 
@@ -905,9 +905,9 @@ export function TrackCatalog() {
           </h2>
 
           <p data-reveal="rise" className="mt-5 max-w-2xl text-sm leading-7 text-slate-500 sm:text-base">
-            Start with our flagship Forward Deployed Engineer program, or take
-            Full-Stack or DevOps on its own. Every path is built around
-            practical skills, real work and what comes next.
+            Start with our flagship Forward Deployed Engineer program: Full-Stack,
+            DevOps and AI in one. Prefer a shorter start? Take Full-Stack or
+            DevOps on its own.
           </p>
         </div>
 
@@ -1150,8 +1150,14 @@ export function TrackCatalog() {
               </SpotlightCard>
 
               {/* ---------- Stand-alone courses ---------- */}
+              <p className="mt-3 w-fit rounded-2xl bg-white/90 px-4 py-2 text-[12px] font-bold text-[#0F2A31]">
+                Prefer a shorter start?{" "}
+                <span className="font-medium text-slate-600">
+                  Take Full-Stack or DevOps on its own, and upgrade to FDE by week 10.
+                </span>
+              </p>
               <div
-                className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"
+                className="grid gap-3 sm:grid-cols-2"
                 data-reveal-step="110"
               >
                 {others.map((track) => (
@@ -1314,6 +1320,7 @@ export function PersonaCards() {
       desc: "You have the qualification. Now it's time to build what's next.",
       quote: "From learning to doing.",
       image: "/personalcard1.webp",
+      cta: { label: "FDE · offline batch", href: "/courses/ai-augmented-forward-deployed-engineer#batches" },
       accent: "#1C5E6E",
       soft: "#E6F3EC",
       features: [
@@ -1338,6 +1345,7 @@ export function PersonaCards() {
       desc: "You're working, but you want to grow, switch roles or stay ahead.",
       quote: "Better skills. Bigger opportunities.",
       image: "/personalcard2.webp",
+      cta: { label: "FDE · online evening batch", href: "/courses/ai-augmented-forward-deployed-engineer#batches" },
       accent: "#9FDEAF",
       soft: "#E8F6EF",
       features: [
@@ -1362,6 +1370,7 @@ export function PersonaCards() {
       desc: "A different direction is possible. It's never too late to start again.",
       quote: "New skills. New possibilities.",
       image: "/personalcard3.webp",
+      cta: { label: "Start with Full-Stack", href: "/courses/ai-augmented-full-stack-developer" },
       accent: "#F2A93B",
       soft: "#FEF3DE",
       features: [
@@ -1651,7 +1660,7 @@ export function PersonaCards() {
                   ================================================= */}
 
                   <Link
-                    href={APPLY_URL}
+                    href={card.cta.href}
                     className="
                       mt-6 flex w-full items-center
                       justify-between rounded-xl
@@ -1663,7 +1672,7 @@ export function PersonaCards() {
                       hover:bg-slate-50
                     "
                   >
-                    <span>Explore this path</span>
+                    <span>{card.cta.label}</span>
 
                     <span
                       className="
@@ -1725,7 +1734,7 @@ export function PersonaCards() {
           </div>
 
           <Link
-            href={APPLY_URL}
+            href="/courses"
             className="
               group inline-flex min-h-11 items-center gap-2
               text-sm font-bold text-[#0F2A31]
@@ -2682,25 +2691,25 @@ export function BatchBenefits() {
 /* ---------------- 09. Tool Strip ---------------- */
 export function ToolStrip() {
   // Self-hosted so the strip makes no third-party requests.
+  // Matches the tools in the course syllabi (lib/courseDetails.ts).
   const toolLogos = [
-    { title: "VS Code", src: "/tools/vscode.svg" },
-    { title: "Next.js", src: "/tools/nextjs.svg" },
+    { title: "TypeScript", src: "/tools/typescript.svg" },
     { title: "React", src: "/tools/react.svg" },
-    { title: "Tailwind CSS", src: "/tools/tailwindcss.svg" },
     { title: "Node.js", src: "/tools/nodejs.svg" },
     { title: "Python", src: "/tools/python.svg" },
-    { title: "Django", src: "/tools/django.svg" },
     { title: "PostgreSQL", src: "/tools/postgresql.svg" },
-    { title: "MongoDB", src: "/tools/mongodb.svg" },
+    { title: "Redis", src: "/tools/redis.svg" },
     { title: "Git", src: "/tools/git.svg" },
     { title: "GitHub", src: "/tools/github.svg" },
+    { title: "GitHub Actions", src: "/tools/githubactions.svg" },
+    { title: "Linux", src: "/tools/linux.svg" },
+    { title: "Azure", src: "/tools/azure.svg" },
     { title: "AWS", src: "/tools/aws.svg" },
     { title: "Docker", src: "/tools/docker.svg" },
-    { title: "Figma", src: "/tools/figma.svg" },
-    { title: "Postman", src: "/tools/postman.svg" },
-    { title: "Linux", src: "/tools/linux.svg" },
-    { title: "Vercel", src: "/tools/vercel.svg" },
-    { title: "Firebase", src: "/tools/firebase.svg" },
+    { title: "Kubernetes", src: "/tools/kubernetes.svg" },
+    { title: "Terraform", src: "/tools/terraform.svg" },
+    { title: "Prometheus", src: "/tools/prometheus.svg" },
+    { title: "Grafana", src: "/tools/grafana.svg" },
     { title: "OpenAI", src: "/tools/openai.svg" },
     {
       title: "And more",

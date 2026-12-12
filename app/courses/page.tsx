@@ -6,6 +6,8 @@ import CourseJumpNav from "@/components/site/CourseJumpNav";
 import { courses } from "@/lib/pageContent";
 import { APPLY_URL, community } from "@/lib/siteContent";
 import { pageMeta } from "@/lib/seo";
+import FdeComparison from "@/components/site/FdeComparison";
+import { fdeComparison } from "@/lib/fdeComparison";
 
 export const metadata: Metadata = pageMeta({
   title: "Forward Deployed Engineer, Full-Stack & DevOps Courses",
@@ -69,7 +71,7 @@ export default function CoursesPage() {
                   href={APPLY_URL}
                   className="inline-flex h-12 items-center rounded-full border border-white/25 px-6 text-[15px] font-semibold text-white transition-colors hover:border-white hover:text-white"
                 >
-                  Apply for Batch 1
+                  Apply for FDE
                 </Link>
               </div>
             </div>
@@ -102,12 +104,21 @@ export default function CoursesPage() {
         </article>
       </Section>
 
+      {/* FDE against the single courses */}
+      <Section tone="mist">
+        <H2 className="max-w-[24ch]">{fdeComparison.title}</H2>
+        <p className="mt-4 max-w-[62ch] text-[17px] leading-[1.7] text-slate-600">{fdeComparison.lede}</p>
+        <div className="mt-10">
+          <FdeComparison showProgramLink />
+        </div>
+      </Section>
+
       {/* Also enrolling */}
       {enrolling.length > 0 && (
-        <Section tone="mist">
+        <Section>
           <Split
-            title="Also enrolling for Batch 1"
-            lede="Each course is complete on its own. Take one, or build up to the Forward Deployed Engineer program."
+            title="Prefer a shorter start?"
+            lede="Full-Stack and DevOps are each complete on their own. You can upgrade to FDE by week 10 and pay only the difference."
           >
             <ul className="space-y-4">
               {enrolling.map((c) => (
