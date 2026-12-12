@@ -427,7 +427,10 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
         title="Your next chapter can start here."
         body="Apply for the founding batch. We review applications on a rolling basis and will get in touch with next steps."
         primary={{ label: "Apply for Batch 1", href: APPLY_URL }}
-        secondary={{ label: "Ask a question", href: "/contact?topic=course" }}
+        secondary={{
+          label: "Ask a question on WhatsApp",
+          href: whatsappUrl(`Hi Summate, I have a question about the ${course.title} course.`),
+        }}
       />
     </PageShell>
   );
