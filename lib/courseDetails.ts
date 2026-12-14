@@ -1,8 +1,12 @@
 /**
  * Full detail-page content for each course.
  * Copy follows the course detail briefs for the Full-Stack, DevOps and
- * Forward Deployed Engineer programmes (Batch 1, January 2027).
+ * Forward Deployed Engineer programmes (Batch 1, 10 January 2027).
  */
+
+import { BATCH_START, SEATS_LINE } from "./batch";
+import { placementFaqs } from "./placement";
+import { site } from "./siteContent";
 
 export type CourseDetail = {
   seo: { title: string; description: string };
@@ -38,7 +42,29 @@ export type CourseDetail = {
     headers: string[];
     rows: string[][];
   };
-  week: { title: string; body: string }[];
+  /** One set of cards per mode, because online and offline weeks differ. */
+  week: { mode: string; items: { title: string; body: string }[] }[];
+  /** FDE only: what the role is, in plain words, and the jobs it leads to. */
+  role?: {
+    title: string;
+    body: string;
+    roles: string[];
+    later: string[];
+    note: string;
+  };
+  /** FDE only: honest guidance for freshers on the path into an FDE role. */
+  freshers?: {
+    title: string;
+    intro: string;
+    roles: string;
+    edge: string;
+    path: string[];
+  };
+  /** Single courses only: the case for choosing FDE instead, near the top. */
+  upsell?: {
+    title: string;
+    points: string[];
+  };
   comparison: { area: string; traditional: string; batch: string }[];
   tools: string[];
   steps: { title: string; body: string }[];
@@ -47,7 +73,7 @@ export type CourseDetail = {
 
 const batchFaq = {
   q: "When does the course start?",
-  a: "Batch 1 starts in January 2027. Exact dates will be confirmed in writing before enrolment.",
+  a: `Batch 1 starts on ${BATCH_START}. There are ${SEATS_LINE}.`,
 };
 const noExperienceFaq = {
   q: "Do I need coding experience?",
@@ -67,30 +93,59 @@ const certificateFaq = {
 };
 const costFaq = {
   q: "How much does it cost?",
-  a: "Fees, instalment options and refund terms will be shared in writing before you enrol.",
+  a: `Contact us for fee details: call or WhatsApp ${site.phone}. There is an early-bird offer for Batch 1, and instalments are available. Refund terms are shared in writing before you enrol.`,
 };
-const placementFaq = {
-  q: "Is there placement support?",
-  a: "Yes. It includes the Saturday Interview Lab, resume and LinkedIn reviews, and placement drives. The full scope and terms will be published once finalised.",
+const placementFaq = placementFaqs[0];
+
+const offlineWeek = (days: string) => ({
+  mode: "Offline batch",
+  items: [
+    {
+      title: "Learn, then build",
+      body: `${days}, in person. Each day is a short lesson followed by guided lab work with a teaching assistant.`,
+    },
+    {
+      title: "Friday build day",
+      body: "Code review, a short demo from every learner, and a deliverable added to your GitHub portfolio.",
+    },
+    {
+      title: "Saturday Interview Lab",
+      body: "Coding and technical problems one week, mock interviews and resume work the next.",
+    },
+  ],
+});
+
+const labsBetweenSessions = {
+  title: "Labs between sessions",
+  body: "Finish each lab in your own time, with mentor support, and push your work to GitHub before the next class.",
 };
 
-const typicalWeek = [
-  {
-    title: "Learn, then build",
-    body: "Offline: Monday to Friday. Online: three evenings a week. Each session is a short lesson followed by guided lab work.",
-  },
-  {
-    title: "Friday build day",
-    body: "Code review, a short demo from every learner, and a deliverable added to your GitHub portfolio.",
-  },
-  {
-    title: "Saturday Interview Lab",
-    body: "Coding and technical problems one week, mock interviews and resume work the next. Online learners join a Sunday session.",
-  },
-];
+const sundayLab = {
+  title: "Sunday lab and Interview Lab",
+  body: "An optional Sunday session for extra help, plus interview practice: technical problems one week, mock interviews and resume work the next.",
+};
+
+/** Online timetables: Full-Stack and DevOps use different evenings, so FDE online learners can attend both. */
+const FS_ONLINE_DAYS = "Monday, Wednesday and Friday";
+const DEVOPS_ONLINE_DAYS = "Tuesday, Thursday and Saturday";
+
+const onlineTimetableNote = `Online, Full-Stack runs ${FS_ONLINE_DAYS} and DevOps runs ${DEVOPS_ONLINE_DAYS}. FDE online learners attend both, which is why FDE online runs every evening.`;
 
 const flowNoteFs =
   "You learn alongside FDE learners, on the same project. You can upgrade to FDE by week 10 and pay only the difference.";
+
+const fdeUpsell = (otherCourse: string) => ({
+  title: "Want more job options? Look at FDE.",
+  points: [
+    `FDE includes this course and the ${otherCourse} course, plus AI Engineering, Business Analysis and a project delivered to a real client.`,
+    "Taking Full-Stack and DevOps separately takes 26 weeks offline. FDE covers both in 24, because the tracks run side by side.",
+    "Already started? You can upgrade to FDE by week 10 and pay only the difference.",
+    onlineTimetableNote,
+  ],
+});
+
+export const fdeAfterSyllabus =
+  "FDE learners also cover AI Engineering and deliver a project to a real client.";
 
 const sharedFlowBlocks = {
   fs: {
@@ -127,12 +182,12 @@ export const courseDetails: Record<string, CourseDetail> = {
     seo: {
       title: "AI-Augmented Full-Stack Developer Course",
       description:
-        "A 12-week live Full-Stack Developer course in Kochi and online: JavaScript, TypeScript, React, Node.js, PostgreSQL and AI. Batch 1 starts in January 2027.",
+        "A 12-week live Full-Stack Developer course in Kochi and online: JavaScript, TypeScript, React, Node.js, PostgreSQL and AI. Batch 1 starts on 10 January 2027.",
     },
     meta: [
       { label: "Duration", value: "12 weeks offline · 16 weeks online" },
       { label: "Mode", value: "Offline (Kochi) · Online" },
-      { label: "Batch 1 starts", value: "January 2027" },
+      { label: "Batch 1 starts", value: BATCH_START },
     ],
     lede: "Build complete web apps, front to back, with AI as your working tool.",
     alt: "Take it on its own, or as part of the 24-week Forward Deployed Engineer program.",
@@ -158,7 +213,7 @@ export const courseDetails: Record<string, CourseDetail> = {
           tag: "Online · Live classes",
           title: "16 weeks",
           points: [
-            "Monday, Wednesday and Friday, 7:00–9:30 pm, live",
+            `${FS_ONLINE_DAYS}, 7:00–9:30 pm, live`,
             "Labs between sessions, with mentor support",
             "Optional Sunday lab and Interview Lab",
             "Best for working professionals and students",
@@ -242,7 +297,21 @@ export const courseDetails: Record<string, CourseDetail> = {
         ["12", "Demo day, mock interviews, portfolio and resume", "Final demo and certificate"],
       ],
     },
-    week: typicalWeek,
+    week: [
+      offlineWeek("Monday to Friday"),
+      {
+        mode: "Online batch",
+        items: [
+          {
+            title: "Live classes, three evenings",
+            body: `${FS_ONLINE_DAYS}, 7:00–9:30 pm. Each session is a short lesson followed by guided lab work.`,
+          },
+          labsBetweenSessions,
+          sundayLab,
+        ],
+      },
+    ],
+    upsell: fdeUpsell("DevOps Engineer"),
     comparison: [
       { area: "Coding", traditional: "Copying along with videos", batch: "Short lessons, then 2 hours of guided lab every day" },
       { area: "AI tools", traditional: "Banned, or used as a shortcut", batch: "AI-assisted coding taught openly, plus building an AI feature" },
@@ -291,12 +360,12 @@ export const courseDetails: Record<string, CourseDetail> = {
     seo: {
       title: "AI-Augmented DevOps Engineer Course",
       description:
-        "A 14-week live DevOps Engineer course in Kochi and online: Linux, Azure, AWS, CI/CD, Docker, Kubernetes, Terraform and monitoring. Batch 1 starts in January 2027.",
+        "A 14-week live DevOps Engineer course in Kochi and online: Linux, Azure, AWS, CI/CD, Docker, Kubernetes, Terraform and monitoring. Batch 1 starts on 10 January 2027.",
     },
     meta: [
       { label: "Duration", value: "14 weeks offline · 18 weeks online" },
       { label: "Mode", value: "Offline (Kochi) · Online" },
-      { label: "Batch 1 starts", value: "January 2027" },
+      { label: "Batch 1 starts", value: BATCH_START },
     ],
     lede: "Take apps from code to cloud, then automate, secure and monitor them.",
     alt: "Take it on its own, or as part of the 24-week Forward Deployed Engineer program.",
@@ -322,7 +391,7 @@ export const courseDetails: Record<string, CourseDetail> = {
           tag: "Online · Live classes",
           title: "18 weeks",
           points: [
-            "Tuesday, Thursday and Saturday, 7:00–9:30 pm, live",
+            `${DEVOPS_ONLINE_DAYS}, 7:00–9:30 pm, live`,
             "Labs between sessions, with mentor support",
             "Optional Sunday lab and Interview Lab",
             "Best for working professionals and students",
@@ -414,7 +483,21 @@ export const courseDetails: Record<string, CourseDetail> = {
         ["14", "Capstone demo, mock interviews, AZ-400 study plan", "Demo and certificate"],
       ],
     },
-    week: typicalWeek,
+    week: [
+      offlineWeek("Monday to Friday"),
+      {
+        mode: "Online batch",
+        items: [
+          {
+            title: "Live classes, three evenings",
+            body: `${DEVOPS_ONLINE_DAYS}, 7:00–9:30 pm. Each session is a short lesson followed by guided lab work.`,
+          },
+          labsBetweenSessions,
+          sundayLab,
+        ],
+      },
+    ],
+    upsell: fdeUpsell("Full-Stack Developer"),
     comparison: [
       { area: "Tools", traditional: "A long list of tools, each taught alone", batch: "Every tool is added to the same app as it moves toward production" },
       { area: "Cloud", traditional: "Clicking through one cloud console", batch: "Azure-first and automated, with AWS essentials" },
@@ -473,17 +556,17 @@ export const courseDetails: Record<string, CourseDetail> = {
     seo: {
       title: "Forward Deployed Engineer Course (FDE) in Kochi & Online",
       description:
-        "Join Summate's 24-week AI-Augmented Forward Deployed Engineer (FDE) course in Kochi or online. Learn full-stack, DevOps, applied AI and client delivery. Batch 1 starts in January 2027.",
+        "Join Summate's 24-week AI-Augmented Forward Deployed Engineer (FDE) course in Kochi or online. Learn full-stack, DevOps, applied AI and client delivery. Batch 1 starts on 10 January 2027.",
     },
     meta: [
       { label: "Duration", value: "24 weeks offline · 30 weeks online" },
       { label: "Mode", value: "Offline (Kochi) · Online" },
-      { label: "Batch 1 starts", value: "January 2027" },
+      { label: "Batch 1 starts", value: BATCH_START },
     ],
-    lede: "Full-Stack + DevOps + AI Engineering + Business Analysis, in one program. Also known as the FDE course. Build, ship and run real software and AI for real businesses.",
+    lede: "FDE: Full-Stack + DevOps + AI, plus Business Analysis, in one program. Build, ship and run real software and AI for real businesses.",
     alt: "Or take Full-Stack Developer or DevOps Engineer on its own.",
     glance:
-      "A Forward Deployed Engineer works where software meets the customer. In this program you build one real product from scratch, ship it to the cloud, add AI to it, and then deliver a new solution to a real partner business. No prior coding experience is needed, just commitment to a full-time, hands-on program.",
+      "A Forward Deployed Engineer works where software meets the customer. In this program you build one real product from scratch, ship it to the cloud, add AI to it, and then deliver a new solution to a real partner business. No prior coding experience is needed, just commitment: full-time offline, or every evening online.",
     outcomes: [
       "Full-stack skills: JavaScript, TypeScript, React, Node.js, Python and PostgreSQL",
       "Cloud and DevOps skills: Linux, CI/CD, Docker, Kubernetes, Terraform and monitoring on Azure and AWS",
@@ -508,8 +591,8 @@ export const courseDetails: Record<string, CourseDetail> = {
           tag: "Online · Live classes",
           title: "30 weeks (about 7 months)",
           points: [
-            "Weeks 1–18: Full-Stack and DevOps evening classes, Monday to Saturday, 7:00–9:30 pm",
-            "Weeks 17–30: AI engineering, business analysis and client capstone every evening, plus a Sunday lab",
+            `Weeks 1–18: Full-Stack (${FS_ONLINE_DAYS}) and DevOps (${DEVOPS_ONLINE_DAYS}) together, 7:00–9:30 pm`,
+            "Weeks 19–30: AI engineering, business analysis and client capstone every evening, plus a Sunday lab",
             "Weekly online communication session",
             "Best for working professionals who can commit every evening",
           ],
@@ -628,13 +711,45 @@ export const courseDetails: Record<string, CourseDetail> = {
       ],
     },
     week: [
+      offlineWeek("Monday to Friday, full day"),
       {
-        title: "Learn, then build",
-        body: "Offline: Monday to Friday, full day. Online: every evening, Monday to Saturday, plus a Sunday lab. Each session is a short lesson followed by guided lab work.",
+        mode: "Online batch",
+        items: [
+          {
+            title: "Live classes, every evening",
+            body: `Monday to Saturday, 7:00–9:30 pm. In weeks 1–18 you attend both timetables: Full-Stack on ${FS_ONLINE_DAYS}, and DevOps on ${DEVOPS_ONLINE_DAYS}.`,
+          },
+          labsBetweenSessions,
+          {
+            title: "Sunday lab and Interview Lab",
+            body: "A Sunday lab every week, plus interview practice: technical problems one week, mock interviews and resume work the next.",
+          },
+        ],
       },
-      typicalWeek[1],
-      typicalWeek[2],
     ],
+    role: {
+      title: "What is a Forward Deployed Engineer?",
+      body: "An FDE builds software and AI for a real client, deploys it, and works with that client directly. It combines a developer, a cloud engineer and a consultant in one role.",
+      roles: [
+        "Solutions engineer",
+        "Implementation engineer",
+        "Deployment engineer",
+        "Integration engineer",
+        "Associate FDE",
+        "Junior AI developer",
+        "Full-stack developer",
+        "DevOps or cloud engineer",
+      ],
+      later: ["Forward Deployed Engineer", "AI engineer", "Solutions architect", "Technical consultant"],
+      note: "Most companies hire Forward Deployed Engineers with some experience. FDE graduates start in the roles above, with a real client project that most freshers do not have.",
+    },
+    freshers: {
+      title: "Just graduated? Here's where FDE takes you.",
+      intro: "Most companies hire Forward Deployed Engineers with a few years of experience. So we prepare you for the roles freshers actually get hired into, and give you the experience that leads to FDE.",
+      roles: "Roles you can apply for after the course: solutions engineer, implementation engineer, deployment engineer, integration engineer, associate FDE, junior AI developer, full-stack developer and DevOps engineer.",
+      edge: "What sets you apart from other freshers: a real project delivered to a real business, with your own client discovery, demo and handover. Most fresher resumes only show college projects.",
+      path: ["FDE course", "A junior solutions, deployment or developer role", "Forward Deployed Engineer within 1 to 3 years"],
+    },
     comparison: [
       { area: "Scope", traditional: "Only coding, or only cloud", batch: "Full-stack, DevOps and applied AI in one program" },
       { area: "Projects", traditional: "Many small, disconnected demos", batch: "One app that grows every week, then a real client capstone" },
@@ -671,12 +786,16 @@ export const courseDetails: Record<string, CourseDetail> = {
       { title: "Learn Where You Are", body: "Beginners get a warm-up pack and a study buddy. Experienced learners can test out of the foundation weeks." },
       { title: "Learn and Apply", body: "A short lesson, then a guided lab, with a deliverable every Friday." },
       { title: "Build Your Capability", body: "Grow one app from code to cloud to AI, then deliver for a real business." },
-      { title: "Take the Next Step", body: "Defend your capstone, practise interviews, and move into an FDE, solutions or AI engineering role." },
+      { title: "Take the Next Step", body: "Defend your capstone, practise interviews, and move into a solutions, deployment, developer or AI role, and on to FDE." },
     ],
     faqs: [
       {
         q: "What is a Forward Deployed Engineer?",
         a: "An engineer who works directly with a client, understands their problem, and builds, deploys and supports the software and AI that solves it.",
+      },
+      {
+        q: "Can a fresher get an FDE job straight after the course?",
+        a: "Usually not straight away. Most companies hire Forward Deployed Engineers with a few years of experience. After the course, freshers apply for solutions, implementation, deployment and integration engineer roles, associate FDE and junior AI developer roles, and full-stack and DevOps roles. The real client project sets you apart, and most people move into an FDE role within one to three years.",
       },
       {
         q: "Can I attend offline or online?",

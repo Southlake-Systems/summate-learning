@@ -331,6 +331,7 @@ export function CtaBand({
               {secondary && (
                 <Link
                   href={secondary.href}
+                  {...(/^https?:\/\//.test(secondary.href) ? { target: "_blank", rel: "noreferrer" } : {})}
                   className="inline-flex h-12 items-center rounded-full border border-white/25 px-6 text-[15px] font-semibold text-white transition-colors hover:border-white hover:text-white"
                 >
                   {secondary.label}

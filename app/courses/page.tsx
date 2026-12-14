@@ -4,13 +4,16 @@ import { ArrowUpRight, Bell } from "lucide-react";
 import { PageShell, PageHero, Section, Split, H2, CtaBand, ButtonLink } from "@/components/site/Page";
 import CourseJumpNav from "@/components/site/CourseJumpNav";
 import { courses } from "@/lib/pageContent";
-import { APPLY_URL, community } from "@/lib/siteContent";
+import { APPLY_URL, community, feeDetailsUrl } from "@/lib/siteContent";
+import { BATCH_START, SEATS_LINE } from "@/lib/batch";
 import { pageMeta } from "@/lib/seo";
+import FdeComparison from "@/components/site/FdeComparison";
+import { fdeComparison } from "@/lib/fdeComparison";
 
 export const metadata: Metadata = pageMeta({
   title: "Forward Deployed Engineer, Full-Stack & DevOps Courses",
   description:
-    "Online and offline courses from Summate Learning in Kochi, Kerala. Start with the flagship Forward Deployed Engineer program, or take the Full-Stack Developer or DevOps Engineer course on its own. Batch 1 starts January 2027.",
+    "Online and offline courses from Summate Learning in Kochi, Kerala. Start with the flagship Forward Deployed Engineer program, or take the Full-Stack Developer or DevOps Engineer course on its own. Batch 1 starts 10 January 2027.",
   path: "/courses",
 });
 
@@ -69,9 +72,17 @@ export default function CoursesPage() {
                   href={APPLY_URL}
                   className="inline-flex h-12 items-center rounded-full border border-white/25 px-6 text-[15px] font-semibold text-white transition-colors hover:border-white hover:text-white"
                 >
-                  Apply for Batch 1
+                  Apply for FDE
                 </Link>
               </div>
+              <a
+                href={feeDetailsUrl(`the ${featured.title} program`)}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-5 inline-flex min-h-11 items-center text-[15px] font-semibold text-[#9FDEAF] hover:text-white"
+              >
+                Get fee details · Early-bird offer and instalments available →
+              </a>
             </div>
 
             <div className="flex flex-col justify-end gap-8">
@@ -79,7 +90,8 @@ export default function CoursesPage() {
                 {[
                   { k: "Duration", v: featured.duration },
                   { k: "Format", v: featured.format },
-                  { k: "Starts", v: "Jan 2027" },
+                  { k: "Starts", v: BATCH_START },
+                  { k: "Seats", v: SEATS_LINE },
                 ].map((m) => (
                   <div key={m.k} className="flex items-baseline justify-between gap-5 px-4 py-3.5">
                     <dt className="text-[12px] font-medium text-slate-500">{m.k}</dt>
@@ -102,12 +114,21 @@ export default function CoursesPage() {
         </article>
       </Section>
 
+      {/* FDE against the single courses */}
+      <Section tone="mist">
+        <H2 className="max-w-[24ch]">{fdeComparison.title}</H2>
+        <p className="mt-4 max-w-[62ch] text-[17px] leading-[1.7] text-slate-600">{fdeComparison.lede}</p>
+        <div className="mt-10">
+          <FdeComparison showProgramLink />
+        </div>
+      </Section>
+
       {/* Also enrolling */}
       {enrolling.length > 0 && (
-        <Section tone="mist">
+        <Section>
           <Split
-            title="Also enrolling for Batch 1"
-            lede="Each course is complete on its own. Take one, or build up to the Forward Deployed Engineer program."
+            title="Prefer a shorter start?"
+            lede="Full-Stack and DevOps are each complete on their own. You can upgrade to FDE by week 10 and pay only the difference."
           >
             <ul className="space-y-4">
               {enrolling.map((c) => (
@@ -120,7 +141,7 @@ export default function CoursesPage() {
                   <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                     <p className="text-[13px] font-semibold text-[#1C5E6E]">{c.category}</p>
                     <p className="text-[13px] font-medium text-slate-500">
-                      {c.duration}, {c.format.toLowerCase()}
+                      {c.duration}, {c.format.toLowerCase()} · Starts {BATCH_START}
                     </p>
                   </div>
                   <h3 className="mt-2 font-display text-2xl font-bold tracking-[-0.02em] text-[#1C5E6E]">{c.title}</h3>
@@ -141,6 +162,14 @@ export default function CoursesPage() {
                         View the course
                         <ArrowUpRight size={15} aria-hidden="true" />
                       </Link>
+                      <a
+                        href={feeDetailsUrl(`the ${c.title} course`)}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex min-h-11 items-center text-sm font-semibold text-[#1C5E6E] hover:text-[#14454F]"
+                      >
+                        Get fee details
+                      </a>
                       <Link
                         href={APPLY_URL}
                         className="inline-flex min-h-11 items-center rounded-full bg-[#F2A93B] px-4 text-sm font-bold text-[#0F2A31] transition-colors hover:bg-[#D98A1F]"

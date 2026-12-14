@@ -13,8 +13,15 @@ function isActive(pathname: string, item: NavItem) {
   return pathname === item.href || pathname.startsWith(`${item.href}/`);
 }
 
+const FDE_PATH = "/courses/ai-augmented-forward-deployed-engineer";
+const SINGLE_COURSE_PATHS = ["/courses/ai-augmented-full-stack-developer", "/courses/devops-engineering"];
+
 export default function SiteNav() {
   const pathname = usePathname() ?? "/";
+  // FDE is the default choice: the header says so on the home and FDE pages.
+  const applyLabel = pathname === "/" || pathname === FDE_PATH ? "Apply for FDE" : nav.primaryCta.label;
+  // The mobile bar pushes FDE everywhere except the single-course pages.
+  const barApplyLabel = SINGLE_COURSE_PATHS.includes(pathname) ? "Apply now" : "Apply for FDE";
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
@@ -58,6 +65,7 @@ export default function SiteNav() {
   }, [openMenu]);
 
   return (
+    <>
     <header
       className={`sticky top-0 z-50 w-full border-b transition-all duration-300 ${
         scrolled
@@ -169,7 +177,7 @@ export default function SiteNav() {
             href={nav.primaryCta.href}
             className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F2A93B] px-5 py-2.5 text-[14px] font-semibold text-[#0F2A31] transition-colors duration-200 hover:bg-[#D98A1F] hover:text-[#0F2A31]"
           >
-            {nav.primaryCta.label}
+            {applyLabel}
             <Icon
               name="ArrowUpRight"
               size={15}
@@ -251,12 +259,39 @@ export default function SiteNav() {
               href={nav.primaryCta.href}
               className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#0F2A31] py-3.5 text-[15px] font-semibold text-white hover:bg-[#1C5E6E] hover:text-white"
             >
-              {nav.primaryCta.label}
+              {applyLabel}
               <Icon name="ArrowUpRight" size={15} strokeWidth={2.3} />
             </Link>
           </div>
         </nav>
       </div>
     </header>
+
+      {/* Mobile: Apply and WhatsApp always one tap away */}
+      <div
+        className={`fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur-md lg:hidden ${
+          mobileOpen ? "hidden" : ""
+        }`}
+      >
+        <div className="mx-auto flex max-w-md gap-2">
+          <Link
+            href={nav.primaryCta.href}
+            className="flex min-h-12 flex-1 items-center justify-center gap-1.5 rounded-full bg-[#F2A93B] text-[15px] font-bold text-[#0F2A31] transition-colors hover:bg-[#D98A1F]"
+          >
+            {barApplyLabel}
+            <Icon name="ArrowUpRight" size={15} strokeWidth={2.4} />
+          </Link>
+          <a
+            href={whatsappUrl()}
+            target="_blank"
+            rel="noreferrer"
+            className="flex min-h-12 flex-1 items-center justify-center gap-1.5 rounded-full border border-[#25D366]/60 bg-[#25D366]/10 text-[15px] font-bold text-[#0F2A31] transition-colors hover:bg-[#25D366]/20"
+          >
+            <Icon name="MessageCircle" size={16} strokeWidth={2} />
+            WhatsApp us
+          </a>
+        </div>
+      </div>
+    </>
   );
 }

@@ -13,6 +13,8 @@ export const metadata: Metadata = pageMeta({
 const expectIcons = [BookOpenCheck, Briefcase, MessageSquareText, Globe2];
 
 export default function FacultyPage() {
+  const namedPeople = faculty.people.filter((p) => p.name);
+
   return (
     <PageShell>
       <PageHero
@@ -46,19 +48,19 @@ export default function FacultyPage() {
         </div>
       </Section>
 
-      <Section tone="mist">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+      {/* Only named people are shown; empty "To be announced" cards made the team look unready. */}
+      {namedPeople.length > 0 && (
+        <Section tone="mist">
           <H2>Our faculty &amp; mentors</H2>
-          <p className="text-[14px] text-slate-500">Profiles will be published as the team for Batch 1 is finalised.</p>
-        </div>
-        <ul className="mt-12 grid gap-5 md:grid-cols-3">
-          {faculty.people.map((p, i) => (
-            <li key={p.name ?? `tba-${i}`}>
-              <PersonCard {...p} />
-            </li>
-          ))}
-        </ul>
-      </Section>
+          <ul className="mt-12 grid gap-5 md:grid-cols-3">
+            {namedPeople.map((p) => (
+              <li key={p.name}>
+                <PersonCard {...p} />
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
 
       <CtaBand
         title={faculty.join.title}

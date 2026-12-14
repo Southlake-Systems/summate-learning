@@ -281,6 +281,7 @@ export default function FounderPage() {
                 </span>
               </div>
             </div>
+            {awards.others.length > 0 && (
             <ul className="mt-6 grid gap-3">
               {awards.others.map((a) => (
                 <li key={a} className="flex gap-3 text-[16px] leading-[1.6] text-slate-700">
@@ -289,9 +290,12 @@ export default function FounderPage() {
                 </li>
               ))}
             </ul>
-            <ClampText className="mt-6">
-              <p className="max-w-[62ch] text-[15px] leading-[1.7] text-slate-600">{awards.note}</p>
-            </ClampText>
+            )}
+            {awards.note && (
+              <ClampText className="mt-6">
+                <p className="max-w-[62ch] text-[15px] leading-[1.7] text-slate-600">{awards.note}</p>
+              </ClampText>
+            )}
           </div>
         </div>
       </Section>
