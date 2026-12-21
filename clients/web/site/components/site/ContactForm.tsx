@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ChevronDown, Mail } from "lucide-react";
 import { contactTopics } from "@/lib/pageContent";
-import { site } from "@/lib/siteContent";
+import { useSite } from "@/components/site/SiteProvider";
 import { trackGA, trackMeta } from "@/lib/analytics";
 
 /**
@@ -11,6 +11,7 @@ import { trackGA, trackMeta } from "@/lib/analytics";
  * pre-filled and addressed to the Summate inbox.
  */
 export default function ContactForm({ defaultTopic = "course" }: { defaultTopic?: string }) {
+  const { site } = useSite();
   const [opened, setOpened] = useState(false);
   const initialTopic = contactTopics.some((t) => t.value === defaultTopic) ? defaultTopic : "course";
   const [topicValue, setTopicValue] = useState(initialTopic);

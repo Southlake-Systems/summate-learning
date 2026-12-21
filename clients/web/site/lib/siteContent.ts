@@ -4,59 +4,10 @@
  */
 
 /**
- * Where every "Apply for Batch 1" action sends people: straight to the Google
- * Form, with no on-site step in between. /apply redirects here too.
+ * Text in {braces} is filled from the CMS by `t()` in lib/live.ts: the next
+ * batch, its dates and seats, the phone number, and where Apply goes.
  */
-export const APPLY_FORM_URL = "https://forms.gle/4eKQr8fet8eVJkUz9";
-export const APPLY_URL = APPLY_FORM_URL;
-
-/** Membership form behind every "Join the Summate Circle" action. */
-export const CIRCLE_FORM_URL =
-  "https://docs.google.com/forms/d/e/1FAIpQLSe0FL62WtcfatImROrNSoiS_vjEpKin4bAKDIF4bxNle3yjIA/viewform?usp=header";
-
-export const site = {
-  name: "Summate Learning",
-  tagline: "Flagship Program: AI-Augmented Forward Deployed Engineer Online & Offline · Batch 1 starts 10 January 2027",
-  legalName: "Summate Learning LLP",
-  email: "hello@summatelearning.com",
-  /** Job applications go to their own inbox so they never sit in the general queue. */
-  careersEmail: "careers@summatelearning.com",
-  phone: "+91 92928 38222",
-  location: "Kochi, Kerala, India",
-  address: [
-    "Summate Learning LLP",
-    "43/1574, Suite No. 053, Calm Workspaces,",
-    "Kochappilly Road, Near NH Bypass Flyover,",
-    "Palarivattom, Ernakulam, Kerala - 682025",
-  ],
-  regions: ["Kerala", "Tamil Nadu", "Karnataka", "Telangana", "Andhra Pradesh"],
-  social: [
-    { label: "Instagram", href: "https://www.instagram.com/summatelearning.official" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/company/summate-learning/" },
-    { label: "Threads", href: "https://www.threads.com/@summatelearning.official" },
-    { label: "Facebook", href: "https://www.facebook.com/share/1DRzqzX83K/" },
-    { label: "YouTube", href: "https://youtube.com/@summatelearning" },
-    { label: "X", href: "https://x.com/SummateLearning" },
-  ],
-};
-
-/**
- * WhatsApp is the primary contact channel until a lead form exists.
- * The number is derived from `site.phone` so there is one place to change it.
- */
-export const WHATSAPP_NUMBER = site.phone.replace(/\D/g, "");
-
-/** Deep link to WhatsApp, optionally with a prefilled message. */
-export function whatsappUrl(
-  message = "Hi Summate Learning, I have a question about the FDE program."
-) {
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-}
-
-/** WhatsApp link that asks for fee details, so every fee enquiry opens with context. */
-export function feeDetailsUrl(course = "the FDE program") {
-  return whatsappUrl(`Hi Summate, please share the fee details for ${course}, including the early-bird offer and instalments.`);
-}
+const APPLY_URL = "{apply_href}";
 
 /* ------------------------------------------------------------------ *
  * NAVIGATION (Section 1)
@@ -86,52 +37,15 @@ export const nav: {
     { label: "FAQ", href: "/faq" },
     { label: "Contact", href: "/contact" },
   ],
-  primaryCta: { label: "Apply for Batch 1", href: APPLY_URL },
+  primaryCta: { label: "{apply_label}", href: APPLY_URL },
   secondaryCta: { label: "Meet the team", href: "/leadership" },
-};
-
-/* ------------------------------------------------------------------ *
- * BANNERS (Section 2)
- * ------------------------------------------------------------------ */
-export const banners = {
-  announcement: {
-    enabled: true,
-    text: "Flagship Program: AI-Augmented Forward Deployed Engineer Online & Offline · Batch 1 starts 10 January 2027",
-    cta: "Apply now",
-    href: APPLY_URL,
-  },
-  promo: {
-    enabled: true,
-    kicker: "Founding Batch",
-    title: "Batch 1 is kept small on purpose.",
-    body: "A close-knit first cohort means more attention, more feedback, and a stronger group to learn alongside. 30 seats per batch.",
-    cta: "Apply for Batch 1",
-    href: APPLY_URL,
-  },
-  placement: {
-    enabled: true,
-    kicker: "Placements",
-    title: "Maximum placement support, in partnership with ellow Launchpad.",
-    body: "Interview Lab, resume and LinkedIn reviews, mock interviews, job matching, recruiter connections and a dedicated career manager, included in every course.",
-    cta: "Talk to us about hiring",
-    href: "/contact?topic=partnership",
-    placeholder: true,
-  },
-  mentorRecruit: {
-    enabled: true,
-    kicker: "Teach with Summate",
-    title: "Mentor the first cohort of Summate learners.",
-    body: "We are building a teaching and mentoring team of working professionals. If you would like to review projects, run sessions or mock interviews, we would like to hear from you.",
-    cta: "Express interest",
-    href: "/contact?topic=teach",
-  },
 };
 
 /* ------------------------------------------------------------------ *
  * HERO (Section 3)
  * ------------------------------------------------------------------ */
 export const hero = {
-  eyebrow: "Flagship · Forward Deployed Engineer · Online & Offline · Starts 10 Jan 2027",
+  eyebrow: "Flagship · Forward Deployed Engineer · Online & Offline · Starts {start_date_short}",
   headline: "You are more than what you already know",
   body: [
     "You've finished a degree, picked up a few skills, watched a few tutorials and still find yourself wondering, “Am I actually ready?”",
@@ -139,7 +53,7 @@ export const hero = {
     "Summate Learning is for that next thing.",
     "We are kicking off with our flagship AI-Augmented Forward Deployed Engineer program: a 24-week, live online and in-person programme built around immersive, application-driven learning and the judicious use of AI. Our Full-Stack Developer and DevOps Engineer courses are also available on their own.",
   ],
-  primaryCta: { label: "Apply for Batch 1", href: APPLY_URL },
+  primaryCta: { label: "{apply_label}", href: APPLY_URL },
   secondaryCta: { label: "Meet the team", href: "/leadership" },
   capabilities: [
     "Full-stack, DevOps, applied AI and client delivery",
@@ -148,7 +62,7 @@ export const hero = {
     "AI used as a tool, without handing over the thinking",
     "Mock interviews and interview readiness",
   ],
-  meta: { value: "24 weeks", label: "Flagship · Online & Offline · Starts 10 January 2027" },
+  meta: { value: "24 weeks", label: "Flagship · Online & Offline · Starts {start_date}" },
 };
 
 /* ------------------------------------------------------------------ *
@@ -224,21 +138,21 @@ export const personas = [
     title: "Starting Out",
     subtitle: "You have the qualification, and now you need direction.",
     body: "For graduates and early-career learners figuring out what comes after the classroom. Build practical skills, discover what you're capable of, and start turning what you've studied into something you can actually use.",
-    cta: { label: "Apply for Batch 1", href: APPLY_URL },
+    cta: { label: "{apply_label}", href: APPLY_URL },
   },
   {
     icon: "TrendingUp",
     title: "Moving Forward",
     subtitle: "Your career has started, but your learning doesn't have to stop.",
     body: "For working professionals who want to stay relevant, add new capabilities, move into a different role or even for the ones who refuse to be left behind as their industry changes.",
-    cta: { label: "Apply for Batch 1", href: APPLY_URL },
+    cta: { label: "{apply_label}", href: APPLY_URL },
   },
   {
     icon: "Signpost",
     title: "Changing Course",
     subtitle: "Sometimes the next step is taking a different path.",
     body: "For anyone considering a new career, returning to learning after a break, or exploring a field they never had the opportunity to pursue before.",
-    cta: { label: "Apply for Batch 1", href: APPLY_URL },
+    cta: { label: "{apply_label}", href: APPLY_URL },
   },
 ];
 
@@ -255,7 +169,7 @@ export const founders = {
   title: "Why We Started Summate",
   quote: "A simple note from the founders to be added here.",
   placeholder: true,
-  closing: "Batch 01 is where that journey begins and we're looking forward to building it with our first learners.",
+  closing: "Batch 1 is where that journey begins and we're looking forward to building it with our first learners.",
   signoff: "The Founders, Summate Learning",
 };
 
@@ -272,7 +186,7 @@ export const program = {
   meta: [
     { label: "Duration", value: "24 Weeks" },
     { label: "Format", value: "Online & Offline" },
-    { label: "Batch 1 starts", value: "10 January 2027" },
+    { label: "{batch} starts", value: "{start_date}" },
   ],
   comingSoon: [
     "Data & Analytics pathway",
@@ -512,7 +426,7 @@ export const faqs = [
   },
   {
     q: "Is the course online or offline?",
-    a: "Both. Batch 1 is available live online and in person, making the program accessible to learners across Kerala, Tamil Nadu, Karnataka, Telangana and Andhra Pradesh, as well as those who prefer to attend in Kochi.",
+    a: "Both. {batch} is available live online and in person, making the program accessible to learners across Kerala, Tamil Nadu, Karnataka, Telangana and Andhra Pradesh, as well as those who prefer to attend in Kochi.",
   },
   {
     q: "Do I need prior coding experience?",
@@ -542,7 +456,7 @@ export const faqs = [
 export const finalCta = {
   title: "Your Next Chapter Can Start Here.",
   body: "If you're ready to turn what you've learned into something you can use, build and take forward, Batch 1 is where Summate Learning begins.",
-  cta: { label: "Apply for Batch 1", href: APPLY_URL },
+  cta: { label: "{apply_label}", href: APPLY_URL },
 };
 
 /* ------------------------------------------------------------------ *
@@ -550,7 +464,7 @@ export const finalCta = {
  * ------------------------------------------------------------------ */
 export const footer = {
   brand: "Summate Learning",
-  foundingNote: "Flagship Program: AI-Augmented Forward Deployed Engineer · Online & Offline · Batch 1 starts 10 January 2027",
+  foundingNote: "Flagship Program: AI-Augmented Forward Deployed Engineer · Online & Offline · {batch} starts {start_date}",
   copyright: "© 2026 Summate Learning. All rights reserved.",
   columns: [
     {
@@ -560,7 +474,7 @@ export const footer = {
         { label: "Forward Deployed Engineer (Flagship)", href: "/courses/ai-augmented-forward-deployed-engineer" },
         { label: "AI-Augmented Full-Stack Developer", href: "/courses/ai-augmented-full-stack-developer" },
         { label: "AI-Augmented DevOps Engineer", href: "/courses/devops-engineering" },
-        { label: "Apply for Batch 1", href: APPLY_URL },
+        { label: "{apply_label}", href: APPLY_URL },
       ],
     },
     {

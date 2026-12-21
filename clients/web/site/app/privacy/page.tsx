@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import LegalPage, { type LegalSection } from "@/components/site/LegalPage";
-import { site } from "@/lib/siteContent";
+import { getSite } from "@/lib/content";
+import type { SiteInfo } from "@/lib/live";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -10,7 +11,7 @@ export const metadata: Metadata = pageMeta({
 });
 
 // DRAFT — have this reviewed by a legal adviser before launch.
-const sections: LegalSection[] = [
+const sections = (site: SiteInfo): LegalSection[] => [
   {
     title: "Who we are",
     body: [
@@ -78,13 +79,14 @@ const sections: LegalSection[] = [
   },
 ];
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  const { site } = await getSite();
   return (
     <LegalPage
       title="Privacy Policy"
       updated="12 October 2026"
       intro="How Summate Learning collects, uses and protects your personal data."
-      sections={sections}
+      sections={sections(site)}
     />
   );
 }

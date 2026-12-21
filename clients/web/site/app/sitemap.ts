@@ -35,7 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: path === "/" ? 1 : 0.7,
     })),
     ...courses
-      .filter((course) => course.status === "open")
+      .filter((course) => course.hasPage)
       .map((course) => ({
         url: `${SITE_URL}/courses/${course.slug}`,
         lastModified: now,

@@ -15,6 +15,7 @@ import {
   // MentorCards,
   FinalCta,
 } from "@/components/marketing/sections";
+import { AnnounceBar, PromoBanner } from "@/components/site/Banners";
 import SiteNav from "@/components/SiteNav";
 import PlacementBlock from "@/components/site/PlacementBlock";
 import SiteFooter from "@/components/SiteFooter";
@@ -29,10 +30,12 @@ export default function HomeView() {
     <main>
       <Choreography ready />
       <ScrollProgress />
+      <AnnounceBar />
       <SiteNav />
       <Hero />
       <WhySummate />
       <TrackCatalog />
+      <PromoBanner />
       <PersonaCards />
       <ProgramSpotlight />
       <section id="placements" className="bg-[#F4FAF7] py-16 lg:py-24">

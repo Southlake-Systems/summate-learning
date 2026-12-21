@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import LegalPage, { type LegalSection } from "@/components/site/LegalPage";
-import { site } from "@/lib/siteContent";
+import { getSite } from "@/lib/content";
+import type { SiteInfo } from "@/lib/live";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -10,7 +11,7 @@ export const metadata: Metadata = pageMeta({
 });
 
 // DRAFT — have this reviewed by a legal adviser before launch.
-const sections: LegalSection[] = [
+const sections = (site: SiteInfo): LegalSection[] => [
   {
     title: "About these terms",
     body: [
@@ -77,13 +78,14 @@ const sections: LegalSection[] = [
   },
 ];
 
-export default function TermsPage() {
+export default async function TermsPage() {
+  const { site } = await getSite();
   return (
     <LegalPage
       title="Terms & Conditions"
       updated="12 October 2026"
       intro="The terms that apply when you use this website and enrol in a Summate program."
-      sections={sections}
+      sections={sections(site)}
     />
   );
 }

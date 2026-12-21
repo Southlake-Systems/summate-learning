@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/site/SmartLink";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 import Icon from "@/components/ui/Icon";
-import { nav, whatsappUrl, type NavItem } from "@/lib/siteContent";
+import { useSite } from "@/components/site/SiteProvider";
+import { nav, type NavItem } from "@/lib/siteContent";
 
 function isActive(pathname: string, item: NavItem) {
   if (item.children) return item.children.some((c) => pathname === c.href);
@@ -18,10 +19,11 @@ const SINGLE_COURSE_PATHS = ["/courses/ai-augmented-full-stack-developer", "/cou
 
 export default function SiteNav() {
   const pathname = usePathname() ?? "/";
+  const { apply, applyLabel: whenOpen, whatsappUrl } = useSite();
   // FDE is the default choice: the header says so on the home and FDE pages.
-  const applyLabel = pathname === "/" || pathname === FDE_PATH ? "Apply for FDE" : nav.primaryCta.label;
+  const applyLabel = pathname === "/" || pathname === FDE_PATH ? whenOpen("Apply for FDE") : apply.label;
   // The mobile bar pushes FDE everywhere except the single-course pages.
-  const barApplyLabel = SINGLE_COURSE_PATHS.includes(pathname) ? "Apply now" : "Apply for FDE";
+  const barApplyLabel = SINGLE_COURSE_PATHS.includes(pathname) ? "Apply now" : whenOpen("Apply for FDE");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
@@ -174,7 +176,7 @@ export default function SiteNav() {
           </a>
 
           <Link
-            href={nav.primaryCta.href}
+            href={apply.href}
             className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F2A93B] px-5 py-2.5 text-[14px] font-semibold text-[#0F2A31] transition-colors duration-200 hover:bg-[#D98A1F] hover:text-[#0F2A31]"
           >
             {applyLabel}
@@ -256,7 +258,7 @@ export default function SiteNav() {
             </a>
 
             <Link
-              href={nav.primaryCta.href}
+              href={apply.href}
               className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#0F2A31] py-3.5 text-[15px] font-semibold text-white hover:bg-[#1C5E6E] hover:text-white"
             >
               {applyLabel}
@@ -275,7 +277,7 @@ export default function SiteNav() {
       >
         <div className="mx-auto flex max-w-md gap-2">
           <Link
-            href={nav.primaryCta.href}
+            href={apply.href}
             className="flex min-h-12 flex-1 items-center justify-center gap-1.5 rounded-full bg-[#F2A93B] text-[15px] font-bold text-[#0F2A31] transition-colors hover:bg-[#D98A1F]"
           >
             {barApplyLabel}

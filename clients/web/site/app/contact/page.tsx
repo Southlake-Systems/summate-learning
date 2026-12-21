@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/site/SmartLink";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { PageShell, PageHero, Section } from "@/components/site/Page";
 import { contactTopics } from "@/lib/pageContent";
-import { APPLY_URL, site, whatsappUrl } from "@/lib/siteContent";
+import { getSite } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -24,7 +24,8 @@ const TOPIC_MESSAGES: Record<string, string> = {
   other: "Hi Summate, I have a question.",
 };
 
-export default function ContactPage({ searchParams }: { searchParams: { topic?: string } }) {
+export default async function ContactPage({ searchParams }: { searchParams: { topic?: string } }) {
+  const { site, apply, whatsappUrl } = await getSite();
   const topic =
     contactTopics.find((t) => t.value === searchParams.topic) ??
     contactTopics.find((t) => t.value === "course") ??
@@ -129,7 +130,7 @@ export default function ContactPage({ searchParams }: { searchParams: { topic?: 
               <h2 className="font-display text-lg font-bold text-[#1C5E6E]">Looking for something specific?</h2>
               <ul className="mt-3 space-y-2 text-[15px]">
                 <li>
-                  <Link href={APPLY_URL} className="font-semibold">Apply for Batch 1</Link>
+                  <Link href={apply.href} className="font-semibold">{apply.label}</Link>
                 </li>
                 <li>
                   <Link href="/faq" className="font-semibold">Read the FAQ</Link>

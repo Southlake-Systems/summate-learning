@@ -23,12 +23,6 @@ const nextConfig = {
         permanent: true,
       },
       { source: "/team", destination: "/leadership", permanent: true },
-      // /apply now goes through the tracked join-link redirect.
-      {
-        source: "/apply",
-        destination: "/go/apply/ai-augmented-forward-deployed-engineer",
-        permanent: false,
-      },
     ];
   },
 };

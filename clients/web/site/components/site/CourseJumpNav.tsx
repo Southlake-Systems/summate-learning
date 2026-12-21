@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/site/SmartLink";
 import { ArrowUpRight } from "lucide-react";
 
 export type CourseJumpItem = { id: string; label: string };
@@ -15,10 +15,12 @@ export type CourseJumpItem = { id: string; label: string };
 export default function CourseJumpNav({
   items,
   applyHref,
+  applyLabel = "Apply now",
   label = "On this page",
 }: {
   items: CourseJumpItem[];
   applyHref: string;
+  applyLabel?: string;
   label?: string;
 }) {
   const [active, setActive] = useState(items[0]?.id ?? "");
@@ -80,7 +82,7 @@ export default function CourseJumpNav({
           href={applyHref}
           className="group ml-2 inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full bg-[#F2A93B] px-3.5 text-[13px] font-bold text-[#0F2A31] transition-colors hover:bg-[#D98A1F]"
         >
-          Apply now
+          {applyLabel}
           <ArrowUpRight
             size={13}
             strokeWidth={2.4}

@@ -17,12 +17,13 @@ function sessionToken(): string {
   return createHmac("sha256", password()).update(TOKEN_MESSAGE).digest("hex");
 }
 
-/**
- * When BLOG_ADMIN_PASSWORD is unset the studio stays open, which keeps local
- * development friction-free. Set the variable before exposing the site.
- */
+/** Without a password the studio is open on a developer's machine and locked everywhere else. */
+function openForDevelopment(): boolean {
+  return !adminIsConfigured() && process.env.NODE_ENV !== "production";
+}
+
 export function isBlogAdmin(): boolean {
-  if (!adminIsConfigured()) return true;
+  if (!adminIsConfigured()) return openForDevelopment();
 
   const value = cookies().get(COOKIE_NAME)?.value;
   if (!value) return false;
@@ -36,7 +37,10 @@ export function isBlogAdmin(): boolean {
 export type LoginResult = { ok: true } | { ok: false; error: string };
 
 export async function signIn(passwordAttempt: string): Promise<LoginResult> {
-  if (!adminIsConfigured()) return { ok: true };
+  if (openForDevelopment()) return { ok: true };
+  if (!adminIsConfigured()) {
+    return { ok: false, error: "The studio is locked. Set BLOG_ADMIN_PASSWORD on the server to open it." };
+  }
 
   if (passwordAttempt !== password()) {
     return { ok: false, error: "That password doesn't match." };

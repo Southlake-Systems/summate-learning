@@ -1,41 +1,34 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/site/SmartLink";
+import { notFound } from "next/navigation";
 import { ArrowUpRight, Bell } from "lucide-react";
 import { PageShell, PageHero, Section, Split, H2, CtaBand, ButtonLink } from "@/components/site/Page";
 import CourseJumpNav from "@/components/site/CourseJumpNav";
-import { getCourses } from "@/lib/content";
-import { community, feeDetailsUrl } from "@/lib/siteContent";
+import { getCourses, getSite } from "@/lib/content";
+import { community } from "@/lib/siteContent";
 import { pageMeta } from "@/lib/seo";
 import FdeComparison from "@/components/site/FdeComparison";
 import { fdeComparison } from "@/lib/fdeComparison";
 
-export const metadata: Metadata = pageMeta({
-  title: "Forward Deployed Engineer, Full-Stack & DevOps Courses",
-  description:
-    "Online and offline courses from Summate Learning in Kochi, Kerala. Start with the flagship Forward Deployed Engineer program, or take the Full-Stack Developer or DevOps Engineer course on its own. Batch 1 starts 10 January 2027.",
-  path: "/courses",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getSite();
+  return pageMeta(t({
+    title: "Forward Deployed Engineer, Full-Stack & DevOps Courses",
+    description:
+      "Online and offline courses from Summate Learning in Kochi, Kerala. Start with the flagship Forward Deployed Engineer program, or take the Full-Stack Developer or DevOps Engineer course on its own. {batch} starts {start_date}.",
+    path: "/courses",
+  }));
+}
 
 export const revalidate = 300;
 
-function formatDate(iso: string | undefined) {
-  if (!iso) return "To be announced";
-  return new Date(`${iso}T00:00:00`).toLocaleDateString("en-IN", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-}
-
 export default async function CoursesPage() {
-  const courses = await getCourses();
-  const featured =
-    courses.find((c) => c.flagship) ??
-    courses.find((c) => c.slug === "ai-augmented-forward-deployed-engineer") ??
-    courses.find((c) => c.status === "open") ??
-    courses[0];
+  const [{ t, feeDetailsUrl }, courses] = await Promise.all([getSite(), getCourses()]);
+  const featured = courses.find((c) => c.flagship) ?? courses.find((c) => c.status === "open") ?? courses[0];
+  if (!featured) notFound();
   const enrolling = courses.filter((c) => c.status === "open" && c.slug !== featured.slug);
   const upcoming = courses.filter((c) => c.status !== "open");
+  const seats = featured.batch ? `${featured.batch.seats} seats per batch` : "Limited seats";
   const jumpItems = [featured, ...enrolling, ...upcoming].map((c) => ({
     id: `course-${c.slug}`,
     label: c.shortTitle ?? c.title,
@@ -49,7 +42,7 @@ export default async function CoursesPage() {
         lede="Every Summate course pairs live teaching with practice, projects and feedback, so what you learn turns into something you can use. Start with our flagship Forward Deployed Engineer program, or take a single course on its own."
       />
 
-      <CourseJumpNav items={jumpItems} applyHref={`/go/apply/${featured.slug}`} label="Courses" />
+      <CourseJumpNav items={jumpItems} applyHref={featured.apply.href} applyLabel={featured.apply.open ? undefined : "Enquire"} label="Courses" />
 
       {/* Featured course */}
       <Section>
@@ -69,7 +62,7 @@ export default async function CoursesPage() {
             <div>
               <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-[13px] font-semibold text-white ring-1 ring-inset ring-white/15">
                 <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#9FDEAF]" />
-                Flagship program · Now enrolling for Batch 1
+                {featured.apply.open ? t("Flagship program · Now enrolling for {batch}") : "Flagship program"}
               </p>
               <h2 className="mt-6 max-w-[16ch] font-display text-[36px] font-bold leading-[1.04] tracking-[-0.035em] sm:text-[52px]">
                 {featured.title}
@@ -80,10 +73,10 @@ export default async function CoursesPage() {
                   View the course
                 </ButtonLink>
                 <Link
-                  href={`/go/apply/${featured.slug}`}
+                  href={featured.apply.href}
                   className="inline-flex h-12 items-center rounded-full border border-white/25 px-6 text-[15px] font-semibold text-white transition-colors hover:border-white hover:text-white"
                 >
-                  Apply for FDE
+                  {featured.apply.open ? "Apply for FDE" : featured.apply.label}
                 </Link>
               </div>
               <a
@@ -101,12 +94,10 @@ export default async function CoursesPage() {
                 {[
                   { k: "Duration", v: featured.duration },
                   { k: "Format", v: featured.format },
-                  { k: "Starts", v: formatDate(featured.currentBatch?.startDate) },
+                  { k: "Starts", v: featured.batch?.startLabel ?? "To be announced" },
                   {
                     k: "Seats",
-                    v: featured.currentBatch?.showSeats
-                      ? `${featured.currentBatch.seatsTotal} seats per batch`
-                      : "Limited seats",
+                    v: seats,
                   },
                 ].map((m) => (
                   <div key={m.k} className="flex items-baseline justify-between gap-5 px-4 py-3.5">
@@ -157,7 +148,7 @@ export default async function CoursesPage() {
                   <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                     <p className="text-[13px] font-semibold text-[#1C5E6E]">{c.category}</p>
                     <p className="text-[13px] font-medium text-slate-500">
-                      {c.duration}, {c.format.toLowerCase()} · Starts {formatDate(c.currentBatch?.startDate)}
+                      {c.duration}, {c.format.toLowerCase()} · {c.batch ? `Starts ${c.batch.startLabel}` : "Next batch to be announced"}
                     </p>
                   </div>
                   <h3 className="mt-2 font-display text-2xl font-bold tracking-[-0.02em] text-[#1C5E6E]">{c.title}</h3>
@@ -171,6 +162,7 @@ export default async function CoursesPage() {
                       ))}
                     </ul>
                     <div className="ml-auto flex flex-wrap items-center gap-3">
+                      {c.hasPage && (
                       <Link
                         href={`/courses/${c.slug}`}
                         className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#1C5E6E] hover:text-[#14454F]"
@@ -178,6 +170,7 @@ export default async function CoursesPage() {
                         View the course
                         <ArrowUpRight size={15} aria-hidden="true" />
                       </Link>
+                      )}
                       <a
                         href={feeDetailsUrl(`the ${c.title} course`)}
                         target="_blank"
@@ -187,10 +180,10 @@ export default async function CoursesPage() {
                         Get fee details
                       </a>
                       <Link
-                        href={`/go/apply/${c.slug}`}
+                        href={c.apply.href}
                         className="inline-flex min-h-11 items-center rounded-full bg-[#F2A93B] px-4 text-sm font-bold text-[#0F2A31] transition-colors hover:bg-[#D98A1F]"
                       >
-                        Apply now
+                        {c.apply.open ? "Apply now" : c.apply.label}
                       </Link>
                     </div>
                   </div>

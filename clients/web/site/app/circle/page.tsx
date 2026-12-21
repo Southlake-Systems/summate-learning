@@ -3,7 +3,8 @@ import Link from "next/link";
 import { ArrowLeftRight } from "lucide-react";
 import { PageShell, Breadcrumbs, Section, Split, H2, CtaBand, ButtonLink } from "@/components/site/Page";
 import CircleOrbit from "@/components/site/CircleOrbit";
-import { circle } from "@/lib/pageContent";
+import { circle as circleCopy } from "@/lib/pageContent";
+import { getSite } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -15,7 +16,9 @@ export const metadata: Metadata = pageMeta({
 
 const pathColors = ["#1C5E6E", "#24707F", "#9FDEAF", "#F7C879", "#F2A93B"];
 
-export default function CirclePage() {
+export default async function CirclePage() {
+  const { t } = await getSite();
+  const circle = t(circleCopy);
   return (
     <PageShell>
       {/* Hero */}
@@ -156,7 +159,7 @@ export default function CirclePage() {
                 </span>
                 <div>
                   <p className="font-display text-lg font-bold text-[#1C5E6E]">A Circle member</p>
-                  <p className="text-[14px] text-slate-500">Batch 1, Technology circle</p>
+                  <p className="text-[14px] text-slate-500">{t("{batch}, Technology circle")}</p>
                 </div>
               </div>
               <dl className="mt-6 space-y-3">

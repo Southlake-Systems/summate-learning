@@ -1,7 +1,8 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import Link from "next/link";
+import Link from "@/components/site/SmartLink";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
+import { AnnounceBar } from "@/components/site/Banners";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import HeroWaves from "@/components/site/HeroWaves";
@@ -17,6 +18,7 @@ import { SITE_URL } from "@/lib/seo";
 export function PageShell({ children }: { children: ReactNode }) {
   return (
     <>
+      <AnnounceBar />
       <SiteNav />
       <Choreography ready />
       <main id="main" className="bg-white">

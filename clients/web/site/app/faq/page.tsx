@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { PageShell, PageHero, Section, CtaBand } from "@/components/site/Page";
 import FaqList from "@/components/site/FaqList";
-import { faqGroups } from "@/lib/pageContent";
-import { APPLY_URL } from "@/lib/siteContent";
+import { faqGroups as faqCopy } from "@/lib/pageContent";
+import { getSite } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 
@@ -15,7 +15,9 @@ export const metadata: Metadata = pageMeta({
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
-export default function FaqPage() {
+export default async function FaqPage() {
+  const { t, apply } = await getSite();
+  const faqGroups = t(faqCopy);
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -67,7 +69,7 @@ export default function FaqPage() {
         title="Still have a question?"
         body="Send us a message and we'll get back to you."
         primary={{ label: "Contact us", href: "/contact" }}
-        secondary={{ label: "Apply for Batch 1", href: APPLY_URL }}
+        secondary={apply}
       />
     </PageShell>
   );

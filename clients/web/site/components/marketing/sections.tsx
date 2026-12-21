@@ -1,7 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/site/SmartLink";
 import Icon from "@/components/ui/Icon";
-import { courses } from "@/lib/pageContent";
+import { useSite } from "@/components/site/SiteProvider";
 import PhilosophyCards from "@/components/ui/philosophy-cards";
 import GradientASCII from "@/components/GradientASCII";
 import LogoLoop from "@/components/LogoLoop";
@@ -12,20 +12,17 @@ import { useEffect, useRef, useState } from "react";
 import { Check, X } from "lucide-react";
 
 import {
-  APPLY_URL,
   hero,
   partners,
   community,
   mentors,
   founders,
   insights,
-  banners,
-  site,
-  whatsappUrl,
 } from "@/lib/siteContent";
 
 /* ---------------- 01. Hero ---------------- */
 export function Hero() {
+  const { site, t, apply, applyLabel, whatsappUrl } = useSite();
   return (
     <section className="relative isolate overflow-hidden bg-white" id="hero">
 
@@ -129,7 +126,7 @@ export function Hero() {
 
             {/* Brand kicker — keeps the brand name inside the H1 block */}
             <p className="mb-4 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#1C5E6E]/80">
-              {hero.eyebrow}
+              {t(hero.eyebrow)}
             </p>
 
             {/* Brand motif */}
@@ -185,7 +182,7 @@ export function Hero() {
 
               <StarBorder
                 as="a"
-                href={APPLY_URL}
+                href={apply.href}
                 radius={999}
                 thickness={1}
                 duration={5}
@@ -197,7 +194,7 @@ export function Hero() {
                 textColor="#0F2A31"
                 className="group px-7 py-3.5 text-sm font-bold shadow-[0_10px_28px_rgba(242, 169, 59,0.28)] transition-transform duration-300 hover:-translate-y-1"
               >
-                Apply for FDE
+                {applyLabel("Apply for FDE")}
 
                 <Icon
                   name="ArrowRight"
@@ -849,12 +846,14 @@ export function WhySummate() {
   );
 }
 export function TrackCatalog() {
+  const { courses, apply, t } = useSite();
   const tracks = courses.filter((course) => course.status === "open").map((course, index) => ({
     ...course,
     number: String(index + 1).padStart(2, "0"),
   }));
   // FDE is the flagship: it always leads the shelf, whatever the array order.
   const primary = tracks.find((track) => track.flagship) ?? tracks[0];
+  if (!primary) return null;
   const others = tracks.filter((track) => track.slug !== primary.slug);
   const ordered = [primary, ...others];
   const categories = tracks
@@ -942,10 +941,10 @@ export function TrackCatalog() {
           </nav>
 
           <Link
-            href={APPLY_URL}
+            href={apply.href}
             className="inline-flex min-h-9 shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#F2A93B] px-4 text-[13px] font-bold text-[#0F2A31] transition-colors hover:bg-[#D98A1F]"
           >
-            Apply now
+            {apply.open ? "Apply now" : "Enquire"}
             <Icon name="ArrowUpRight" size={13} strokeWidth={2.4} />
           </Link>
         </div>
@@ -1130,10 +1129,10 @@ export function TrackCatalog() {
                       </div>
 
                       <Link
-                        href={APPLY_URL}
+                        href={primary.apply.href}
                         className="relative z-10 inline-flex min-h-9 items-center gap-1.5 rounded-full bg-[#F2A93B] px-3.5 text-[11px] font-bold text-[#0F2A31] transition-colors hover:bg-[#D98A1F]"
                       >
-                        Apply now
+                        {primary.apply.open ? "Apply now" : "Enquire"}
                         <Icon name="ArrowUpRight" size={12} strokeWidth={2.4} />
                       </Link>
 
@@ -1205,7 +1204,7 @@ export function TrackCatalog() {
 
                         {/* Status */}
                         <span className="absolute right-4 top-4 rounded-full bg-white/90 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.1em] text-[#0F2A31]">
-                          {track.status === "open" ? "Open" : "Coming Soon"}
+                          {track.apply.open ? "Open" : "Closed"}
                         </span>
                       </div>
 
@@ -1225,7 +1224,7 @@ export function TrackCatalog() {
                         <h3 className="mt-2 min-h-[52px] text-[17px] font-extrabold leading-[1.15] tracking-[-0.025em] text-[#0F2A31]">
                           <Link
                             href={
-                              track.status === "open"
+                              track.hasPage
                                 ? `/courses/${track.slug}`
                                 : "/courses"
                             }
@@ -1257,10 +1256,10 @@ export function TrackCatalog() {
 
                           {track.status === "open" ? (
                             <Link
-                              href={APPLY_URL}
+                              href={track.apply.href}
                               className="relative z-10 inline-flex min-h-8 items-center gap-1 rounded-full bg-[#1C5E6E] px-3 text-[10px] font-bold text-white transition-colors hover:bg-[#14454F]"
                             >
-                              Apply
+                              {track.apply.open ? "Apply" : "Enquire"}
                               <Icon name="ArrowUpRight" size={11} strokeWidth={2.4} />
                             </Link>
                           ) : (
@@ -1291,10 +1290,10 @@ export function TrackCatalog() {
           </p>
 
           <Link
-            href={APPLY_URL}
+            href={apply.href}
             className="group inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[#0F2A31]"
           >
-            Start with Batch 01
+            {t("Start with {batch}")}
 
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#1C5E6E] text-white transition-transform duration-300 group-hover:translate-x-1">
               <Icon
@@ -1945,6 +1944,7 @@ export function ProgramSpotlight() {
 }
 /* ---------------- 07. Comparison Table (Responsive Board with Amber & Blue) ---------------- */
 export function ComparisonTable() {
+  const { t } = useSite();
   const comparisonRows = [
     {
       icon: "BookOpen",
@@ -2134,7 +2134,7 @@ export function ComparisonTable() {
                 </div>
                 <div>
                   <h3 className="text-sm font-extrabold text-[#1C5E6E]">Summate Approach</h3>
-                  <p className="text-[11px] font-medium text-[#1C5E6E]/70">Founding Batch 1</p>
+                  <p className="text-[11px] font-medium text-[#1C5E6E]/70">{t("{batch}")}</p>
                 </div>
               </div>
 
@@ -2180,7 +2180,13 @@ const BENEFIT_FRAMES = [
   "scale(1.1) translate(0%, -1.5%)",
 ];
 
+/** The case for the founding batch. It bows out once a later batch is next. */
 export function BatchBenefits() {
+  const { founding } = useSite();
+  return founding ? <FoundingBatch /> : null;
+}
+
+function FoundingBatch() {
   const benefits = [
     {
       num: "01",
@@ -2997,6 +3003,7 @@ export function StepPath() {
 
 /* ---------------- 11. Founders Note ---------------- */
 export function FoundersNote() {
+  const { t, apply } = useSite();
   return (
     <section
       id="our-story"
@@ -3051,7 +3058,7 @@ export function FoundersNote() {
                   </p>
 
                   <p className="mt-0.5 text-xs text-slate-500">
-                    Batch 01
+                    {t("{batch}")}
                   </p>
                 </div>
 
@@ -3108,8 +3115,7 @@ export function FoundersNote() {
                   </p>
 
                   <p className="mt-8 text-sm leading-7 text-slate-500">
-                    {founders?.closing ||
-                      "Batch 01 is where that journey begins and we're looking forward to building it with our first learners."}
+                    {t(founders.closing)}
                   </p>
 
                 </div>
@@ -3128,10 +3134,10 @@ export function FoundersNote() {
                   </div>
 
                   <Link
-                    href={APPLY_URL}
+                    href={apply.href}
                     className="group inline-flex items-center gap-2 self-start rounded-full bg-[#F2A93B] px-5 py-3 text-xs font-bold text-[#0F2A31] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#D98A1F]"
                   >
-                    Join Batch 1
+                    {t("Join {batch}")}
 
                     <Icon
                       name="ArrowUpRight"
@@ -3297,6 +3303,7 @@ export function MentorCards() {
 
 /* ---------------- 13. Final CTA (Item #9: Learn Build Grow Push) ---------------- */
 export function FinalCta() {
+  const { t, apply, founding } = useSite();
   const journey = [
     {
       num: "01",
@@ -3353,7 +3360,7 @@ export function FinalCta() {
         <div data-reveal="rise" className="flex items-center justify-center gap-3 text-[10px] font-bold uppercase tracking-[0.22em] text-slate-300">
           <span>Summate Learning</span>
           <span className="text-slate-700">·</span>
-          <span>Batch 01</span>
+          <span>{t("{batch}")}</span>
         </div>
 
         {/* MAIN COPY */}
@@ -3375,15 +3382,15 @@ export function FinalCta() {
 
           <p data-reveal="rise" className="mx-auto mt-7 max-w-2xl text-sm leading-7 text-slate-200 sm:text-base">
             If you’re ready to turn what you’ve learned into something you
-            can use, build and take forward, Batch 1 is where Summate Learning
-            begins.
+            can use, build and take forward,{" "}
+            {founding ? "Batch 1 is where Summate Learning begins." : t("start with {batch}.")}
           </p>
 
           {/* CTA */}
           <div data-reveal="pop" className="mt-9">
             <StarBorder
               as="a"
-              href={APPLY_URL}
+              href={apply.href}
               radius={999}
               thickness={1}
               duration={5}
@@ -3395,7 +3402,7 @@ export function FinalCta() {
               textColor="#0F2A31"
               className="group gap-3 px-7 py-3.5 text-sm font-bold transition-transform duration-200 hover:-translate-y-0.5"
             >
-              Apply for Batch 1
+              {apply.label}
 
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0F2A31]/10 text-[#0F2A31] transition-transform duration-200 group-hover:translate-x-0.5">
                 <Icon
@@ -3478,30 +3485,6 @@ export function FinalCta() {
 }
 
 /* ---------------- 14. Banners & Auxiliaries ---------------- */
-export function PromoBanner() {
-  if (!banners.promo.enabled) return null;
-  const b = banners.promo;
-  return (
-    <section className="border-t border-slate-100 bg-white py-16">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-slate-950 p-8 sm:p-12 md:flex-row md:items-center">
-          <div className="max-w-2xl text-white">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">{b.kicker}</span>
-            <h2 className="mt-2 text-2xl font-bold sm:text-3xl">{b.title}</h2>
-            <p className="mt-2 text-sm text-slate-300 leading-relaxed">{b.body}</p>
-          </div>
-          <Link
-            href={b.href}
-            className="rounded-xl bg-white px-6 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-slate-100 shrink-0"
-          >
-            {b.cta}
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export function CommunityStrip() {
   return (
     <section className="border-t border-slate-100 bg-white py-12 lg:py-20">
@@ -3530,35 +3513,13 @@ export function CommunityStrip() {
   );
 }
 
-export function PlacementBanner() {
-  if (!banners.placement.enabled) return null;
-  const b = banners.placement;
-  return (
-    <section className="border-t border-slate-100 bg-white py-20" id="placements">
-      <div className="mx-auto max-w-7xl px-6 text-center lg:px-8">
-        <span className="text-xs font-semibold uppercase tracking-wider text-[#1C5E6E]">{b.kicker}</span>
-        <h2 className="mt-2 text-3xl font-bold text-slate-950 sm:text-4xl">{b.title}</h2>
-        <p className="mx-auto mt-4 max-w-2xl text-sm text-slate-600 leading-relaxed">{b.body}</p>
-        <div className="mt-8">
-          <Link
-            href={b.href}
-            className="rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-800 transition hover:bg-slate-50"
-          >
-            {b.cta}
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export function TestimonialsSection({ children }: { children: React.ReactNode }) {
   return (
     <section className="border-t border-slate-100 bg-white py-12 lg:py-20">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <p className="text-xs font-semibold uppercase tracking-wider text-[#1C5E6E]">Learner Stories</p>
         <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
-          The first stories begin with Batch 1.
+          The first stories begin with our first batch.
         </h2>
         <div className="mt-12">{children}</div>
       </div>
@@ -3587,31 +3548,8 @@ export function InsightCards() {
   );
 }
 
-export function MentorRecruitBanner() {
-  if (!banners.mentorRecruit.enabled) return null;
-  const b = banners.mentorRecruit;
-  return (
-    <section className="border-t border-slate-100 bg-white py-16">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-slate-200 bg-slate-50 p-8 sm:p-12 md:flex-row md:items-center">
-          <div>
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">{b.kicker}</span>
-            <h3 className="mt-2 text-xl font-bold text-slate-900">{b.title}</h3>
-            <p className="mt-1 text-sm text-slate-600 max-w-xl">{b.body}</p>
-          </div>
-          <Link
-            href={b.href}
-            className="rounded-xl bg-slate-950 px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#1C5E6E] shrink-0"
-          >
-            {b.cta}
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export function EnquirySection({ children }: { children: React.ReactNode }) {
+  const { t } = useSite();
   return (
     <section className="border-t border-slate-100 bg-[#F6FBF8] py-12 lg:py-20" id="enquiry">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -3619,7 +3557,7 @@ export function EnquirySection({ children }: { children: React.ReactNode }) {
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-[#1C5E6E]">Get In Touch</p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
-              Have questions about Batch 1?
+              {t("Have questions about {batch}?")}
             </h2>
             <p className="mt-3 text-sm text-slate-600">
               Submit your inquiry or request a callback to talk through the program format, tools, or schedule.
@@ -3628,7 +3566,7 @@ export function EnquirySection({ children }: { children: React.ReactNode }) {
             <div className="mt-8 space-y-3 text-xs font-medium text-slate-600">
               <p>• Live online and in person across Kerala, Tamil Nadu, Karnataka, Telangana & AP</p>
               <p>• Designed for early-career developers & career-switchers</p>
-              <p>• Batch 1 starts 10 January 2027</p>
+              <p>• {t("{batch} starts {start_date}")}</p>
             </div>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">

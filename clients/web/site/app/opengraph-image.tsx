@@ -1,10 +1,12 @@
 import { ImageResponse } from "next/og";
+import { getSite } from "@/lib/content";
 
 export const alt = "Summate Learning — AI-Augmented Forward Deployed Engineer Program";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  const { t } = await getSite();
   return new ImageResponse(
     (
       <div
@@ -36,7 +38,7 @@ export default function OpengraphImage() {
             AI-Augmented Forward Deployed Engineer
           </div>
           <div style={{ fontSize: 30, opacity: 0.9 }}>
-            Flagship program · 24 weeks · Online & offline · Batch 1 starts 10 January 2027
+            {t("Flagship program · 24 weeks · Online & offline · {batch} starts {start_date}")}
           </div>
         </div>
       </div>

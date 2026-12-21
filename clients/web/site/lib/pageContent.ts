@@ -6,112 +6,7 @@
  * UI can show a "to be announced" state instead of raw "[Name]" text.
  */
 
-import { CIRCLE_FORM_URL } from "./siteContent";
 import { placementFaqs } from "./placement";
-
-/* ------------------------------------------------------------------ *
- * COURSES
- * ------------------------------------------------------------------ */
-export type Course = {
-  slug: string;
-  title: string;
-  /** Compact label for the jump nav and other tight spaces. */
-  shortTitle?: string;
-  category: string;
-  tagline: string;
-  duration: string;
-  format: string;
-  status: "open" | "soon";
-  skills: string[];
-  accent: string;
-  /** Card artwork on the home page Programs shelf. */
-  gradient: string;
-  /** The flagship program: featured first across the site. */
-  flagship?: boolean;
-  /** Short reason to choose it, shown on the home-page card. */
-  highlight?: string;
-};
-
-/**
- * Ordered deliberately: the Forward Deployed Engineer program is Summate's
- * flagship, so it leads every course list. The stand-alone courses follow.
- */
-export const courses: Course[] = [
-  {
-    slug: "ai-augmented-forward-deployed-engineer",
-    title: "AI-Augmented Forward Deployed Engineer",
-    shortTitle: "FDE (flagship)",
-    category: "Delivery",
-    tagline:
-      "Full-stack, DevOps, applied AI and client delivery in one 24-week program.",
-    duration: "24 weeks offline · 30 weeks online",
-    format: "Offline & online",
-    status: "open",
-    flagship: true,
-    highlight:
-      "Our most complete program: build the product, ship it to the cloud, add AI, then deliver a real solution to a client.",
-    skills: ["Full-stack", "DevOps", "LLMs & RAG", "Agents & MCP", "Client delivery"],
-    accent: "#F2A93B",
-    gradient:
-      "linear-gradient(135deg, #1C5E6E 0%, #F2A93B 55%, #9FDEAF 100%)",
-  },
-  {
-    slug: "ai-augmented-full-stack-developer",
-    title: "AI-Augmented Full-Stack Developer",
-    shortTitle: "Full-Stack",
-    category: "Technology",
-    tagline:
-      "Build complete web apps, front to back, with AI as your working tool.",
-    duration: "12 weeks offline · 16 weeks online",
-    format: "Offline & online",
-    status: "open",
-    highlight:
-      "One real product, built front to back and deployed. Also the first half of the FDE program.",
-    skills: ["JavaScript", "TypeScript", "React", "Node.js", "PostgreSQL", "AI workflows"],
-    accent: "#1C5E6E",
-    gradient:
-      "linear-gradient(135deg, #1C5E6E 0%, #24707F 48%, #9FDEAF 100%)",
-  },
-  {
-    slug: "devops-engineering",
-    title: "AI-Augmented DevOps Engineer",
-    shortTitle: "DevOps",
-    category: "Infrastructure",
-    tagline:
-      "Take apps from code to cloud, then automate, secure and monitor them.",
-    duration: "14 weeks offline · 18 weeks online",
-    format: "Offline & online",
-    status: "open",
-    highlight:
-      "Real cloud, CI/CD and Kubernetes work. Also combines into the FDE program.",
-    skills: ["Linux", "Azure", "AWS", "CI/CD", "Docker", "Kubernetes", "Terraform"],
-    accent: "#9FDEAF",
-    gradient:
-      "linear-gradient(135deg, #1C5E6E 0%, #9FDEAF 50%, #9FDEAF 100%)",
-  },
-];
-
-/**
- * Pathways in development. Kept out of `courses` so they do not show in course
- * lists or jump links, or pull attention from FDE, until they launch.
- */
-export const plannedCourses: Course[] = [
-  {
-    slug: "performance-digital-marketing",
-    title: "Performance & Digital Marketing",
-    shortTitle: "Marketing",
-    category: "Growth",
-    tagline:
-      "Learn how modern marketing teams use experimentation, analytics and technology to grow.",
-    duration: "10 weeks",
-    format: "Live online",
-    status: "soon",
-    skills: ["Analytics", "CRO", "Campaigns", "Attribution"],
-    accent: "#F2A93B",
-    gradient:
-      "linear-gradient(135deg, #F2A93B 0%, #F28A6B 50%, #F2A93B 100%)",
-  },
-];
 
 /* ------------------------------------------------------------------ *
  * MANAGING DIRECTOR (served at /founder)
@@ -468,36 +363,6 @@ export const faculty = {
   },
 };
 
-/* ------------------------------------------------------------------ *
- * CAREERS
- * ------------------------------------------------------------------ */
-export type JobOpening = {
-  /** Stable id, used for the role URL, anchors and mail subjects. */
-  slug: string;
-  title: string;
-  /** Matches one of the "Areas we hire for" titles. */
-  area: string;
-  location: string;
-  employment: string;
-  joining: string;
-  /** One-paragraph pitch shown under the role title and in listings. */
-  summary: string;
-  /** ISO date the role went live, used by the JobPosting structured data. */
-  postedOn: string;
-  /** Requirements shown as the "What we're looking for" list. */
-  lookingFor: string[];
-  /** What the person will actually do, day to day. */
-  responsibilities: string[];
-  /** Optional "nice to have" list. */
-  niceToHave?: string[];
-  /** Optional skill strip, e.g. core technical competencies. */
-  competencies?: string[];
-  /** Subject line candidates should use when they email their application. */
-  subject: string;
-  /** Fully remote roles change the structured data and the meta copy. */
-  remote?: boolean;
-};
-
 export const careers = {
   title: "Come build Summate with us",
   lede: "Summate is a growing education company, and we are looking for people who want to be part of the journey.",
@@ -525,123 +390,6 @@ export const careers = {
   ],
   valuesNote:
     "You don't need to have a perfect background or tick every box. If you think you can contribute to what we are building, we'd like to hear from you.",
-  // Add roles here as JobOpening entries to list them on the page.
-  openings: [
-    {
-      slug: "student-admissions-counsellor",
-      title: "Student Admissions Counsellor",
-      area: "Student Counsellors",
-      location: "Kochi, Kerala",
-      employment: "Full-time, work from office",
-      joining: "Within one month",
-      postedOn: "2026-11-04",
-      summary:
-        "Be the first person students and parents talk to. You will help them understand our programs, pick the right one, and get through admissions without confusion.",
-      responsibilities: [
-        "Answer enquiries over phone, WhatsApp, email and walk-ins, and get back the same day.",
-        "Understand each student's background, goals and eligibility before recommending a program.",
-        "Explain our programs, schedules and admission steps clearly to students and their parents.",
-        "Walk shortlisted candidates through the application and enrolment process end to end.",
-        "Follow up with applicants who go quiet, and keep the pipeline moving.",
-        "Keep enquiry, follow-up and enrolment records accurate in our sheets and CRM.",
-        "Pass what you hear from the market back to the marketing and academic teams.",
-      ],
-      lookingFor: [
-        "Bachelor's degree in any discipline",
-        "Excellent communication skills in Malayalam and English",
-        "Strong interpersonal, listening and counselling skills",
-        "Basic computer proficiency and familiarity with digital communication tools",
-        "Freshers and experienced candidates are welcome",
-      ],
-      niceToHave: [
-        "Experience in admissions, counselling or edtech sales",
-        "Comfort with a CRM or shared spreadsheets",
-      ],
-      subject: "Application – Student Admissions Counsellor",
-    },
-    {
-      slug: "ai-software-engineering-trainer",
-      title: "AI Software Engineering Trainer",
-      area: "Faculty & Mentors",
-      location: "Remote initially, transitioning to hybrid (Kochi)",
-      employment: "Full-time",
-      joining: "Within one month",
-      postedOn: "2026-11-04",
-      remote: true,
-      summary:
-        "Teach the AI-Augmented Full-Stack Developer program: live sessions, real projects and honest code review, for students who need to walk out employable.",
-      responsibilities: [
-        "Teach live online and in-person sessions across the technical curriculum.",
-        "Design project briefs and exercises that mirror real engineering work.",
-        "Review student code and give feedback on correctness, security and maintainability.",
-        "Mentor learners from their first commit to portfolio-ready projects.",
-        "Use AI coding assistants in your own workflow, and teach students when not to trust them.",
-        "Assess progress through code review, tests and project demos.",
-        "Keep the curriculum current as the tools and the work change.",
-      ],
-      lookingFor: [
-        "Degree in Computer Science, Information Technology or equivalent practical expertise",
-        "Strong programming fundamentals and hands-on software development experience",
-        "Practical experience with AI coding assistants and their limitations",
-        "Ability to evaluate AI-generated code for correctness, security, maintainability and performance",
-        "Strong understanding of debugging, testing, code review, APIs and databases",
-        "Familiarity with Git and modern software development workflows",
-        "Ability to explain technical concepts clearly to beginners and fresh graduates",
-        "A demonstrable GitHub profile, project portfolio or relevant professional experience",
-        "Teaching, mentoring or technical training experience is an advantage",
-      ],
-      niceToHave: [
-        "Open-source contributions or a public portfolio",
-        "Prior experience training freshers or career switchers",
-      ],
-      competencies: [
-        "AI-Assisted Coding",
-        "Programming & Software Engineering",
-        "Debugging & Testing",
-        "Code Review",
-        "APIs & Databases",
-        "Git & Version Control",
-        "Project-Based Mentoring",
-      ],
-      subject: "Application – AI Software Engineering Trainer",
-    },
-    {
-      slug: "devops-trainer",
-      title: "DevOps Trainer",
-      area: "Faculty & Mentors",
-      location: "Hybrid (Kochi)",
-      employment: "Full-time",
-      joining: "Within one month",
-      postedOn: "2026-12-12",
-      summary:
-        "Train future-ready DevOps engineers with real-world tools, practices and industry workflows.",
-      responsibilities: [
-        "Teach live, hands-on sessions across Linux, networking, scripting and automation.",
-        "Build and run labs on CI/CD pipelines, Docker, Kubernetes and Terraform.",
-        "Walk learners through deploying and operating workloads on AWS, GCP and Azure.",
-        "Cover monitoring, logging and the day-to-day practices of a real DevOps team.",
-        "Mentor learners through projects and review their pipelines, configs and infrastructure code.",
-        "Keep labs and course material current as the tooling changes.",
-      ],
-      lookingFor: [
-        "Strong foundation in Linux, networking, scripting and automation",
-        "Hands-on experience with CI/CD, containerisation (Docker, Kubernetes) and infrastructure as code (Terraform)",
-        "Experience with cloud platforms (AWS, GCP and Azure)",
-        "Experience with monitoring, logging and real-world DevOps practices (Git, Jenkins, etc.)",
-        "Ability to explain concepts clearly, conduct hands-on sessions and mentor learners",
-      ],
-      competencies: [
-        "Linux & Networking",
-        "Scripting & Automation",
-        "CI/CD",
-        "Docker & Kubernetes",
-        "Terraform",
-        "AWS, GCP & Azure",
-        "Monitoring & Logging",
-      ],
-      subject: "Application – DevOps Trainer",
-    },
-  ] as JobOpening[],
 
   /* Shared hiring copy, used by the careers index and every role page. */
   hiring: {
@@ -752,7 +500,7 @@ export const circle = {
   join: {
     title: "Become part of the Summate Circle",
     body: "Whether you're looking for people to learn with, a team for your next project, a mentor to guide you, or simply a community where you feel you belong, there's a place for you here.",
-    cta: { label: "Join the Summate Circle", href: CIRCLE_FORM_URL },
+    cta: { label: "Join the Summate Circle", href: "{circle_url}" },
     signoff: "Learn together. Build together. Grow together.",
   },
 };
@@ -783,15 +531,15 @@ export const faqGroups = [
     items: [
       {
         q: "Is the course online or offline?",
-        a: "Both. Batch 1 is available live online and in person, making the program accessible to learners across Kerala, Tamil Nadu, Karnataka, Telangana and Andhra Pradesh, as well as those who prefer to attend in Kochi.",
+        a: "Both. {batch} is available live online and in person, making the program accessible to learners across Kerala, Tamil Nadu, Karnataka, Telangana and Andhra Pradesh, as well as those who prefer to attend in Kochi.",
       },
       {
-        q: "When does Batch 1 start?",
-        a: "Batch 1 starts on 10 January 2027. There are 30 seats per batch. We share the weekly schedule and session times with applicants before enrolment.",
+        q: "When does {batch} start?",
+        a: "{batch} starts on {start_date}. There are {seats} seats per batch. We share the weekly schedule and session times with applicants before enrolment.",
       },
       {
         q: "What does the course cost?",
-        a: "Contact us for fee details: call or WhatsApp +91 92928 38222, or message us from the Contact page. There is an early-bird offer for Batch 1, and instalments are available. Refund terms are shared in writing before you enrol, and there are no hidden charges after that.",
+        a: "Contact us for fee details: call or WhatsApp {phone}, or message us from the Contact page. There is an early-bird offer for {batch}, and instalments are available. Refund terms are shared in writing before you enrol, and there are no hidden charges after that.",
       },
       {
         q: "Do I need prior coding experience?",

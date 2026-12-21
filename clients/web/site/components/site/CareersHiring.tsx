@@ -1,14 +1,17 @@
+"use client";
+
 import Link from "next/link";
 import { Check, Mail } from "lucide-react";
 import { H2, Section } from "@/components/site/Page";
 import { careers } from "@/lib/pageContent";
-import { site } from "@/lib/siteContent";
+import { useSite } from "@/components/site/SiteProvider";
 
 /**
  * "How we hire" — the four steps every candidate goes through, plus what to
  * send with an application. Shared by the careers index and each role page.
  */
 export function HiringProcess({ tone = "mist" }: { tone?: "mist" | "white" }) {
+  const { site } = useSite();
   const { hiring } = careers;
 
   return (

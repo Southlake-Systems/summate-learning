@@ -1,76 +1,14 @@
+"use client";
+
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/site/SmartLink";
 import Icon from "@/components/ui/Icon";
-import { APPLY_URL, footer, site, whatsappUrl } from "@/lib/siteContent";
+import { useSite } from "@/components/site/SiteProvider";
+import { footer } from "@/lib/siteContent";
 
 export default function SiteFooter() {
-  const columns = footer?.columns ?? [
-    {
-      title: "Programs",
-      links: [
-        {
-          label: "AI-Augmented Forward Deployed Engineer",
-          href: "/courses/ai-augmented-forward-deployed-engineer",
-        },
-        // {
-        //   label: "How It Works",
-        //   href: "/#how-it-works",
-        // },
-        {
-          label: "Apply for Batch 1",
-          href: APPLY_URL,
-        },
-      ],
-    },
-    {
-      title: "Explore",
-      links: [
-        {
-          label: "Why Summate",
-          href: "/#why-summate",
-        },
-        {
-          label: "Who It's For",
-          href: "/#who-it-is-for",
-        },
-        // {
-        //   label: "Our Story",
-        //   href: "/#our-story",
-        // },
-      ],
-    },
-    {
-      title: "Resources",
-      links: [
-        {
-          label: "FAQs",
-          href: "/#faqs",
-        },
-        {
-          label: "Contact",
-          href: "/#enquiry",
-        },
-        {
-          label: "Book a Callback",
-          href: "/#enquiry",
-        },
-      ],
-    },
-    {
-      title: "Legal",
-      links: [
-        {
-          label: "Privacy Policy",
-          href: "#",
-        },
-        {
-          label: "Terms of Service",
-          href: "#",
-        },
-      ],
-    },
-  ];
-
+  const { site, t, apply, whatsappUrl } = useSite();
+  const columns = t(footer.columns);
   const { email, phone, address } = site;
 
   return (
@@ -201,7 +139,7 @@ export default function SiteFooter() {
 
               <div className="min-w-0">
                 <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#9FDEAF]">
-                  Batch 01
+                  {t("{batch}")}
                 </p>
 
                 <p className="mt-1 text-[15px] font-extrabold tracking-tight text-[#F4FAF7]">
@@ -214,10 +152,10 @@ export default function SiteFooter() {
               </div>
 
               <Link
-                href={APPLY_URL}
+                href={apply.href}
                 className="group inline-flex h-11 shrink-0 items-center gap-2 self-start rounded-full bg-[#F2A93B] px-5 text-sm font-bold text-[#0F2A31] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#D98A1F] sm:self-auto"
               >
-                Apply for Batch 1
+                {apply.label}
 
                 <span className="transition-transform duration-200 group-hover:translate-x-1">
                   →
@@ -234,7 +172,7 @@ export default function SiteFooter() {
         -------------------------------------------------- */}
         <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-5 text-xs text-[#A9BDB8] sm:flex-row sm:items-center sm:justify-between">
 
-          <p>© 2026 Summate Learning. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
 
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
 

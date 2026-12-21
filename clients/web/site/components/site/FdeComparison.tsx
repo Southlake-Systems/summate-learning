@@ -1,7 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import { Check, Minus, MessageCircle } from "lucide-react";
 import { fdeComparison } from "@/lib/fdeComparison";
-import { feeDetailsUrl } from "@/lib/siteContent";
+import { useSite } from "@/components/site/SiteProvider";
 
 const FDE_HREF = "/courses/ai-augmented-forward-deployed-engineer";
 
@@ -30,6 +32,7 @@ function Cell({ value }: { value: string | boolean }) {
  * `showProgramLink` adds a link to the FDE page (not needed on the FDE page itself).
  */
 export default function FdeComparison({ showProgramLink = false }: { showProgramLink?: boolean }) {
+  const { feeDetailsUrl } = useSite();
   const { columns, rows, recommended } = fdeComparison;
 
   return (

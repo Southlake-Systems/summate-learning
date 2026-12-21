@@ -5,8 +5,9 @@ import "./components.css";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Analytics } from "@/components/analytics/Analytics";
 import { SITE_URL } from "@/lib/seo";
-import { site } from "@/lib/siteContent";
-import { courses } from "@/lib/pageContent";
+import { SiteProvider } from "@/components/site/SiteProvider";
+import { getCourses, getSite, type Course } from "@/lib/content";
+import type { SiteInfo } from "@/lib/live";
 
 const display = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -20,7 +21,7 @@ const body = Figtree({
   display: "swap",
 });
 
-export const metadata: Metadata = {
+const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: "Summate Learning — AI-Augmented Forward Deployed Engineer Program",
@@ -29,9 +30,6 @@ export const metadata: Metadata = {
   description:
     "Summate's flagship 24-week Forward Deployed Engineer program, live online and in person from Kochi, Kerala. Build, ship and run real software and AI for real businesses. Full-Stack and DevOps courses also available on their own.",
   applicationName: "Summate Learning",
-  authors: [{ name: site.legalName, url: SITE_URL }],
-  creator: site.legalName,
-  publisher: site.legalName,
   robots: {
     index: true,
     follow: true,
@@ -70,7 +68,12 @@ export const metadata: Metadata = {
   },
 };
 
-const organizationSchema = {
+export async function generateMetadata(): Promise<Metadata> {
+  const { legalName } = (await getSite()).site;
+  return { ...metadata, authors: [{ name: legalName, url: SITE_URL }], creator: legalName, publisher: legalName };
+}
+
+const organizationSchema = (site: SiteInfo, courses: Course[]) => ({
   "@context": "https://schema.org",
   "@type": ["Organization", "EducationalOrganization"],
   name: "Summate Learning",
@@ -81,11 +84,10 @@ const organizationSchema = {
   telephone: site.phone,
   address: {
     "@type": "PostalAddress",
-    streetAddress:
-      "43/1574, Suite No. 053, Calm Workspaces, Kochappilly Road, Palarivattom",
-    addressLocality: "Ernakulam",
-    addressRegion: "Kerala",
-    postalCode: "682025",
+    streetAddress: site.postal.street,
+    addressLocality: site.postal.city,
+    addressRegion: site.postal.state,
+    postalCode: site.postal.postalCode,
     addressCountry: "IN",
   },
   areaServed: site.regions,
@@ -94,7 +96,7 @@ const organizationSchema = {
     "@type": "OfferCatalog",
     name: "Summate Learning programs",
     itemListElement: courses
-      .filter((course) => course.status === "open")
+      .filter((course) => course.hasPage)
       .map((course) => ({
         "@type": "Offer",
         itemOffered: {
@@ -111,28 +113,32 @@ const organizationSchema = {
         },
       })),
   },
-};
+});
 
-const websiteSchema = {
+const websiteSchema = (site: SiteInfo) => ({
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "Summate Learning",
   url: SITE_URL,
   inLanguage: "en-IN",
   publisher: { "@type": "Organization", name: site.legalName, url: SITE_URL },
-};
+});
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const [tools, courses] = await Promise.all([getSite(), getCourses()]);
+  const { site, live, startDate, apply, banners } = tools;
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body className="font-sans antialiased selection:bg-[#1C5E6E] selection:text-white">
-        <JsonLd data={organizationSchema} />
-        <JsonLd data={websiteSchema} />
-        {children}
+        <JsonLd data={organizationSchema(site, courses)} />
+        <JsonLd data={websiteSchema(site)} />
+        <SiteProvider data={{ site, live, startDate, apply, banners }} courses={courses}>
+          {children}
+        </SiteProvider>
         <Analytics />
       </body>
     </html>

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageShell, PageHero, Section, Split, H2, Prose, CtaBand, ButtonLink } from "@/components/site/Page";
-import { APPLY_URL, whyIntro, features, whoIsFor, personas, ecosystemVision, program } from "@/lib/siteContent";
-import { courses } from "@/lib/pageContent";
+import { whyIntro, features, whoIsFor, personas, ecosystemVision, program } from "@/lib/siteContent";
+import { getCourses, getSite } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -20,7 +20,9 @@ const explore = [
   { label: "Summate Circle", body: "The community after the course.", href: "/circle" },
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const [{ t, apply }, allCourses] = await Promise.all([getSite(), getCourses()]);
+  const courses = allCourses.filter((course) => course.status === "open");
   return (
     <PageShell>
       <PageHero
@@ -33,7 +35,7 @@ export default function AboutPage() {
               <dt className="text-[13px] font-medium text-slate-500">Founding program</dt>
               <dd className="mt-1 font-display text-lg font-bold tracking-[-0.01em] text-[#1C5E6E]">{program.title}</dd>
             </div>
-            {program.meta.map((m) => (
+            {t(program.meta).map((m) => (
               <div key={m.label} className="flex items-baseline justify-between gap-4 py-4">
                 <dt className="text-[13px] font-medium text-slate-500">{m.label}</dt>
                 <dd className="text-[15px] font-semibold text-[#0F2A31]">{m.value}</dd>
@@ -149,8 +151,8 @@ export default function AboutPage() {
 
       <CtaBand
         title="Batch 1 is where Summate begins."
-        body="Live online and in person from 10 January 2027, with 30 seats per batch."
-        primary={{ label: "Apply for Batch 1", href: APPLY_URL }}
+        body={t("Live online and in person from {start_date}, with {seats} seats per batch.")}
+        primary={apply}
         secondary={{ label: "Talk to us", href: "/contact" }}
       />
     </PageShell>

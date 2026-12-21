@@ -24,8 +24,7 @@ import { HiringProcess } from "@/components/site/CareersHiring";
 import SpotlightCard from "@/components/SpotlightCard";
 import { ShineBorder } from "@/components/ShineBorder";
 import { careers as careersStatic } from "@/lib/pageContent";
-import { getJobs } from "@/lib/content";
-import { site } from "@/lib/siteContent";
+import { getJobs, getSite } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
 
 export const revalidate = 300;
@@ -47,7 +46,7 @@ const areaIcons: Record<string, LucideIcon> = {
 };
 
 export default async function CareersPage() {
-  const openings = await getJobs();
+  const [{ site }, openings] = await Promise.all([getSite(), getJobs()]);
   const careers = { ...careersStatic, openings };
   // Every "send us your profile" action goes straight to the careers inbox.
   const openApplicationHref = `mailto:${site.careersEmail}?subject=${encodeURIComponent(
@@ -271,7 +270,7 @@ export default async function CareersPage() {
                         <div className="flex items-start gap-2.5">
                           <CalendarClock size={16} strokeWidth={1.9} aria-hidden="true" className="mt-0.5 shrink-0 text-[#1C5E6E]" />
                           <dt className="sr-only">Joining</dt>
-                          <dd className="text-slate-600">Joining {role.joining.toLowerCase()}</dd>
+                          <dd className="text-slate-600">Joining {role.joining.toLowerCase()}. Apply by {role.closesLabel}.</dd>
                         </div>
                       </dl>
 

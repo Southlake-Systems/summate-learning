@@ -5,7 +5,7 @@ import { ArrowRight, Award, Linkedin } from "lucide-react";
 import { ClampText } from "@/components/site/ClampText";
 import { PageShell, Breadcrumbs, Section, Split, Prose, CtaBand } from "@/components/site/Page";
 import { leadership, type TeamMember } from "@/lib/pageContent";
-import { APPLY_URL } from "@/lib/siteContent";
+import { getSite } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { pageMeta } from "@/lib/seo";
 
@@ -153,7 +153,8 @@ function PersonRow({ member, tone }: { member: TeamMember; tone: string }) {
   );
 }
 
-export default function LeadershipPage() {
+export default async function LeadershipPage() {
+  const { t, apply } = await getSite();
   return (
     <PageShell>
       {/* Hero: oversized title on deep navy, fading into a soft wash where the roster begins */}
@@ -213,8 +214,8 @@ export default function LeadershipPage() {
 
       <CtaBand
         title="Learn from people who have built real things."
-        body="Our flagship program, the AI-Augmented Forward Deployed Engineer, starts online and in person on 10 January 2027, alongside the Full-Stack Developer and DevOps Engineer courses."
-        primary={{ label: "Apply for Batch 1", href: APPLY_URL }}
+        body={t("Our flagship program, the AI-Augmented Forward Deployed Engineer, starts online and in person on {start_date}, alongside the Full-Stack Developer and DevOps Engineer courses.")}
+        primary={apply}
         secondary={{ label: "Careers at Summate", href: "/careers" }}
       />
     </PageShell>

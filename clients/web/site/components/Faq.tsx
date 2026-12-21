@@ -1,13 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import { useSite } from "@/components/site/SiteProvider";
 import { faqs } from "@/lib/siteContent";
 
 export default function Faq() {
+  const { t } = useSite();
   const [open, setOpen] = useState<number>(0);
   return (
     <div>
-      {faqs.map((item, i) => {
+      {t(faqs).map((item, i) => {
         const isOpen = open === i;
         return (
           <div className="acc__item" key={i} data-open={isOpen}>
