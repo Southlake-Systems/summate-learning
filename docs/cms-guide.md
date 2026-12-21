@@ -46,6 +46,8 @@ To take a course down, choose **Unpublish** from the arrow beside Publish.
 - **Announcement bar:** the strip at the top of every page.
 - **Home page promo:** the wide block on the home page.
 
+The form shows only what the button you chose needs. The preview appears once the required fields are filled in.
+
 Set a "go live" and "expiry" time to schedule one. If several are live, the highest priority shows. A banner that asks people to apply comes down by itself when that course stops taking applications.
 
 ## Live details

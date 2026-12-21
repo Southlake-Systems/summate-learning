@@ -5,10 +5,11 @@ from wagtail.admin.ui.tables import Column
 from wagtail.contrib.settings.registry import registry
 from wagtail.permissions import ModelPermissionPolicy
 from wagtail.snippets.models import register_snippet
-from wagtail.snippets.views.snippets import SnippetViewSet, SnippetViewSetGroup
+from wagtail.snippets.views.snippets import CreateView, SnippetViewSet, SnippetViewSetGroup
 
 from core.admin_ui import DayColumn, StateColumn, publish_state
 
+from .api import flagship_course
 from .models import AnnouncementBanner, PromoBanner, SiteSetting
 
 registry.register(SiteSetting, icon="cogs")
@@ -26,7 +27,15 @@ def banner_state(banner):
     return "Waiting behind another banner", "off"
 
 
+class BannerCreateView(CreateView):
+    """Most banners ask people to apply for the flagship, so start there."""
+
+    def get_initial(self):
+        return {**super().get_initial(), "button_label": "Apply for {batch}", "course": flagship_course()}
+
+
 class BannerViewSet(SnippetViewSet):
+    add_view_class = BannerCreateView
     list_per_page = 50
     list_filter = ["live"]
     list_display = [

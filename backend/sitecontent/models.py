@@ -1,3 +1,5 @@
+import json
+
 from django.core.exceptions import ValidationError
 from django.core.validators import RegexValidator
 from django.db import models
@@ -107,6 +109,11 @@ class SitePage(models.TextChoices):
     CONTACT = "/contact", "Contact"
 
 
+def shown_for(field, action):
+    """Show a field only while the button does the thing it belongs to."""
+    return FieldPanel(field, attrs={"data-w-rules-target": "show", "data-w-rules": json.dumps({"button_action": [action]})})
+
+
 class BannerBase(WebsitePreview, PreviewableMixin, DraftStateMixin, RevisionMixin, models.Model):
     name = models.CharField("name for the team", max_length=80, help_text="Not shown on the website.")
     button_label = models.CharField("button text", max_length=28)
@@ -126,8 +133,8 @@ class BannerBase(WebsitePreview, PreviewableMixin, DraftStateMixin, RevisionMixi
     button_panels = [
         MultiFieldPanel([
             FieldRowPanel([FieldPanel("button_label"), FieldPanel("button_action")]),
-            FieldPanel("course"), FieldPanel("page"), FieldPanel("link"),
-        ], heading="Button"),
+            shown_for("course", "apply"), shown_for("page", "page"), shown_for("link", "link"),
+        ], heading="Button", attrs={"data-controller": "w-rules", "data-action": "change->w-rules#resolve"}),
         MultiFieldPanel([FieldPanel("priority"), FieldPanel("is_fallback")], heading="If several are live"),
         PublishingPanel(),
     ]
@@ -143,6 +150,13 @@ class BannerBase(WebsitePreview, PreviewableMixin, DraftStateMixin, RevisionMixi
         super().clean()
         needed = {ButtonAction.APPLY: ("course", self.course_id), ButtonAction.PAGE: ("page", self.page), ButtonAction.LINK: ("link", self.link)}
         field, value = needed.get(self.button_action, (None, True))
+        # The form hides these, so nothing chosen earlier may linger in them.
+        if self.button_action != ButtonAction.APPLY:
+            self.course = None
+        if self.button_action != ButtonAction.PAGE:
+            self.page = ""
+        if self.button_action != ButtonAction.LINK:
+            self.link = ""
         check_live_text(self)
         if not value:
             raise ValidationError({field: "Choose one for this button." if field != "link" else "Enter the address for this button."})

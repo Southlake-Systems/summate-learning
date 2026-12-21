@@ -1,0 +1,12 @@
+{% extends "wagtailadmin/shared/side_panels/preview.html" %}
+{% load wagtailadmin_tags %}
+
+{% block error_banner %}
+    <div id="w-preview-error-banner" class="w-preview__error-banner">
+        {% icon name="warning" classname="default" %}
+        <div>
+            <h3 class="w-preview__error-title">Some fields need attention</h3>
+            <p class="w-preview__error-details">Fill in the fields marked * and the preview updates. To see what is missing, press Publish or Save draft.</p>
+        </div>
+    </div>
+{% endblock %}

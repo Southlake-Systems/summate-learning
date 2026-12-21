@@ -93,6 +93,16 @@ class AdminTests(ContentTestCase):
         self.assertContains(response, "Please correct the duplicate data")
         self.assertFalse(Course.objects.filter(slug="data-analyst").exists())
 
+    def test_a_banner_keeps_only_what_its_button_uses(self):
+        self.sign_in("Marketing")
+        self.assertContains(self.client.get(url(PromoBanner, "add")), "Apply for {batch}")
+        self.client.post(url(PromoBanner, "add"), {
+            "name": "Open day", "title": "Come and see us", "button_label": "See courses", "button_action": "page",
+            "page": "/courses", "course": self.fde.pk, "link": "https://left.test", "priority": 10, "action-publish": "1",
+        })
+        banner = PromoBanner.objects.get(name="Open day")
+        self.assertEqual((banner.live, banner.page, banner.course, banner.link), (True, "/courses", None, ""))
+
     def test_roles_only_reach_their_own_work(self):
         reach = {
             "Marketing": {Course: True, AnnouncementBanner: True, JobOpening: False, CourseBatch: False},
