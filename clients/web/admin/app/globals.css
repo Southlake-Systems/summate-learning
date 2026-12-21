@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Summate admin design tokens.
+ * Extends the website's brand palette (clients/web/site/app/globals.css).
+ * Rule: colour means state. Mint = live, amber = needs attention, grey = off,
+ * red = destructive or invalid. Teal is for actions and links only.
+ */
+:root {
+  color-scheme: light;
+
+  --ink: #0f2a31;
+  --body: #3e555a;
+  --muted: #5b6f74;
+  --line: #d5e3dd;
+  --line-strong: #83999b;
+  --surface: #ffffff;
+  --canvas: #f8fbf9;
+  --mist: #e9f4ef;
+
+  --action: #1c5e6e;
+  --action-hover: #14454f;
+
+  --live: #9fdeaf;
+  --live-soft: #e0f5e6;
+  --attention: #f2a93b;
+  --attention-soft: #fdf1dc;
+  --attention-ink: #734708;
+  --off: #a8b7b9;
+  --off-soft: #ecf0f0;
+  --danger: #b23326;
+  --danger-soft: #fbeae7;
+
+  --radius-control: 8px;
+  --radius-panel: 12px;
+}
+
+@layer base {
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-body), system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible {
+    outline: 2px solid var(--action);
+    outline-offset: 2px;
+  }
+  ::selection { background: var(--action); color: #fff; }
+}
+
+@layer components {
+  /* Text inputs, selects and textareas share one look. */
+  .control {
+    @apply block w-full rounded-control border border-line-strong bg-surface px-3 text-[15px] text-ink;
+    min-height: 40px;
+  }
+  .control::placeholder { color: var(--muted); }
+  .control:hover { border-color: var(--body); }
+  .control:focus {
+    outline: 2px solid var(--action);
+    outline-offset: 0;
+    border-color: var(--action);
+  }
+  .control[aria-invalid="true"] { border-color: var(--danger); }
+  textarea.control { @apply py-2.5 leading-normal; }
+
+  /* The leaf from the logo: three round corners, one square. */
+  .leaf { border-radius: 50% 50% 50% 0; }
+
+  /* Batch continues online after the offline class has finished. */
+  .bar-extension {
+    background-image: repeating-linear-gradient(
+      135deg, transparent 0 5px, rgb(255 255 255 / 0.75) 5px 8px
+    );
+  }
+
+  .sheet {
+    margin: 0 0 0 auto;
+    width: min(640px, 100vw);
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+  }
+  .sheet[open] { animation: sheet-in 180ms ease-out; }
+  dialog::backdrop { background: rgb(15 42 49 / 0.45); }
+}
+
+@keyframes sheet-in {
+  from { transform: translateX(32px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

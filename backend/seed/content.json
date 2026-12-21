@@ -1,0 +1,330 @@
+{
+  "site": {
+    "name": "Summate Learning",
+    "tagline": "Flagship Program: AI-Augmented Forward Deployed Engineer Online & Offline · Batch 1 starts 10 January 2027",
+    "legal_name": "Summate Learning LLP",
+    "email": "hello@summatelearning.com",
+    "careers_email": "careers@summatelearning.com",
+    "phone": "+91 92928 38222",
+    "location": "Kochi, Kerala, India",
+    "address": [
+      "Summate Learning LLP",
+      "43/1574, Suite No. 053, Calm Workspaces,",
+      "Kochappilly Road, Near NH Bypass Flyover,",
+      "Palarivattom, Ernakulam, Kerala - 682025"
+    ],
+    "regions": [
+      "Kerala",
+      "Tamil Nadu",
+      "Karnataka",
+      "Telangana",
+      "Andhra Pradesh"
+    ],
+    "social": [
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/summatelearning.official"
+      },
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/company/summate-learning/"
+      },
+      {
+        "label": "Threads",
+        "href": "https://www.threads.com/@summatelearning.official"
+      },
+      {
+        "label": "Facebook",
+        "href": "https://www.facebook.com/share/1DRzqzX83K/"
+      },
+      {
+        "label": "YouTube",
+        "href": "https://youtube.com/@summatelearning"
+      },
+      {
+        "label": "X",
+        "href": "https://x.com/SummateLearning"
+      }
+    ]
+  },
+  "banners": [
+    {
+      "key": "announcement",
+      "enabled": true,
+      "text": "Flagship Program: AI-Augmented Forward Deployed Engineer Online & Offline · Batch 1 starts 10 January 2027",
+      "cta_label": "Apply now",
+      "cta_url": "https://forms.gle/4eKQr8fet8eVJkUz9",
+      "sort_order": 0
+    },
+    {
+      "key": "promo",
+      "enabled": true,
+      "kicker": "Founding Batch",
+      "title": "Batch 1 is kept small on purpose.",
+      "body": "A close-knit first cohort means more attention, more feedback, and a stronger group to learn alongside. 30 seats per batch.",
+      "cta_label": "Apply for Batch 1",
+      "cta_url": "https://forms.gle/4eKQr8fet8eVJkUz9",
+      "sort_order": 1
+    },
+    {
+      "key": "placement",
+      "enabled": true,
+      "kicker": "Placements",
+      "title": "Maximum placement support, in partnership with ellow Launchpad.",
+      "body": "Interview Lab, resume and LinkedIn reviews, mock interviews, job matching, recruiter connections and a dedicated career manager, included in every course.",
+      "cta_label": "Talk to us about hiring",
+      "cta_url": "/contact?topic=partnership",
+      "placeholder": true,
+      "sort_order": 2
+    },
+    {
+      "key": "mentor_recruit",
+      "enabled": true,
+      "kicker": "Teach with Summate",
+      "title": "Mentor the first cohort of Summate learners.",
+      "body": "We are building a teaching and mentoring team of working professionals. If you would like to review projects, run sessions or mock interviews, we would like to hear from you.",
+      "cta_label": "Express interest",
+      "cta_url": "/contact?topic=teach",
+      "sort_order": 3
+    }
+  ],
+  "courses": [
+    {
+      "slug": "ai-augmented-forward-deployed-engineer",
+      "title": "AI-Augmented Forward Deployed Engineer",
+      "short_title": "FDE (flagship)",
+      "category": "Delivery",
+      "tagline": "Full-stack, DevOps, applied AI and client delivery in one 24-week program.",
+      "duration": "24 weeks offline · 30 weeks online",
+      "format": "Offline & online",
+      "status": "open",
+      "flagship": true,
+      "highlight": "Our most complete program: build the product, ship it to the cloud, add AI, then deliver a real solution to a client.",
+      "skills": [
+        "Full-stack",
+        "DevOps",
+        "LLMs & RAG",
+        "Agents & MCP",
+        "Client delivery"
+      ],
+      "accent": "#F2A93B",
+      "gradient": "linear-gradient(135deg, #1C5E6E 0%, #F2A93B 55%, #9FDEAF 100%)",
+      "batch": {
+        "name": "Batch 1",
+        "start_date": "2027-01-10",
+        "mode": "Offline & online",
+        "seats_total": 30,
+        "status": "open",
+        "apply_url": "https://forms.gle/4eKQr8fet8eVJkUz9",
+        "fee_note": "Early-bird offer for Batch 1. Instalments available. Refund terms are shared in writing before you enrol.",
+        "show_seats": true
+      }
+    },
+    {
+      "slug": "ai-augmented-full-stack-developer",
+      "title": "AI-Augmented Full-Stack Developer",
+      "short_title": "Full-Stack",
+      "category": "Technology",
+      "tagline": "Build complete web apps, front to back, with AI as your working tool.",
+      "duration": "12 weeks offline · 16 weeks online",
+      "format": "Offline & online",
+      "status": "open",
+      "flagship": false,
+      "highlight": "One real product, built front to back and deployed. Also the first half of the FDE program.",
+      "skills": [
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Node.js",
+        "PostgreSQL",
+        "AI workflows"
+      ],
+      "accent": "#1C5E6E",
+      "gradient": "linear-gradient(135deg, #1C5E6E 0%, #24707F 48%, #9FDEAF 100%)",
+      "batch": {
+        "name": "Batch 1",
+        "start_date": "2027-01-10",
+        "mode": "Offline & online",
+        "seats_total": 30,
+        "status": "open",
+        "apply_url": "https://forms.gle/4eKQr8fet8eVJkUz9",
+        "fee_note": "Early-bird offer for Batch 1. Instalments available. Refund terms are shared in writing before you enrol.",
+        "show_seats": true
+      }
+    },
+    {
+      "slug": "devops-engineering",
+      "title": "AI-Augmented DevOps Engineer",
+      "short_title": "DevOps",
+      "category": "Infrastructure",
+      "tagline": "Take apps from code to cloud, then automate, secure and monitor them.",
+      "duration": "14 weeks offline · 18 weeks online",
+      "format": "Offline & online",
+      "status": "open",
+      "flagship": false,
+      "highlight": "Real cloud, CI/CD and Kubernetes work. Also combines into the FDE program.",
+      "skills": [
+        "Linux",
+        "Azure",
+        "AWS",
+        "CI/CD",
+        "Docker",
+        "Kubernetes",
+        "Terraform"
+      ],
+      "accent": "#9FDEAF",
+      "gradient": "linear-gradient(135deg, #1C5E6E 0%, #9FDEAF 50%, #9FDEAF 100%)",
+      "batch": {
+        "name": "Batch 1",
+        "start_date": "2027-01-10",
+        "mode": "Offline & online",
+        "seats_total": 30,
+        "status": "open",
+        "apply_url": "https://forms.gle/4eKQr8fet8eVJkUz9",
+        "fee_note": "Early-bird offer for Batch 1. Instalments available. Refund terms are shared in writing before you enrol.",
+        "show_seats": true
+      }
+    },
+    {
+      "slug": "performance-digital-marketing",
+      "title": "Performance & Digital Marketing",
+      "short_title": "Marketing",
+      "category": "Growth",
+      "tagline": "Learn how modern marketing teams use experimentation, analytics and technology to grow.",
+      "duration": "10 weeks",
+      "format": "Live online",
+      "status": "soon",
+      "flagship": false,
+      "highlight": "",
+      "skills": [
+        "Analytics",
+        "CRO",
+        "Campaigns",
+        "Attribution"
+      ],
+      "accent": "#F2A93B",
+      "gradient": "linear-gradient(135deg, #F2A93B 0%, #F28A6B 50%, #F2A93B 100%)",
+      "batch": null
+    }
+  ],
+  "jobs": [
+    {
+      "slug": "student-admissions-counsellor",
+      "title": "Student Admissions Counsellor",
+      "area": "Student Counsellors",
+      "location": "Kochi, Kerala",
+      "employment": "Full-time, work from office",
+      "joining": "Within one month",
+      "summary": "Be the first person students and parents talk to. You will help them understand our programs, pick the right one, and get through admissions without confusion.",
+      "status": "open",
+      "posted_on": "2026-11-04",
+      "remote": false,
+      "subject": "Application – Student Admissions Counsellor",
+      "responsibilities": [
+        "Answer enquiries over phone, WhatsApp, email and walk-ins, and get back the same day.",
+        "Understand each student's background, goals and eligibility before recommending a program.",
+        "Explain our programs, schedules and admission steps clearly to students and their parents.",
+        "Walk shortlisted candidates through the application and enrolment process end to end.",
+        "Follow up with applicants who go quiet, and keep the pipeline moving.",
+        "Keep enquiry, follow-up and enrolment records accurate in our sheets and CRM.",
+        "Pass what you hear from the market back to the marketing and academic teams."
+      ],
+      "looking_for": [
+        "Bachelor's degree in any discipline",
+        "Excellent communication skills in Malayalam and English",
+        "Strong interpersonal, listening and counselling skills",
+        "Basic computer proficiency and familiarity with digital communication tools",
+        "Freshers and experienced candidates are welcome"
+      ],
+      "nice_to_have": [
+        "Experience in admissions, counselling or edtech sales",
+        "Comfort with a CRM or shared spreadsheets"
+      ],
+      "competencies": []
+    },
+    {
+      "slug": "ai-software-engineering-trainer",
+      "title": "AI Software Engineering Trainer",
+      "area": "Faculty & Mentors",
+      "location": "Remote initially, transitioning to hybrid (Kochi)",
+      "employment": "Full-time",
+      "joining": "Within one month",
+      "summary": "Teach the AI-Augmented Full-Stack Developer program: live sessions, real projects and honest code review, for students who need to walk out employable.",
+      "status": "open",
+      "posted_on": "2026-11-04",
+      "remote": true,
+      "subject": "Application – AI Software Engineering Trainer",
+      "responsibilities": [
+        "Teach live online and in-person sessions across the technical curriculum.",
+        "Design project briefs and exercises that mirror real engineering work.",
+        "Review student code and give feedback on correctness, security and maintainability.",
+        "Mentor learners from their first commit to portfolio-ready projects.",
+        "Use AI coding assistants in your own workflow, and teach students when not to trust them.",
+        "Assess progress through code review, tests and project demos.",
+        "Keep the curriculum current as the tools and the work change."
+      ],
+      "looking_for": [
+        "Degree in Computer Science, Information Technology or equivalent practical expertise",
+        "Strong programming fundamentals and hands-on software development experience",
+        "Practical experience with AI coding assistants and their limitations",
+        "Ability to evaluate AI-generated code for correctness, security, maintainability and performance",
+        "Strong understanding of debugging, testing, code review, APIs and databases",
+        "Familiarity with Git and modern software development workflows",
+        "Ability to explain technical concepts clearly to beginners and fresh graduates",
+        "A demonstrable GitHub profile, project portfolio or relevant professional experience",
+        "Teaching, mentoring or technical training experience is an advantage"
+      ],
+      "nice_to_have": [
+        "Open-source contributions or a public portfolio",
+        "Prior experience training freshers or career switchers"
+      ],
+      "competencies": [
+        "AI-Assisted Coding",
+        "Programming & Software Engineering",
+        "Debugging & Testing",
+        "Code Review",
+        "APIs & Databases",
+        "Git & Version Control",
+        "Project-Based Mentoring"
+      ]
+    },
+    {
+      "slug": "devops-trainer",
+      "title": "DevOps Trainer",
+      "area": "Faculty & Mentors",
+      "location": "Hybrid (Kochi)",
+      "employment": "Full-time",
+      "joining": "Within one month",
+      "summary": "Train future-ready DevOps engineers with real-world tools, practices and industry workflows.",
+      "status": "open",
+      "posted_on": "2026-12-12",
+      "remote": false,
+      "subject": "Application – DevOps Trainer",
+      "responsibilities": [
+        "Teach live, hands-on sessions across Linux, networking, scripting and automation.",
+        "Build and run labs on CI/CD pipelines, Docker, Kubernetes and Terraform.",
+        "Walk learners through deploying and operating workloads on AWS, GCP and Azure.",
+        "Cover monitoring, logging and the day-to-day practices of a real DevOps team.",
+        "Mentor learners through projects and review their pipelines, configs and infrastructure code.",
+        "Keep labs and course material current as the tooling changes."
+      ],
+      "looking_for": [
+        "Strong foundation in Linux, networking, scripting and automation",
+        "Hands-on experience with CI/CD, containerisation (Docker, Kubernetes) and infrastructure as code (Terraform)",
+        "Experience with cloud platforms (AWS, GCP and Azure)",
+        "Experience with monitoring, logging and real-world DevOps practices (Git, Jenkins, etc.)",
+        "Ability to explain concepts clearly, conduct hands-on sessions and mentor learners"
+      ],
+      "nice_to_have": [],
+      "competencies": [
+        "Linux & Networking",
+        "Scripting & Automation",
+        "CI/CD",
+        "Docker & Kubernetes",
+        "Terraform",
+        "AWS, GCP & Azure",
+        "Monitoring & Logging"
+      ]
+    }
+  ]
+}

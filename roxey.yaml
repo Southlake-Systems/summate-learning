@@ -1,0 +1,38 @@
+relay_server:
+  local: true          # tld "dev" → *.summate.dev
+
+environments:
+  - host: summate      # https://summate.dev — public website
+    routes:
+      "/":
+        command: npm run dev
+        cwd: clients/web/site
+        port: 3010
+        environment:
+          INTERNAL_API_BASE: http://127.0.0.1:{{port:api.summate}}
+          NEXT_PUBLIC_API_BASE: https://{{host:api.summate}}
+          REVALIDATE_SECRET: dev-secret
+
+  - host: admin.summate  # https://admin.summate.dev — content admin
+    routes:
+      "/":
+        command: npm run dev
+        cwd: clients/web/admin
+        port: 3011
+        environment:
+          API_URL: http://127.0.0.1:{{port:api.summate}}
+
+  - host: api.summate  # https://api.summate.dev — Django backend
+    routes:
+      "/":
+        command: sh ../scripts/api-dev.sh
+        cwd: backend
+        port: 8000
+        environment:
+          DEBUG: "True"
+          ALLOWED_HOSTS: "{{host:api.summate}},admin.summate.dev,summate.dev,localhost,127.0.0.1"
+          CSRF_TRUSTED_ORIGINS: "https://{{host:admin.summate}}"
+          CORS_ALLOWED_ORIGINS: "https://{{host:summate}}"
+          FRONTEND_URL: https://{{host:summate}}
+          REVALIDATE_URL: http://127.0.0.1:{{port:summate}}/api/revalidate
+          REVALIDATE_SECRET: dev-secret
