@@ -1,0 +1,21 @@
+{% if rows %}
+    <table class="listing s-table">
+        <thead><tr><th>Batch</th><th>Status</th><th>Starts</th><th>Last day to apply</th><th>Seats taken</th></tr></thead>
+        <tbody>
+            {% for row in rows %}
+                <tr>
+                    <td>{% if can_edit %}<a href="{{ row.url }}">{{ row.batch.name }}, {{ row.batch.mode }}</a>{% else %}{{ row.batch.name }}, {{ row.batch.mode }}{% endif %}</td>
+                    <td>{% include "summate/status_tag.html" with label=row.label tone=row.tone %}</td>
+                    <td>{{ row.batch.start_date|date:"j M Y" }}</td>
+                    <td>{{ row.batch.closing_date|date:"j M Y" }}</td>
+                    <td>{{ row.batch.seats_confirmed }} of {{ row.batch.seats_total }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% elif saved %}
+    <p>No batches yet. People can apply once you publish one.</p>
+{% else %}
+    <p>Save the course first, then add its batches here.</p>
+{% endif %}
+{% if add_url %}<p><a class="button button-secondary" href="{{ add_url }}">Add batch</a></p>{% endif %}

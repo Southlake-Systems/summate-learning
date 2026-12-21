@@ -1,10 +1,8 @@
 from django.urls import path
 
-from .views import ManageJobDetailView, ManageJobListView, PublicJobDetailView, PublicJobListView
+from .views import JobDetailView, JobListView
 
 urlpatterns = [
-    path("", PublicJobListView.as_view(), name="public-jobs"),
-    path("manage/jobs/", ManageJobListView.as_view(), name="manage-jobs"),
-    path("manage/jobs/<int:pk>/", ManageJobDetailView.as_view(), name="manage-job-detail"),
-    path("<slug:slug>/", PublicJobDetailView.as_view(), name="public-job-detail"),
+    path("", JobListView.as_view(), name="jobs"),
+    path("<slug:slug>/", JobDetailView.as_view(), name="job"),
 ]
