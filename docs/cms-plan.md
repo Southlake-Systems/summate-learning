@@ -1,6 +1,16 @@
 # CMS plan: courses, batches, careers, site and banners
 
-Status: **proposal, nothing built yet**. Written 21 Dec 2026 against the uncommitted `backend/` and `clients/web/admin/` code.
+Status: **built on the branch `feat/cms-wagtail`**. Written 21 Dec 2026 as a proposal. The sections below are the original plan; this list is what changed.
+
+- **Wagtail:** yes. The old Next.js admin is removed.
+- **Seats:** 30 for each mode by default. Each batch has its own number.
+- **Seats left:** never shown publicly. Staff see it on the batches list.
+- **Dates differ by course, so there is no Intake.** Each batch has its own name, start date, last day to apply and end date. The last day defaults to the day before classes start.
+- **Applications closed** offers WhatsApp. A full batch offers the waitlist form if there is one.
+- **Banners:** the two real slots are the announcement bar and the home page promo. The website never displayed the old banners, so both came across as drafts. The placement and mentor banners were not carried over.
+- **Archive** is Wagtail's Unpublish. Deleting a course is blocked while it has batches.
+- **Not built:** redirects when a page address changes, approval workflow, share images per course, and everything in phase 5.
+- **Still written in code:** the FDE comparison table, the founding-batch sections (they disappear when Batch 1 is over), FAQs, leadership and other general pages. Dates, batch names, seats and phone numbers inside them come from the CMS.
 
 ## 1. What is wrong today
 
