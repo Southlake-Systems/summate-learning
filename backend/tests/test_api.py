@@ -15,11 +15,11 @@ class ApiTests(ContentTestCase):
         self.assertEqual((cards["online"]["seats"], cards["online"]["lastDayLabel"]), (30, "9 January 2090"))
 
     def test_seats_taken_and_team_notes_stay_private(self):
-        CourseBatch.objects.update(seats_confirmed=13, internal_note="ring the bank")
+        CourseBatch.objects.update(seats_total=4000, seats_confirmed=1301, internal_note="ring the bank")
         for path in ("/courses/", f"/courses/{FDE}/", "/site/"):
             body = self.client.get(path).content.decode()
             self.assertNotIn("ring the bank", body)
-            self.assertNotRegex(body, r'(?i)"[a-z_]*(confirmed|left|taken|note)":13|:17[,}]')
+            self.assertNotRegex(body, r":\s*(1301|2699)\b")  # Taken and left; too big to be a database ID.
 
     def test_live_details_reach_the_page(self):
         body = self.client.get(f"/courses/{FDE}/").content.decode()
