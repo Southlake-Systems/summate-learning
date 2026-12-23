@@ -153,8 +153,7 @@ cat <<EOF
 Done. Next steps (see deploy/README.md):
   1. Lightsail console -> Networking: attach a static IP and allow 80/443 (TCP)
      plus 443 (UDP) in the instance firewall.
-  2. Cloudflare: summatelearning.com zone active, proxied A records for @, www
-     and cms -> the static IP; SSL/TLS mode Full (Strict).
+  2. DNS provider: A records for @, www and cms -> the static IP.
   3. GitHub repo -> Settings -> Environments -> 'Production': add the secrets
      and variables listed in deploy/.env.example.
   4. Schedule nightly backups: install deploy/systemd/summate-backup.* and

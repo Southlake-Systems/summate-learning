@@ -1,14 +1,14 @@
 # Production deploy
 
 One VPS (AWS Lightsail, Ubuntu 24.04) runs the whole stack with Docker Compose
-behind Cloudflare: the public website (`clients/web/site`, Next.js), the CMS
+behind Caddy: the public website (`clients/web/site`, Next.js), the CMS
 and content API (`backend`, Django + Wagtail), Postgres, a scheduler for
 Wagtail's `publish_scheduled`, and Caddy. CI builds images to GHCR and deploys
 over SSH. There is no git checkout and no `.env` file on the server.
 
 ```
-Cloudflare (proxied, Full Strict)
-  └─ Caddy :443 (Cloudflare Origin CA cert)
+DNS A records -> this server
+  └─ Caddy :80/:443 (Let's Encrypt certificates)
        ├─ www.summatelearning.com  -> web     (Next.js site)
        ├─ summatelearning.com      -> 301 https://www.summatelearning.com
        └─ cms.summatelearning.com  -> backend (Django + Wagtail + gunicorn)
@@ -22,7 +22,7 @@ Cloudflare (proxied, Full Strict)
 | File | What |
 |---|---|
 | `docker-compose.yml` | The stack. Needs the CI-rendered secrets override to `up`. |
-| `caddy/` | Caddy wrapper that issues the Cloudflare Origin CA cert on first boot. |
+| `caddy/` | The Caddyfile: hosts, redirects and proxying. |
 | `.env.example` | Every GitHub Environment `Production` secret and variable, with defaults. |
 | `bootstrap.sh` | One-time VPS setup (Docker, AWS CLI, zram swap, ufw, `/opt/summate`). |
 | `backup.sh` | Nightly `pg_dump` -> verify -> upload to S3. |
@@ -60,15 +60,13 @@ Cloudflare (proxied, Full Strict)
    firewall allow TCP 22, 80, 443 and UDP 443.
 2. **VPS.** `scp deploy/bootstrap.sh ubuntu@<ip>:/tmp/ && ssh ubuntu@<ip> 'GHCR_LOGIN=false sudo -E bash /tmp/bootstrap.sh'`
    (CI logs the box into GHCR on every deploy).
-3. **Cloudflare DNS.** Add `summatelearning.com` to Cloudflare and switch the
-   registrar nameservers to the two Cloudflare gives you. Records, all
-   **proxied**: `A @`, `A www`, `A cms` → static IP. SSL/TLS → **Full (strict)**.
-   Optional: Always Use HTTPS, and Authenticated Origin Pulls.
-4. **Origin cert token.** Cloudflare → My Profile → API Tokens → custom token
-   with *Zone → SSL and Certificates → Edit* on `summatelearning.com`. Save as
-   `CF_API_TOKEN`. Caddy uses it once to issue a 15-year Origin CA cert for
-   `summatelearning.com, *.summatelearning.com` (stored in the `caddy_origin`
-   volume).
+3. **DNS.** At the DNS provider, add `A cms` → static IP before the first
+   deploy. Leave `@` and `www` on the old host until the new server is tested,
+   then point them here too (`A @` → static IP; `www` can stay a CNAME to `@`).
+   Change only these records: the MX and TXT records run the email.
+4. **Certificates.** Caddy gets one per host from Let's Encrypt once its DNS
+   points here. It retries failed hosts less and less often, so after changing
+   a DNS record run `dc restart caddy` to get the certificate straight away.
 5. **Blog S3 bucket.** Create private bucket `summate-learning-blogs` in
    `ap-south-1` (Block all public access, ACLs disabled, default SSE-S3,
    versioning on). Bucket policy and IAM user policy are in

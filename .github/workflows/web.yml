@@ -96,7 +96,8 @@ jobs:
       - name: Start Django for the build
         working-directory: backend
         run: |
-          nohup uv run python manage.py runserver 127.0.0.1:8000 --noreload > /tmp/summate-django.log 2>&1 &
+          # Not `uv run`: it holds uv's cache lock while running, which hangs setup-uv's cache step.
+          nohup .venv/bin/python manage.py runserver 127.0.0.1:8000 --noreload > /tmp/summate-django.log 2>&1 &
           curl --retry 30 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8000/health/
 
       - name: Log in to GHCR

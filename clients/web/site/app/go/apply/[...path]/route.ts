@@ -22,7 +22,6 @@ async function proxy(request: NextRequest, context: { params: { path: string[] }
     "referer",
     "user-agent",
     "x-forwarded-for",
-    "cf-connecting-ip",
     "purpose",
     "sec-purpose",
   ]) {

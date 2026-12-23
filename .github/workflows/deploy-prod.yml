@@ -52,7 +52,6 @@ jobs:
           VARS_JSON: ${{ toJSON(vars) }}
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
           SECRET_KEY: ${{ secrets.SECRET_KEY }}
-          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
@@ -61,7 +60,7 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          for v in DB_PASSWORD SECRET_KEY CF_API_TOKEN AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY \
+          for v in DB_PASSWORD SECRET_KEY AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY \
                    REVALIDATE_SECRET BLOG_ADMIN_PASSWORD; do
             if [ -z "${!v:-}" ]; then echo "::error::$v is not set in the Production environment"; exit 1; fi
           done
@@ -91,7 +90,7 @@ jobs:
           }
           # Every secret referenced by docker-compose.yml must be written,
           # even when empty (the shims skip empty files).
-          for v in DB_PASSWORD SECRET_KEY CF_API_TOKEN AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY \
+          for v in DB_PASSWORD SECRET_KEY AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY \
                    REVALIDATE_SECRET BLOG_ADMIN_PASSWORD DJANGO_SUPERUSER_PASSWORD; do
             write_secret "$(printf '%s' "$v" | tr 'A-Z' 'a-z')" "${!v:-}"
           done
@@ -176,10 +175,8 @@ jobs:
           flock -w 600 /tmp/summate-deploy.lock bash -c '
             set -euo pipefail
             cd "$DEPLOY_DIR"
-            # Caddy is built locally (deploy/caddy wrapper); pull the rest,
-            # then build+up only after the preceding rollout has completed.
-            docker compose --env-file "$SUMMATE_ENV" -f docker-compose.yml -f "$SUMMATE_SEC" pull --ignore-buildable
-            docker compose --env-file "$SUMMATE_ENV" -f docker-compose.yml -f "$SUMMATE_SEC" up -d --build --remove-orphans --wait --wait-timeout 300 $SUMMATE_FORCE
+            docker compose --env-file "$SUMMATE_ENV" -f docker-compose.yml -f "$SUMMATE_SEC" pull
+            docker compose --env-file "$SUMMATE_ENV" -f docker-compose.yml -f "$SUMMATE_SEC" up -d --remove-orphans --wait --wait-timeout 300 $SUMMATE_FORCE
             # Caddy reads the bind-mounted Caddyfile when it boots; `up` does
             # not recreate a container when only a mounted file changed, so a
             # new host or route would sit unused. Restart caddy when the file

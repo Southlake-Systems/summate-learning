@@ -44,7 +44,8 @@ jobs:
           uv sync --locked
           uv run python manage.py migrate
           uv run python manage.py seed_content
-          uv run python manage.py runserver 127.0.0.1:8000 --noreload &
+          # Not `uv run`: it holds uv's cache lock while running, which hangs setup-uv's cache step.
+          .venv/bin/python manage.py runserver 127.0.0.1:8000 --noreload &
       - working-directory: clients/web/site
         env: { INTERNAL_API_BASE: "http://127.0.0.1:8000" }
         run: |

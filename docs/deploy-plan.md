@@ -1,5 +1,12 @@
 # Deployment plan — Summate Learning
 
+> **Update, 23 December 2026: no Cloudflare.** DNS stays with the current
+> provider and points straight at the server (`13.232.246.92`, 2 GB). Caddy
+> uses the stock `caddy:2-alpine` image with Let's Encrypt certificates, so
+> there is no `CF_API_TOKEN`, Origin CA certificate, `caddy_origin` volume or
+> custom Caddy image. Where the text below mentions Cloudflare, this note and
+> `deploy/README.md` win.
+
 Status: **implemented in the repo** (Phase 0–2), awaiting the first VPS deploy.
 Modelled on the Oru Idli production setup (`../idli/deploy`), adapted for
 Summate's two services, its build-time CMS dependency, and its S3 blog and

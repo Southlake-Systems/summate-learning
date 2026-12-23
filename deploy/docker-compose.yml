@@ -16,10 +16,9 @@
 #     docker/entrypoint-secret-shim (db_password -> DB_PASSWORD).
 #   - Non-secret config is interpolated from /dev/shm/summate-env.
 #
-# Only `caddy` is built on the server (deploy/caddy wrapper, which issues the
-# Cloudflare Origin CA cert). Everything else is pulled from GHCR.
+# Images are pulled from GHCR and Docker Hub; nothing is built on the server.
 #
-# Topology (Cloudflare proxied, Full Strict; Caddy routes by Host):
+# Topology (DNS points straight here; Caddy routes by Host):
 #   www.summatelearning.com -> web
 #   summatelearning.com     -> 301 https://www.summatelearning.com
 #   cms.summatelearning.com -> backend (Wagtail admin + content API)
@@ -161,29 +160,19 @@ services:
     networks:
       - summate
 
-  # Caddy terminates TLS. Cloudflare runs Full (Strict), so the wrapper image
-  # fetches a Cloudflare Origin CA certificate into caddy_origin on first boot
-  # (see ./caddy).
+  # Caddy terminates TLS with Let's Encrypt certificates it gets and renews
+  # itself (stored in caddy_data).
   caddy:
-    build: ./caddy
+    image: caddy:2-alpine
     restart: unless-stopped
     cap_drop: ["ALL"]
     cap_add:
       - NET_BIND_SERVICE
-      - SETUID
-      - SETGID
-      - CHOWN
-      - DAC_OVERRIDE
     security_opt: ["no-new-privileges:true"]
     pids_limit: 256
     mem_limit: 128m
     environment:
       CADDY_ACME_EMAIL: ${CADDY_ACME_EMAIL:-ops@summatelearning.com}
-      CF_ORIGIN_HOSTNAMES: ${CF_ORIGIN_HOSTNAMES:-summatelearning.com,*.summatelearning.com}
-      CF_ORIGIN_REQUEST_TYPE: ${CF_ORIGIN_REQUEST_TYPE:-origin-rsa}
-      CF_ORIGIN_CERT_VALIDITY_DAYS: ${CF_ORIGIN_CERT_VALIDITY_DAYS:-5475}
-    secrets:
-      - cf_api_token
     ports:
       - "80:80"
       - "443:443"
@@ -192,7 +181,6 @@ services:
       - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
       - caddy_config:/config
-      - caddy_origin:/etc/caddy/origin
     depends_on:
       backend:
         condition: service_healthy
@@ -209,4 +197,3 @@ volumes:
   pgdata:
   caddy_data:
   caddy_config:
-  caddy_origin:
