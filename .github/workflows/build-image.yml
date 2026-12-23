@@ -1,0 +1,65 @@
+name: Build and push image
+
+on:
+  workflow_call:
+    inputs:
+      context:
+        description: Build context directory (e.g. backend)
+        required: true
+        type: string
+      image_suffix:
+        description: Image name suffix under the repo (e.g. backend)
+        required: true
+        type: string
+      build_args:
+        description: Newline-separated Docker build-args
+        required: false
+        type: string
+        default: ""
+
+env:
+  REGISTRY: ghcr.io
+
+jobs:
+  build:
+    name: Docker build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      attestations: write
+      id-token: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/southlake-systems/summate-learning/${{ inputs.image_suffix }}
+          tags: |
+            type=raw,value=latest
+            type=sha,prefix=sha-
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ inputs.context }}
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: ${{ inputs.build_args }}
+          cache-from: type=gha,scope=${{ inputs.image_suffix }}
+          cache-to: type=gha,mode=max,scope=${{ inputs.image_suffix }}

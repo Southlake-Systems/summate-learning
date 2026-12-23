@@ -33,12 +33,13 @@ Pages refresh as soon as someone publishes (`/api/revalidate`), and every five m
 The public blog lives at `/blogs`, with individual posts at `/blogs/[slug]`. Posts are
 written and edited at `/blogs/admin` (the "blog studio").
 
-- Posts are stored in `data/blogs.json` locally. On Vercel, connect a Blob store to the
-  project: when `BLOB_READ_WRITE_TOKEN` is present, posts are read from and written to a
-  private JSON blob (`BLOG_BLOB_PATH`, default `blog/posts.json`). The seed file is used
-  until the first save.
-- Set `BLOG_DATA_FILE` to move the local JSON store, or `BLOG_BLOB_PATH` to change the
-  blob path.
+- Posts are stored in `data/blogs.json` locally. In production, set
+  `S3_BLOG_BUCKET` (default key `blog/posts.json`, region `AWS_REGION` or
+  `ap-south-1`) and the AWS credentials (`AWS_ACCESS_KEY_ID` /
+  `AWS_SECRET_ACCESS_KEY`); posts are read from and written to that private
+  S3 object. The seed file is used until the first save.
+- Set `BLOG_DATA_FILE` to move the local JSON store or `S3_BLOG_KEY` to change
+  the S3 object key.
 - The studio supports drafts, publish dates, cover image URLs, tags and Markdown-style
   bodies (`## heading`, lists, quotes, `**bold**`, links).
 - Set `BLOG_ADMIN_PASSWORD`. Without it the studio is open in local development and locked in production.

@@ -1,0 +1,212 @@
+# Production stack for Summate Learning.
+#
+# One VPS (AWS Lightsail) runs everything: Caddy, the Next.js website,
+# Django/Wagtail, Postgres and the scheduler. CI syncs this directory to
+# /opt/summate and runs:
+#   docker compose --env-file /dev/shm/summate-env \
+#     -f docker-compose.yml -f /dev/shm/summate-secrets.yml up -d --wait
+#
+# No git checkout and no .env file on the server.
+#   - Secrets are rendered by CI to files under the VPS /dev/shm (tmpfs, RAM
+#     only) and bound into containers as /run/secrets/<name>. The top-level
+#     `secrets:` definitions live only in the CI-rendered override
+#     /dev/shm/summate-secrets.yml, so this file alone cannot `up` without
+#     secrets (intentional — no secret files, no deploy).
+#   - Containers export the secret files as env vars via
+#     docker/entrypoint-secret-shim (db_password -> DB_PASSWORD).
+#   - Non-secret config is interpolated from /dev/shm/summate-env.
+#
+# Only `caddy` is built on the server (deploy/caddy wrapper, which issues the
+# Cloudflare Origin CA cert). Everything else is pulled from GHCR.
+#
+# Topology (Cloudflare proxied, Full Strict; Caddy routes by Host):
+#   www.summatelearning.com -> web
+#   summatelearning.com     -> 301 https://www.summatelearning.com
+#   cms.summatelearning.com -> backend (Wagtail admin + content API)
+
+name: summate
+
+# App containers need no capabilities (high ports, no devices, no priv files).
+x-app-hardening: &app-hardening
+  cap_drop: ["ALL"]
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 256
+
+# Shared by the API and the publish_scheduled scheduler (same image).
+x-backend-env: &backend-env
+  DEBUG: "False"
+  DB_NAME: summate_db
+  DB_USER: postgres
+  DB_HOST: db
+  DB_PORT: "5432"
+  DB_CONN_MAX_AGE: "60"
+  ALLOWED_HOSTS: ${ALLOWED_HOSTS:-cms.summatelearning.com,www.summatelearning.com,backend,localhost,127.0.0.1}
+  CSRF_TRUSTED_ORIGINS: ${CSRF_TRUSTED_ORIGINS:-https://cms.summatelearning.com}
+  ADMIN_URL: ${ADMIN_URL:-https://cms.summatelearning.com}
+  FRONTEND_URL: ${FRONTEND_URL:-https://www.summatelearning.com}
+  # Internal URL only: backend calls the website's /api/revalidate route.
+  REVALIDATE_URL: ${REVALIDATE_URL:-http://web:3000/api/revalidate}
+
+x-backend-secrets: &backend-secrets
+  - db_password
+  - secret_key
+  - revalidate_secret
+
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 384m
+    shm_size: 128m
+    environment:
+      POSTGRES_DB: summate_db
+      POSTGRES_USER: postgres
+      # Password comes from the secret file, not the env.
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d summate_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - summate
+
+  # Runs migrations, roles, first-boot seed and optional superuser on start.
+  # See backend/startup.sh.
+  backend:
+    image: ghcr.io/southlake-systems/summate-learning/backend:latest
+    pull_policy: always
+    restart: unless-stopped
+    <<: *app-hardening
+    mem_limit: 512m
+    environment:
+      <<: *backend-env
+      AUTO_MIGRATE: ${AUTO_MIGRATE:-true}
+      GUNICORN_WORKERS: ${GUNICORN_WORKERS:-2}
+      GUNICORN_TIMEOUT: ${GUNICORN_TIMEOUT:-60}
+      DJANGO_SUPERUSER_USERNAME: ${DJANGO_SUPERUSER_USERNAME:-admin}
+      DJANGO_SUPERUSER_EMAIL: ${DJANGO_SUPERUSER_EMAIL:-}
+    secrets:
+      - db_password
+      - secret_key
+      - revalidate_secret
+      - django_superuser_password
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/', timeout=5)"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - summate
+
+  # Public website (Next.js standalone). Talks to Django over the compose
+  # network and stores blog JSON in AWS S3 (keys arrive as secrets).
+  web:
+    image: ghcr.io/southlake-systems/summate-learning/web:latest
+    pull_policy: always
+    restart: unless-stopped
+    <<: *app-hardening
+    mem_limit: 448m
+    environment:
+      INTERNAL_API_BASE: http://backend:8000
+      S3_BLOG_BUCKET: ${S3_BLOG_BUCKET:-summate-learning-blogs}
+      S3_BLOG_KEY: ${S3_BLOG_KEY:-blog/posts.json}
+      AWS_REGION: ${AWS_REGION:-ap-south-1}
+    secrets:
+      - revalidate_secret
+      - blog_admin_password
+      - aws_access_key_id
+      - aws_secret_access_key
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - summate
+
+  # Wagtail's publish_scheduled: publishes scheduled banners/jobs and calls the
+  # website's revalidate endpoint. Same image and secrets as backend.
+  scheduler:
+    image: ghcr.io/southlake-systems/summate-learning/backend:latest
+    pull_policy: always
+    restart: unless-stopped
+    <<: *app-hardening
+    mem_limit: 192m
+    command:
+      - sh
+      - -c
+      - "while :; do python manage.py publish_scheduled || true; sleep 300; done"
+    environment:
+      <<: *backend-env
+    secrets: *backend-secrets
+    depends_on:
+      db:
+        condition: service_healthy
+      backend:
+        condition: service_healthy
+    networks:
+      - summate
+
+  # Caddy terminates TLS. Cloudflare runs Full (Strict), so the wrapper image
+  # fetches a Cloudflare Origin CA certificate into caddy_origin on first boot
+  # (see ./caddy).
+  caddy:
+    build: ./caddy
+    restart: unless-stopped
+    cap_drop: ["ALL"]
+    cap_add:
+      - NET_BIND_SERVICE
+      - SETUID
+      - SETGID
+      - CHOWN
+      - DAC_OVERRIDE
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 256
+    mem_limit: 128m
+    environment:
+      CADDY_ACME_EMAIL: ${CADDY_ACME_EMAIL:-ops@summatelearning.com}
+      CF_ORIGIN_HOSTNAMES: ${CF_ORIGIN_HOSTNAMES:-summatelearning.com,*.summatelearning.com}
+      CF_ORIGIN_REQUEST_TYPE: ${CF_ORIGIN_REQUEST_TYPE:-origin-rsa}
+      CF_ORIGIN_CERT_VALIDITY_DAYS: ${CF_ORIGIN_CERT_VALIDITY_DAYS:-5475}
+    secrets:
+      - cf_api_token
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+      - caddy_origin:/etc/caddy/origin
+    depends_on:
+      backend:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+    networks:
+      - summate
+
+networks:
+  summate:
+    driver: bridge
+
+volumes:
+  pgdata:
+  caddy_data:
+  caddy_config:
+  caddy_origin:

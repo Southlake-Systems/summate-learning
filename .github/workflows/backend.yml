@@ -1,0 +1,37 @@
+name: Backend
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - ".github/workflows/backend.yml"
+      - ".github/workflows/test-backend.yml"
+      - ".github/workflows/build-image.yml"
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Test
+    permissions:
+      contents: read
+    uses: ./.github/workflows/test-backend.yml
+
+  build:
+    name: Build latest image
+    needs: test
+    permissions:
+      contents: read
+      packages: write
+      attestations: write
+      id-token: write
+    uses: ./.github/workflows/build-image.yml
+    with:
+      context: backend
+      image_suffix: backend
+
+  deploy:
+    name: Deploy to production
+    needs: build
+    uses: ./.github/workflows/deploy-prod.yml
+    secrets: inherit

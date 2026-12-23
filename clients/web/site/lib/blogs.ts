@@ -1,7 +1,7 @@
 import { randomUUID } from "crypto";
 import { promises as fs } from "fs";
 import path from "path";
-import { BlobNotFoundError, get, put } from "@vercel/blob";
+import { GetObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import seedData from "@/data/blogs.json";
 import {
   type BlogInput,
@@ -13,16 +13,30 @@ import {
 /**
  * Blog storage.
  *
- * Local development writes to `data/blogs.json` (override with BLOG_DATA_FILE).
- * On Vercel, connecting a Blob store injects BLOB_READ_WRITE_TOKEN and posts are
- * read from / written to a private JSON blob instead, because the serverless
- * filesystem is read-only and ephemeral.
+ * Production reads and writes a private JSON object in AWS S3
+ * (S3_BLOG_BUCKET / S3_BLOG_KEY, credentials from AWS_ACCESS_KEY_ID /
+ * AWS_SECRET_ACCESS_KEY). Local development writes to `data/blogs.json`
+ * (override with BLOG_DATA_FILE) when no bucket is configured.
  */
 const DATA_FILE =
   process.env.BLOG_DATA_FILE ?? path.join(process.cwd(), "data", "blogs.json");
-const BLOB_PATH = process.env.BLOG_BLOB_PATH ?? "blog/posts.json";
-const BLOB_TOKEN = process.env.BLOB_READ_WRITE_TOKEN;
-const USE_BLOB = Boolean(BLOB_TOKEN);
+const S3_BUCKET = process.env.S3_BLOG_BUCKET ?? "";
+const S3_KEY = process.env.S3_BLOG_KEY ?? "blog/posts.json";
+const S3_REGION = process.env.AWS_REGION ?? "ap-south-1";
+const USE_S3 = Boolean(S3_BUCKET);
+
+let s3Client: S3Client | null = null;
+
+function s3(): S3Client {
+  if (!s3Client) s3Client = new S3Client({ region: S3_REGION });
+  return s3Client;
+}
+
+function isNotFound(error: unknown): boolean {
+  if (!error || typeof error !== "object") return false;
+  const candidate = error as { name?: string; $metadata?: { httpStatusCode?: number } };
+  return candidate.name === "NoSuchKey" || candidate.$metadata?.httpStatusCode === 404;
+}
 
 const WRITE_ERROR =
   "Could not save the blog posts. Check the blog storage configuration and try again.";
@@ -90,18 +104,14 @@ function parseStoredPosts(raw: string): BlogPost[] | null {
 }
 
 async function readPosts(): Promise<BlogPost[]> {
-  if (USE_BLOB) {
+  if (USE_S3) {
     try {
-      const result = await get(BLOB_PATH, {
-        access: "private",
-        useCache: false,
-        token: BLOB_TOKEN,
-      });
-      if (!result || result.statusCode !== 200) return seedPosts();
-      const raw = await new Response(result.stream).text();
+      const result = await s3().send(new GetObjectCommand({ Bucket: S3_BUCKET, Key: S3_KEY }));
+      if (!result.Body) return seedPosts();
+      const raw = await result.Body.transformToString();
       return parseStoredPosts(raw) ?? seedPosts();
     } catch (error) {
-      if (error instanceof BlobNotFoundError) return seedPosts();
+      if (isNotFound(error)) return seedPosts();
       throw error;
     }
   }
@@ -116,15 +126,17 @@ async function readPosts(): Promise<BlogPost[]> {
 }
 
 async function writePosts(posts: BlogPost[]): Promise<void> {
-  if (USE_BLOB) {
-    await put(BLOB_PATH, `${JSON.stringify(posts, null, 2)}\n`, {
-      access: "private",
-      addRandomSuffix: false,
-      allowOverwrite: true,
-      contentType: "application/json",
-      cacheControlMaxAge: 60,
-      token: BLOB_TOKEN,
-    });
+  if (USE_S3) {
+    await s3().send(
+      new PutObjectCommand({
+        Bucket: S3_BUCKET,
+        Key: S3_KEY,
+        Body: `${JSON.stringify(posts, null, 2)}\n`,
+        ContentType: "application/json",
+        CacheControl: "no-store",
+        ServerSideEncryption: "AES256",
+      })
+    );
     return;
   }
 

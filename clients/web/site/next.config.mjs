@@ -7,12 +7,6 @@ const nextConfig = {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 31536000,
   },
-  async rewrites() {
-    const api = process.env.INTERNAL_API_BASE ?? "http://127.0.0.1:8000";
-    return [
-      { source: "/go/apply/:path*", destination: `${api}/go/apply/:path*/` },
-    ];
-  },
   async redirects() {
     return [
       // One canonical host: the apex domain permanently redirects to www.
