@@ -1,0 +1,38 @@
+# Production reverse proxy for Summate Learning.
+#
+# DNS points straight at this server. Caddy gets and renews a Let's Encrypt
+# certificate for each host below, which needs the host's DNS record to point
+# here and ports 80 and 443 to be open. Certificates live in the caddy_data
+# volume.
+{
+	email {$CADDY_ACME_EMAIL:ops@summatelearning.com}
+}
+
+# ── www.summatelearning.com (public website) ───────────────────────────────
+
+www.summatelearning.com {
+	# The site forwards X-Forwarded-For to Django, which rate-limits apply links
+	# by it. Replace it so a visitor cannot send a fake one.
+	reverse_proxy web:3000 {
+		header_up X-Forwarded-For {client_ip}
+	}
+}
+
+# ── apex → www ─────────────────────────────────────────────────────────────
+
+summatelearning.com {
+	redir https://www.summatelearning.com{uri} permanent
+}
+
+# ── cms.summatelearning.com (Wagtail admin + content API) ──────────────────
+# The browser only talks to Django for the admin; the website reaches the same
+# API over the compose network (http://backend:8000).
+
+cms.summatelearning.com {
+	request_body {
+		max_size 25MB
+	}
+	reverse_proxy backend:8000 {
+		header_up X-Forwarded-For {client_ip}
+	}
+}

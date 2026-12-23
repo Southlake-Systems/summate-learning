@@ -1,0 +1,11 @@
+<section class="s-panel" aria-labelledby="clicks-title">
+    <header class="s-panel__head"><h2 id="clicks-title">Apply button presses, last 30 days</h2></header>
+    {% if rows %}
+        <ul class="s-counts">
+            {% for row in rows %}<li><span>{{ row.name }}</span><b style="--w: {{ row.width }}%" aria-hidden="true"></b><strong>{{ row.total }}</strong></li>{% endfor %}
+        </ul>
+        <p class="s-note">These are visits to the form, not submitted applications.</p>
+    {% else %}
+        <p class="s-empty">No one has pressed Apply in the last 30 days.</p>
+    {% endif %}
+</section>

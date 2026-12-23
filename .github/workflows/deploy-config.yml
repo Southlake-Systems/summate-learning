@@ -1,0 +1,16 @@
+name: Deploy config
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "deploy/**"
+      - ".github/workflows/deploy-config.yml"
+      - ".github/workflows/deploy-prod.yml"
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy to production
+    uses: ./.github/workflows/deploy-prod.yml
+    secrets: inherit

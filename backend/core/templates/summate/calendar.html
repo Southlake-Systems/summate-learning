@@ -1,0 +1,37 @@
+<section class="s-panel" aria-labelledby="calendar-title">
+    <header class="s-panel__head">
+        <h2 id="calendar-title">Batches</h2>
+        {% if add_url %}<a class="button button-small button-secondary" href="{{ add_url }}">Add batch</a>{% endif %}
+    </header>
+    {% if groups %}
+        <div class="s-cal">
+            <div class="s-cal__months" aria-hidden="true">
+                {% for month in months %}<span class="{% if month.minor %}s-minor{% endif %}" style="left: {{ month.at|stringformat:'.2f' }}%">{{ month.date|date:"M" }}{% if month.year %} <i>{{ month.date|date:"Y" }}</i>{% endif %}</span>{% endfor %}
+            </div>
+            <div class="s-cal__lines" aria-hidden="true">
+                {% for month in months %}<span style="left: {{ month.at|stringformat:'.2f' }}%"></span>{% endfor %}
+                <b style="left: {{ today_at|stringformat:'.2f' }}%"><em class="{% if today_right %}s-right{% endif %}">Today</em></b>
+            </div>
+            {% for course, bars in groups %}
+                <div class="s-cal__course">
+                    <h3>{{ course.short_title }}</h3>
+                    <ul>
+                        {% for bar in bars %}
+                            <li>
+                                <a {% if can_edit %}href="{{ bar.url }}"{% endif %} class="s-bar s-bar--{{ bar.status.tone }}" style="left: {{ bar.left|stringformat:'.2f' }}%; width: {{ bar.width|stringformat:'.2f' }}%"
+                                   title="{{ bar.batch.name }}, {{ bar.batch.mode }}: {{ bar.batch.start_date|date:'j M Y' }} to {{ bar.end|date:'j M Y' }}">
+                                    <span>{{ bar.batch.name }}, {{ bar.batch.mode }}</span>
+                                    <small>from {{ bar.batch.start_date|date:"j M" }}</small>
+                                    <span class="s-sr">{{ course.title }}. {{ bar.status.label }}. Ends {{ bar.end|date:"j F Y" }}.</span>
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endfor %}
+        </div>
+        <p class="s-legend">{% for state in legend %}{% include "summate/status_tag.html" with label=state.label tone=state.tone %}{% endfor %}</p>
+    {% else %}
+        <p class="s-empty">No batches are planned. Add one to open applications for a course.</p>
+    {% endif %}
+</section>

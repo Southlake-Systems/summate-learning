@@ -1,0 +1,196 @@
+name: Deploy production
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+concurrency:
+  # A reusable workflow inherits the caller's github.workflow name. Keep
+  # successive deploys for the same app ordered without letting sibling app
+  # workflows evict each other from GitHub's single pending concurrency slot.
+  group: deploy-prod-${{ github.workflow }}
+  cancel-in-progress: false
+
+env:
+  DEPLOY_DIR: /opt/summate
+
+jobs:
+  deploy:
+    name: Sync config and restart on VPS
+    runs-on: ubuntu-latest
+    environment: Production
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install SSH key
+        run: |
+          install -m 700 -d ~/.ssh
+          install -m 600 /dev/null ~/.ssh/id_ed25519
+          printf '%s\n' "${{ secrets.PROD_SSH_PRIVATE_KEY }}" | tr -d '\r' > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+
+      - name: Add host key
+        env:
+          SSH_HOST: ${{ secrets.PROD_SSH_HOST }}
+          SSH_PORT: ${{ secrets.PROD_SSH_PORT }}
+        run: |
+          PORT="${SSH_PORT:-22}"
+          ssh-keyscan -p "$PORT" "$SSH_HOST" >> ~/.ssh/known_hosts
+
+      # Source of truth is the GitHub Environment `Production`:
+      #   - secrets  -> one file each under the runner's /dev/shm (RAM-backed
+      #     tmpfs), scp'd to the VPS /dev/shm, bind-mounted into containers by
+      #     a rendered compose override. No plaintext secret lands on a disk.
+      #   - variables -> /dev/shm/summate-env for compose interpolation
+      #     (--env-file). Unset ones fall back to docker-compose.yml defaults.
+      - name: Render secrets and config to tmpfs
+        env:
+          VARS_JSON: ${{ toJSON(vars) }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          SECRET_KEY: ${{ secrets.SECRET_KEY }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
+          BLOG_ADMIN_PASSWORD: ${{ secrets.BLOG_ADMIN_PASSWORD }}
+          DJANGO_SUPERUSER_PASSWORD: ${{ secrets.DJANGO_SUPERUSER_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          for v in DB_PASSWORD SECRET_KEY AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY \
+                   REVALIDATE_SECRET BLOG_ADMIN_PASSWORD; do
+            if [ -z "${!v:-}" ]; then echo "::error::$v is not set in the Production environment"; exit 1; fi
+          done
+
+          # Non-secret configuration (Environment variables; NEXT_PUBLIC_* are
+          # build args only). Never contains secret values. Written atomically.
+          printf '%s' "$VARS_JSON" \
+            | jq -r 'to_entries[] | select(.key | startswith("NEXT_PUBLIC_") | not) | "\(.key)=\(.value)"' \
+            > /dev/shm/summate-env.tmp.$$
+          chmod 600 /dev/shm/summate-env.tmp.$$ && mv -f /dev/shm/summate-env.tmp.$$ /dev/shm/summate-env
+
+          # Secret files use STABLE, content-hashed paths
+          # (/dev/shm/summate-sec-<name>-<hash>): containers bind-mount them, so
+          # the paths must outlive the deploy that created them. Rotation
+          # creates a new path (the deploy detects it and recreates
+          # containers); unchanged secrets keep theirs. /dev/shm is cleared on
+          # reboot — re-run "Deploy config" after rebooting the VPS.
+          : > /dev/shm/summate-hashes.tmp.$$
+          write_secret() {
+            local name="$1" value="$2" hash tmp
+            hash="$(printf '%s' "$value" | sha256sum | cut -c1-8)"
+            tmp="$(mktemp /dev/shm/summate-sec.XXXXXX)"
+            printf '%s' "$value" > "$tmp"
+            chmod 644 "$tmp"
+            mv -f "$tmp" "/dev/shm/summate-sec-${name}-${hash}"
+            printf '%s %s\n' "$name" "$hash" >> /dev/shm/summate-hashes.tmp.$$
+          }
+          # Every secret referenced by docker-compose.yml must be written,
+          # even when empty (the shims skip empty files).
+          for v in DB_PASSWORD SECRET_KEY AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY \
+                   REVALIDATE_SECRET BLOG_ADMIN_PASSWORD DJANGO_SUPERUSER_PASSWORD; do
+            write_secret "$(printf '%s' "$v" | tr 'A-Z' 'a-z')" "${!v:-}"
+          done
+
+          # Compose override binding each current secret name to its file.
+          {
+            echo "secrets:"
+            while read -r name hash; do
+              echo "  ${name}:"
+              echo "    file: /dev/shm/summate-sec-${name}-${hash}"
+            done < /dev/shm/summate-hashes.tmp.$$
+          } > /dev/shm/summate-secrets.yml.tmp.$$
+          chmod 600 /dev/shm/summate-secrets.yml.tmp.$$ && mv -f /dev/shm/summate-secrets.yml.tmp.$$ /dev/shm/summate-secrets.yml
+          chmod 600 /dev/shm/summate-hashes.tmp.$$ && mv -f /dev/shm/summate-hashes.tmp.$$ /dev/shm/summate-hashes
+
+      - name: Sync deploy/ and restart stack
+        env:
+          SSH_USER: ${{ secrets.PROD_SSH_USER }}
+          SSH_HOST: ${{ secrets.PROD_SSH_HOST }}
+          SSH_PORT: ${{ secrets.PROD_SSH_PORT }}
+          # The deploy job's GITHUB_TOKEN has packages: read, which is enough to
+          # pull the private images on the VPS during this run. Optional: set
+          # GHCR_PULL_USER/GHCR_PULL_TOKEN secrets to use a long-lived token instead.
+          GHCR_PULL_USER: ${{ secrets.GHCR_PULL_USER }}
+          GHCR_PULL_TOKEN: ${{ secrets.GHCR_PULL_TOKEN }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          PORT="${SSH_PORT:-22}"
+          SSH_BASE="-o BatchMode=yes -o StrictHostKeyChecking=yes -i ~/.ssh/id_ed25519"
+          SSH_OPTS="$SSH_BASE -p $PORT"
+          SCP_OPTS="$SSH_BASE -P $PORT"
+          REMOTE="${SSH_USER}@${SSH_HOST}"
+
+          # Config only — no git on the server, no monorepo clone.
+          rsync -avz --delete \
+            --exclude 'bootstrap.sh' \
+            --exclude 'README.md' \
+            --exclude '.env.example' \
+            -e "ssh $SSH_OPTS" \
+            deploy/ "$REMOTE:$DEPLOY_DIR/"
+
+          # Secret + config files land in /dev/shm (tmpfs) on the VPS at
+          # stable paths; running containers keep mounting them.
+          scp $SCP_OPTS /dev/shm/summate-env /dev/shm/summate-secrets.yml /dev/shm/summate-hashes /dev/shm/summate-sec-* "$REMOTE:/dev/shm/"
+
+          # Log the VPS into GHCR so it can pull the private images. Prefer the
+          # long-lived GHCR_PULL_TOKEN when set; otherwise use the short-lived
+          # Actions token (packages: read), which is enough for this run.
+          # The token is streamed over stdin so it never appears in a command line.
+          if [ -n "${GHCR_PULL_TOKEN:-}" ]; then
+            GHCR_USER="${GHCR_PULL_USER:-x-access-token}"
+            GHCR_TOKEN="$GHCR_PULL_TOKEN"
+          else
+            GHCR_USER="x-access-token"
+          fi
+          printf '%s' "$GHCR_TOKEN" | ssh $SSH_OPTS "$REMOTE" \
+            "docker login ghcr.io -u \"$GHCR_USER\" --password-stdin"
+
+          ssh $SSH_OPTS "$REMOTE" "DEPLOY_DIR='$DEPLOY_DIR' bash -s" <<'REMOTE_SH'
+          set -euo pipefail
+          export DEPLOY_DIR SUMMATE_ENV=/dev/shm/summate-env SUMMATE_SEC=/dev/shm/summate-secrets.yml
+          # Secret files must be world-readable on the host: compose
+          # bind-mounts them preserving source permissions, and the
+          # containers read them as non-root users. They live in tmpfs
+          # (RAM only) and are never deleted while containers mount them.
+          chmod 600 "$SUMMATE_ENV" "$SUMMATE_SEC"
+          chmod 644 /dev/shm/summate-sec-* 2>/dev/null || true
+          # Recreate containers only when a secret value actually changed
+          # (its content hash moved to a new file path) or on first deploy.
+          # Compose does not detect file-secret path changes on its own.
+          FORCE=''
+          STATE_DIR="$HOME/.local/state/summate"
+          mkdir -p "$STATE_DIR"
+          if ! cmp -s /dev/shm/summate-hashes "$STATE_DIR/last-secret-hashes"; then
+            FORCE='--force-recreate'
+          fi
+          export SUMMATE_FORCE="$FORCE" STATE_DIR
+          # Different app workflows may finish together. Serialize the
+          # state-changing Compose section on the VPS while still allowing
+          # their independent image builds to run in parallel.
+          flock -w 600 /tmp/summate-deploy.lock bash -c '
+            set -euo pipefail
+            cd "$DEPLOY_DIR"
+            docker compose --env-file "$SUMMATE_ENV" -f docker-compose.yml -f "$SUMMATE_SEC" pull
+            docker compose --env-file "$SUMMATE_ENV" -f docker-compose.yml -f "$SUMMATE_SEC" up -d --remove-orphans --wait --wait-timeout 300 $SUMMATE_FORCE
+            # Caddy reads the bind-mounted Caddyfile when it boots; `up` does
+            # not recreate a container when only a mounted file changed, so a
+            # new host or route would sit unused. Restart caddy when the file
+            # changed since the last deploy.
+            CADDY_HASH=$(sha256sum "$DEPLOY_DIR/caddy/Caddyfile" | cut -d" " -f1)
+            if [ "$(cat "$STATE_DIR/last-caddy-hash" 2>/dev/null || true)" != "$CADDY_HASH" ]; then
+              docker compose --env-file "$SUMMATE_ENV" -f docker-compose.yml -f "$SUMMATE_SEC" restart caddy
+              printf "%s" "$CADDY_HASH" > "$STATE_DIR/last-caddy-hash"
+            fi
+            cp /dev/shm/summate-hashes "$STATE_DIR/last-secret-hashes"
+            docker image prune -f
+          '
+          REMOTE_SH
+
+      - name: Remove rendered secrets from the runner
+        if: always()
+        run: rm -f /dev/shm/summate-env /dev/shm/summate-secrets.yml /dev/shm/summate-hashes /dev/shm/summate-sec-*

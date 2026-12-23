@@ -1,0 +1,141 @@
+name: Web
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "clients/web/site/**"
+      - ".github/workflows/web.yml"
+  workflow_dispatch:
+
+jobs:
+  check:
+    name: Typecheck
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: clients/web/site
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: clients/web/site/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+  # The website is statically generated from CMS content, so the image build
+  # needs a seeded Django + Postgres running on the runner. The build runs with
+  # host networking and INTERNAL_API_BASE=http://127.0.0.1:8000; at runtime the
+  # container uses http://backend:8000 over the compose network.
+  build:
+    name: Build latest image
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      attestations: write
+      id-token: write
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: summate
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d summate"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      SECRET_KEY: ci-only
+      DEBUG: "False"
+      ALLOWED_HOSTS: "backend,127.0.0.1,localhost"
+      CSRF_TRUSTED_ORIGINS: "http://127.0.0.1:8000"
+      DB_NAME: summate
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_HOST: 127.0.0.1
+      DB_PORT: "5432"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+
+      - name: Prepare seeded CMS
+        working-directory: backend
+        run: |
+          uv sync --locked
+          uv run python manage.py migrate --noinput
+          uv run python manage.py seed_content
+          uv run python manage.py setup_cms
+
+      - name: Start Django for the build
+        working-directory: backend
+        run: |
+          # Not `uv run`: it holds uv's cache lock while running, which hangs setup-uv's cache step.
+          nohup .venv/bin/python manage.py runserver 127.0.0.1:8000 --noreload > /tmp/summate-django.log 2>&1 &
+          curl --retry 30 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8000/health/
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/southlake-systems/summate-learning/web
+          tags: |
+            type=raw,value=latest
+            type=sha,prefix=sha-
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: clients/web/site
+          network: host
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: |
+            INTERNAL_API_BASE=http://127.0.0.1:8000
+            NEXT_PUBLIC_GA_ID=${{ vars.NEXT_PUBLIC_GA_ID }}
+            NEXT_PUBLIC_META_PIXEL_ID=${{ vars.NEXT_PUBLIC_META_PIXEL_ID }}
+          cache-from: type=gha,scope=web
+          cache-to: type=gha,mode=max,scope=web
+
+  deploy:
+    name: Deploy to production
+    needs: build
+    uses: ./.github/workflows/deploy-prod.yml
+    secrets: inherit

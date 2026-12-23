@@ -1,0 +1,15 @@
+{% extends "wagtailadmin/base.html" %}
+{% load wagtailadmin_tags summate %}
+
+{% block titletag %}Overview{% endblock %}
+{% block bodyclass %}s-overview{% endblock %}
+
+{% block content %}
+    <div class="s-page">
+        <header class="s-page__head">
+            <h1>Overview</h1>
+            <a class="s-link" href="{% website_url %}" target="_blank" rel="noopener">View website</a>
+        </header>
+        {% for panel in panels %}{% component panel %}{% endfor %}
+    </div>
+{% endblock %}

@@ -1,0 +1,54 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  DEBUG: "True"
+  DB_USER: postgres
+  DB_PASSWORD: postgres
+  DB_NAME: summate
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services: &postgres
+      postgres:
+        image: postgres:17
+        env: { POSTGRES_PASSWORD: postgres, POSTGRES_DB: summate }
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    defaults: { run: { working-directory: backend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - run: uv run python manage.py makemigrations --check --dry-run
+      - run: uv run python manage.py test tests --parallel
+
+  # Builds the website from the starting content, so a change to either side that breaks the other fails here.
+  site:
+    runs-on: ubuntu-latest
+    services: *postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: clients/web/site/package-lock.json }
+      - working-directory: backend
+        run: |
+          uv sync --locked
+          uv run python manage.py migrate
+          uv run python manage.py seed_content
+          # Not `uv run`: it holds uv's cache lock while running, which hangs setup-uv's cache step.
+          .venv/bin/python manage.py runserver 127.0.0.1:8000 --noreload &
+      - working-directory: clients/web/site
+        env: { INTERNAL_API_BASE: "http://127.0.0.1:8000" }
+        run: |
+          npm ci
+          curl --retry 20 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8000/health/
+          npm run build

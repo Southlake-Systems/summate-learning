@@ -1,0 +1,36 @@
+relay_server:
+  local: true          # tld "dev" → *.summate.dev
+
+environments:
+  - host: summate      # https://summate.dev — public website
+    routes:
+      "/":
+        command: npm run dev
+        cwd: clients/web/site
+        port: 3010
+        environment:
+          INTERNAL_API_BASE: http://127.0.0.1:{{port:api.summate}}
+          REVALIDATE_SECRET: dev-secret
+
+  - host: admin.summate  # https://admin.summate.dev — the CMS (Django and Wagtail)
+    routes:
+      "/":
+        command: sh ../scripts/api-dev.sh
+        cwd: backend
+        port: 3011
+        environment: &django
+          DEBUG: "True"
+          ALLOWED_HOSTS: "{{host:api.summate}},{{host:admin.summate}},localhost,127.0.0.1"
+          CSRF_TRUSTED_ORIGINS: "https://{{host:admin.summate}},https://{{host:api.summate}}"
+          ADMIN_URL: https://{{host:admin.summate}}
+          FRONTEND_URL: https://{{host:summate}}
+          REVALIDATE_URL: http://127.0.0.1:{{port:summate}}/api/revalidate
+          REVALIDATE_SECRET: dev-secret
+
+  - host: api.summate  # https://api.summate.dev — the content API the website reads
+    routes:
+      "/":
+        command: sh ../scripts/api-dev.sh
+        cwd: backend
+        port: 8000
+        environment: *django

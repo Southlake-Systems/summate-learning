@@ -1,0 +1,224 @@
+/*
+ * Summate design system for the Wagtail admin. See docs/admin-design-system.md.
+ *
+ * Colour means state: mint is live, amber needs attention, grey is off, red is
+ * destructive or invalid. Teal is only for actions and links.
+ *
+ * Wagtail's own tokens (--w-*) are set first, so its screens follow along,
+ * including dark mode. Our own parts use the --s-* tokens and the .s- prefix.
+ */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("fonts/bricolage-grotesque.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Figtree";
+  src: url("fonts/figtree.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+:root {
+  --w-font-sans: "Figtree", system-ui, sans-serif;
+  --s-display: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
+
+  /* Teal #1C5E6E for actions, ink #0F2A31 for the darkest neutral. */
+  --w-color-primary-hue: 192;
+  --w-color-primary-saturation: 53%;
+  --w-color-primary-lightness: 13%;
+  --w-color-secondary-hue: 192;
+  --w-color-secondary-saturation: 59%;
+  --w-color-secondary-lightness: 27%;
+  --w-color-grey-800-hue: 192;
+  --w-color-grey-800-saturation: 28%;
+  --w-color-focus: #1c5e6e;
+
+  --s-live: #9fdeaf;
+  --s-live-soft: #e0f5e6;
+  --s-live-ink: #14502a;
+  --s-attention: #f2a93b;
+  --s-attention-soft: #fdf1dc;
+  --s-attention-ink: #734708;
+  --s-off: #b9c6c7;
+  --s-off-soft: #ecf0f0;
+  --s-off-ink: #3e555a;
+
+  --s-surface: var(--w-color-surface-page);
+  --s-text: var(--w-color-text-context);
+  --s-heading: var(--w-color-text-label);
+  --s-muted: var(--w-color-text-meta);
+  --s-line: var(--w-color-border-furniture);
+
+  --s-control: 8px;
+  --s-panel: 12px;
+}
+
+/* Dark: the same meanings, on dark surfaces. */
+.w-theme-dark {
+  --w-color-focus: #9fdeaf;
+  --s-live-soft: #1d4a30; --s-live-ink: #c9f0d3;
+  --s-attention-soft: #553a10; --s-attention-ink: #fbdca6;
+  --s-off-soft: #3b4a4d; --s-off-ink: #d5dfe0;
+  --w-color-text-link-default: #7cc7d6; --w-color-text-link-hover: #a9dde7;
+  --w-color-text-button-outline-default: #7cc7d6; --w-color-border-button-outline-default: #7cc7d6;
+  --w-color-text-button-outline-hover: #a9dde7; --w-color-border-button-outline-hover: #a9dde7;
+}
+@media (prefers-color-scheme: dark) {
+  .w-theme-system {
+    --w-color-focus: #9fdeaf;
+    --s-live-soft: #1d4a30; --s-live-ink: #c9f0d3;
+    --s-attention-soft: #553a10; --s-attention-ink: #fbdca6;
+    --s-off-soft: #3b4a4d; --s-off-ink: #d5dfe0;
+  --w-color-text-link-default: #7cc7d6; --w-color-text-link-hover: #a9dde7;
+  --w-color-text-button-outline-default: #7cc7d6; --w-color-border-button-outline-default: #7cc7d6;
+  --w-color-text-button-outline-hover: #a9dde7; --w-color-border-button-outline-hover: #a9dde7;
+  }
+}
+
+/* Light: a pale sidebar and a soft page, so white fields stand out. */
+.w-theme-light, html:not(.w-theme-dark):not(.w-theme-system) {
+  --w-color-surface-menus: #e9f4ef;
+  --w-color-surface-menu-item-active: #cfe7da;
+  --w-color-text-label-menus-default: #24434b;
+  --w-color-text-label-menus-active: #0f2a31;
+  --w-color-surface-header: #f8fbf9;
+  --w-color-text-label: #0f2a31;
+  --w-color-text-context: #24434b;
+  --w-color-text-meta: #546a6f;
+  --w-color-border-furniture: #d5e3dd;
+  --w-color-border-field-default: #83999b;
+}
+@media (prefers-color-scheme: light) {
+  .w-theme-system {
+    --w-color-surface-menus: #e9f4ef;
+    --w-color-surface-menu-item-active: #cfe7da;
+    --w-color-text-label-menus-default: #24434b;
+    --w-color-text-label-menus-active: #0f2a31;
+    --w-color-surface-header: #f8fbf9;
+    --w-color-text-label: #0f2a31;
+    --w-color-text-context: #24434b;
+    --w-color-text-meta: #546a6f;
+    --w-color-border-furniture: #d5e3dd;
+    --w-color-border-field-default: #83999b;
+  }
+}
+
+/* ---- Wagtail's own parts ---- */
+
+.button { border-radius: var(--s-control); font-weight: 600; }
+.w-dropdown-button { --primary-button-radius-top: 8px; --primary-button-radius-bottom: 8px; --toggle-button-radius-top: 8px; --toggle-button-radius-bottom: 8px; }
+.sidebar-menu-item--active, .sidebar-menu-item__link:is(:hover, :focus) { text-shadow: none; }
+.w-header__title, .w-h1, .w-panel__heading:not(.w-panel__heading--label) { font-family: var(--s-display); }
+.w-panel__heading:not(.w-panel__heading--label) { font-size: 1.25rem; }
+input:not([type="checkbox"], [type="radio"], [type="submit"], [type="file"]), textarea, select { border-radius: var(--s-control) !important; }
+
+:where(.w-field__input, .w-field) :is(input, textarea, select) { font-size: 1rem; }
+
+.s-brand { display: block; width: 40px; height: 40px; object-fit: contain; }
+.sidebar-wagtail-branding { padding-block: 20px !important; }
+.sidebar-wagtail-branding__icon-wrapper { background: none !important; }
+
+/* Lists: rows with room, no shouting column names. */
+.listing thead th, .listing thead th a { font-size: .875rem; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--s-muted); }
+.listing td { font-variant-numeric: tabular-nums; }
+.s-table { width: 100%; max-width: 840px; }
+
+/* ---- Status ---- */
+
+.s-tag {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 2px 10px 2px 8px; border-radius: 6px;
+  font-size: .8125rem; font-weight: 600; line-height: 1.5;
+}
+/* The leaf from the logo: three round corners, one square. */
+.s-tag::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50% 50% 50% 0; }
+.s-tag--live { background: var(--s-live-soft); color: var(--s-live-ink); }
+.s-tag--live::before { background: #3f9a5a; }
+.s-tag--attention { background: var(--s-attention-soft); color: var(--s-attention-ink); }
+.s-tag--attention::before { background: var(--s-attention); }
+.s-tag--off { background: var(--s-off-soft); color: var(--s-off-ink); }
+.s-tag--off::before { background: transparent; box-shadow: inset 0 0 0 2px currentColor; opacity: .6; }
+
+/* ---- Overview ---- */
+
+.s-page { max-width: 1120px; padding: 40px 32px 64px; margin-inline-start: 24px; }
+.s-page__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+.s-page__head h1 { margin: 0; font: 700 2.25rem/1.15 var(--s-display); letter-spacing: -.02em; color: var(--s-heading); }
+.s-link { font-weight: 600; color: var(--w-color-text-link-default); text-decoration: underline; text-underline-offset: 3px; }
+
+.s-panel { margin-bottom: 44px; }
+.s-panel__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--s-line); }
+.s-panel__head h2 { margin: 0; font: 600 1.25rem/1.3 var(--s-display); color: var(--s-heading); }
+.s-empty, .s-note { margin: 16px 0 0; color: var(--s-muted); }
+
+/* The calendar: one row per batch, grouped by course, against the months. */
+.s-cal { --names: 132px; position: relative; padding-bottom: 28px; }
+.s-cal__months, .s-cal__lines { margin-inline-start: var(--names); }
+.s-cal__months { position: relative; height: 36px; }
+.s-cal__months span { position: absolute; top: 10px; padding-inline-start: 6px; font-size: .8125rem; color: var(--s-muted); white-space: nowrap; }
+.s-cal__months i { font-style: normal; }
+.s-cal__lines { position: absolute; inset: 36px 0 0 0; }
+.s-cal__lines span { position: absolute; inset-block: 0; border-inline-start: 1px solid var(--s-line); }
+.s-cal__lines b { position: absolute; inset-block: 0; z-index: 2; border-inline-start: 2px solid var(--s-heading); }
+.s-cal__lines em { position: absolute; bottom: 0; left: 0; padding: 1px 7px; border-radius: 0 6px 6px 0; background: var(--s-heading); color: var(--s-surface); font: 600 .75rem/1.6 var(--w-font-sans); }
+.s-cal__lines em.s-right { left: auto; right: 0; border-radius: 6px 0 0 6px; }
+.s-cal__course { position: relative; display: flex; padding-block: 8px; }
+.s-cal__course + .s-cal__course { border-top: 1px solid var(--s-line); }
+.s-cal__course h3 { width: var(--names); flex: none; margin: 0; padding: 7px 12px 0 0; font: 600 .9375rem/1.35 var(--w-font-sans); color: var(--s-heading); }
+.s-cal__course ul { flex: 1; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.s-cal__course li { position: relative; height: 34px; margin-block: 3px; }
+.s-bar {
+  position: absolute; inset-block: 0; z-index: 1; display: flex; align-items: center; gap: 8px;
+  padding-inline: 13px; border-radius: 17px 17px 17px 0; overflow: hidden; white-space: nowrap;
+  color: #0f2a31; font-size: .875rem; font-weight: 600; text-decoration: none;
+}
+.s-bar small { font-size: .8125rem; font-weight: 500; }
+.s-bar:hover { color: #0f2a31; text-decoration: underline; }
+.s-bar:focus-visible { outline: 3px solid var(--w-color-focus); outline-offset: 2px; z-index: 3; }
+.s-bar--live { background: var(--s-live); }
+.s-bar--attention { background: var(--s-attention); }
+.s-bar--off { background: var(--s-off); }
+.s-legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+
+.s-rows { margin: 0; padding: 0; list-style: none; }
+.s-rows li { border-bottom: 1px solid var(--s-line); }
+.s-rows a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2px 24px; padding: 13px 0 13px 24px; position: relative; color: var(--s-text); text-decoration: none; }
+.s-rows a::before { content: ""; position: absolute; left: 2px; top: 19px; width: 10px; height: 10px; border-radius: 50% 50% 50% 0; background: var(--s-attention); }
+.s-rows strong { color: var(--s-heading); font-weight: 600; }
+.s-rows a:hover strong { text-decoration: underline; }
+
+.s-counts { margin: 0; padding: 8px 0 0; list-style: none; }
+.s-counts li { display: grid; grid-template-columns: minmax(0, 320px) 1fr auto; align-items: center; gap: 16px; padding-block: 7px; color: var(--s-heading); }
+.s-counts b { height: 10px; width: max(4px, var(--w)); border-radius: 5px 5px 5px 0; background: var(--w-color-secondary-75); }
+.s-counts strong { font-variant-numeric: tabular-nums; }
+
+.s-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---- Sign in ---- */
+
+.login { background: var(--w-color-surface-menus); }
+.login .content-wrapper { background: var(--w-color-surface-page); box-shadow: none; border-radius: var(--s-panel) 48px 48px 48px; }
+.login h1 { font-family: var(--s-display); font-weight: 700; }
+.login-logo img { height: auto; }
+
+@media (max-width: 50em) {
+  /* Lists scroll sideways instead of squeezing the name into a sliver. */
+  #listing-results { overflow-x: auto; }
+  .listing td.title { min-width: 170px; }
+  .listing .bulk-action-checkbox-cell, .listing th:has([data-bulk-action-select-all-checkbox]), .listing td:has([data-bulk-action-checkbox]) { display: none; }
+  .s-tag { white-space: nowrap; }
+  .s-page { padding: 72px 20px 48px; margin: 0; }
+  .s-page__head h1 { font-size: 1.875rem; }
+  .s-cal { --names: 0px; }
+  .s-cal__course { display: block; }
+  .s-cal__course h3 { width: fit-content; position: relative; z-index: 3; background: var(--s-surface); padding: 0 8px 4px 0; }
+  .s-cal__months .s-minor, .s-cal__months i { display: none; }
+  .s-bar { padding-inline: 9px; font-size: .8125rem; }
+  .s-bar small { display: none; }
+  .s-rows a { grid-template-columns: 1fr; }
+  .s-counts li { grid-template-columns: 1fr auto; }
+  .s-counts b { display: none; }
+}
