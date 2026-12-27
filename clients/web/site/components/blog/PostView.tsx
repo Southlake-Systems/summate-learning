@@ -30,7 +30,7 @@ export default async function PostView({ post }: { post: BlogPost }) {
     description: post.excerpt,
     datePublished: post.publishedAt,
     dateModified: post.updatedAt,
-    author: { "@type": "Organization", name: post.author, url: SITE_URL },
+    author: { "@type": "Organization", name: post.author, url: post.authorLink || SITE_URL },
     publisher: {
       "@type": "Organization",
       name: "Summate Learning",
@@ -50,8 +50,9 @@ export default async function PostView({ post }: { post: BlogPost }) {
         crumbs={[{ label: "Blog", href: "/blogs" }, { label: post.title }]}
         title={post.title}
         lede={post.excerpt}
-        aside={<PostMeta post={post} />}
-      />
+      >
+        <PostMeta post={post} />
+      </PageHero>
 
       {post.coverImage && (
         <div className="bg-white pt-10 lg:pt-14">
@@ -83,7 +84,9 @@ export default async function PostView({ post }: { post: BlogPost }) {
               <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-slate-500">
                 Written by
               </p>
-              <p className="mt-1 font-display text-lg font-bold text-[#0F2A31]">{post.author}</p>
+              <p className="mt-1 font-display text-lg font-bold text-[#0F2A31]">
+                <AuthorName post={post} />
+              </p>
             </div>
             <Link
               href="/blogs"
@@ -128,31 +131,46 @@ export default async function PostView({ post }: { post: BlogPost }) {
   );
 }
 
+function AuthorName({ post }: { post: BlogPost }) {
+  if (!post.authorLink) return <>{post.author}</>;
+  return (
+    <a
+      href={post.authorLink}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="underline decoration-[#9FDEAF] decoration-2 underline-offset-4 transition-colors hover:text-[#1C5E6E]"
+    >
+      {post.author}
+    </a>
+  );
+}
+
 function PostMeta({ post }: { post: BlogPost }) {
   return (
-    <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_24px_60px_rgba(15,42,49,0.06)]">
-      <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-slate-500">
-        Written by
-      </p>
-      <p className="mt-1 text-[16px] font-semibold text-[#0F2A31]">{post.author}</p>
-
-      <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-slate-100 pt-5">
-        <div>
-          <dt className="text-[12px] font-medium text-slate-500">Published</dt>
-          <dd className="mt-1 text-[14px] font-semibold text-[#0F2A31]">
+    <div>
+      <dl className="flex flex-wrap items-baseline gap-x-6 gap-y-2 text-[14px]">
+        <div className="flex items-baseline gap-2">
+          <dt className="text-slate-500">Written by</dt>
+          <dd className="font-semibold text-[#0F2A31]">
+            <AuthorName post={post} />
+          </dd>
+        </div>
+        <span aria-hidden="true" className="hidden h-4 w-px self-center bg-slate-200 sm:block" />
+        <div className="flex items-baseline gap-2">
+          <dt className="text-slate-500">Published</dt>
+          <dd className="font-semibold text-[#0F2A31]">
             <time dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time>
           </dd>
         </div>
-        <div>
-          <dt className="text-[12px] font-medium text-slate-500">Reading time</dt>
-          <dd className="mt-1 text-[14px] font-semibold text-[#0F2A31]">
-            {readingTime(post.content)} min
-          </dd>
+        <span aria-hidden="true" className="hidden h-4 w-px self-center bg-slate-200 sm:block" />
+        <div className="flex items-baseline gap-2">
+          <dt className="text-slate-500">Reading time</dt>
+          <dd className="font-semibold text-[#0F2A31]">{readingTime(post.content)} min</dd>
         </div>
       </dl>
 
       {post.tags.length > 0 && (
-        <ul className="mt-5 flex flex-wrap gap-2 border-t border-slate-100 pt-5">
+        <ul className="mt-5 flex flex-wrap gap-2">
           {post.tags.map((tag) => (
             <li
               key={tag}

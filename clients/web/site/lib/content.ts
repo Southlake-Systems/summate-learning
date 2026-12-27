@@ -99,6 +99,7 @@ export type BlogPost = {
   content: string;
   coverImage: string;
   author: string;
+  authorLink: string;
   tags: string[];
   publishedAt: string;
   updatedAt: string;
