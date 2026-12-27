@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AnnounceBar, PromoBanner } from "@/components/site/Banners";
+import PostView from "@/components/blog/PostView";
 import CourseView from "@/components/site/CourseView";
 import JobView from "@/components/site/JobView";
 import { PageShell, Section } from "@/components/site/Page";
@@ -17,6 +18,8 @@ export default async function PreviewPage({ searchParams }: { searchParams: { to
       return <CourseView course={preview.payload} />;
     case "job":
       return <JobView role={preview.payload} />;
+    case "post":
+      return <PostView post={preview.payload} />;
     case "announcement":
       return (
         <>

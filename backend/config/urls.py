@@ -12,6 +12,7 @@ urlpatterns = [
     path("courses/", include("courses.urls")),
     path("go/apply/", include("courses.apply_urls")),
     path("careers/", include("careers.urls")),
+    path("blog/", include("blog.urls")),
 ]
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

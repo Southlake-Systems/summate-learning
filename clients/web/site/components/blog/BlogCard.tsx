@@ -1,11 +1,8 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import {
-  formatBlogDate,
-  readingTime,
-  type BlogPost,
-} from "@/lib/blogUtils";
+import { formatBlogDate, readingTime } from "@/lib/blogUtils";
+import type { BlogPost } from "@/lib/content";
 
 function Cover({ post, featured }: { post: BlogPost; featured?: boolean }) {
   if (post.coverImage) {

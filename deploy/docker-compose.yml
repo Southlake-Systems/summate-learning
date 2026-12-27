@@ -107,8 +107,8 @@ services:
     networks:
       - summate
 
-  # Public website (Next.js standalone). Talks to Django over the compose
-  # network and stores blog JSON in AWS S3 (keys arrive as secrets).
+  # Public website (Next.js standalone). Reads all its content from
+  # Django over the compose network.
   web:
     image: ghcr.io/southlake-systems/summate-learning/web:latest
     pull_policy: always
@@ -117,14 +117,8 @@ services:
     mem_limit: 448m
     environment:
       INTERNAL_API_BASE: http://backend:8000
-      S3_BLOG_BUCKET: ${S3_BLOG_BUCKET:-summate-learning-blogs}
-      S3_BLOG_KEY: ${S3_BLOG_KEY:-blog/posts.json}
-      AWS_REGION: ${AWS_REGION:-ap-south-1}
     secrets:
       - revalidate_secret
-      - blog_admin_password
-      - aws_access_key_id
-      - aws_secret_access_key
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))"]
       interval: 15s

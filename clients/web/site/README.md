@@ -1,6 +1,6 @@
 # Summate Learning — Website
 
-The public website. Courses, batches, jobs, banners and contact details come from the CMS in `backend/`.
+The public website. Courses, batches, jobs, blog posts, banners and contact details come from the CMS in `backend/`.
 
 Built with **Next.js 14 (App Router) + TypeScript**. Styling uses the tokens and type
 scale from the *Summate Learning Design System* (`app/globals.css`), with component
@@ -20,9 +20,8 @@ Django must be running first (`roxey up` starts everything). See `.env.example` 
 
 | Content | Edit it in |
 |---|---|
-| Courses, batches, dates, seats, jobs, banners, contact details, form links | The CMS. See `docs/cms-guide.md` |
+| Courses, batches, dates, seats, jobs, blog posts, banners, contact details, form links | The CMS. See `docs/cms-guide.md` |
 | Other page copy, FAQs, leadership | `lib/siteContent.ts` and `lib/pageContent.ts` |
-| Blog posts | `/blogs/admin` |
 
 Never type a batch name, date, seat count or phone number into the code. Write `{batch}`, `{start_date}`, `{start_date_short}`, `{last_day}`, `{seats}` or `{phone}`, and pass the text through `t()`: from `await getSite()` on the server, or `useSite()` in a client component. `lib/content.ts` holds every CMS call.
 
@@ -30,19 +29,10 @@ Pages refresh as soon as someone publishes (`/api/revalidate`), and every five m
 
 ## Blog
 
-The public blog lives at `/blogs`, with individual posts at `/blogs/[slug]`. Posts are
-written and edited at `/blogs/admin` (the "blog studio").
-
-- Posts are stored in `data/blogs.json` locally. In production, set
-  `S3_BLOG_BUCKET` (default key `blog/posts.json`, region `AWS_REGION` or
-  `ap-south-1`) and the AWS credentials (`AWS_ACCESS_KEY_ID` /
-  `AWS_SECRET_ACCESS_KEY`); posts are read from and written to that private
-  S3 object. The seed file is used until the first save.
-- Set `BLOG_DATA_FILE` to move the local JSON store or `S3_BLOG_KEY` to change
-  the S3 object key.
-- The studio supports drafts, publish dates, cover image URLs, tags and Markdown-style
-  bodies (`## heading`, lists, quotes, `**bold**`, links).
-- Set `BLOG_ADMIN_PASSWORD`. Without it the studio is open in local development and locked in production.
+The public blog lives at `/blogs`, with individual posts at `/blogs/[slug]`. Posts are written in the
+CMS under **Blog**. Bodies are a small set of Markdown (headings, lists, quotes, bold, code, links)
+drawn by `components/blog/BlogBody.tsx`. If you change what it supports, update the help text in
+`backend/blog/models.py`.
 
 ## Images
 

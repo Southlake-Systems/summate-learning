@@ -17,6 +17,12 @@ if ! python manage.py shell -c "from courses.models import Course; import sys; s
   python manage.py seed_content
 fi
 
+# The blog moved into the CMS after launch, so a database that already has
+# courses still needs the starting posts once.
+if ! python manage.py shell -c "from blog.models import BlogPost; import sys; sys.exit(0 if BlogPost.objects.exists() else 1)" >/dev/null 2>&1; then
+  python manage.py import_blog
+fi
+
 # Optional first-boot superuser. Skipped when no password is configured or the
 # account already exists.
 if [ -n "${DJANGO_SUPERUSER_PASSWORD:-}" ]; then

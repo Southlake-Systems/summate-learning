@@ -15,7 +15,6 @@ DNS A records -> this server
   backend, scheduler -> db (postgres:17)
   web -> backend:8000 (content API, previews)
   backend -> web:3000 (POST /api/revalidate on publish)
-  web -> AWS S3 bucket summate-learning-blogs (blog/posts.json)
   nightly systemd timer -> pg_dump -> AWS S3 bucket summate-learning-backups
 ```
 
@@ -67,15 +66,7 @@ DNS A records -> this server
 4. **Certificates.** Caddy gets one per host from Let's Encrypt once its DNS
    points here. It retries failed hosts less and less often, so after changing
    a DNS record run `dc restart caddy` to get the certificate straight away.
-5. **Blog S3 bucket.** Create private bucket `summate-learning-blogs` in
-   `ap-south-1` (Block all public access, ACLs disabled, default SSE-S3,
-   versioning on). Bucket policy and IAM user policy are in
-   `docs/deploy-plan.md` §3.8. Put the IAM user's key pair in the GitHub
-   `Production` environment secrets `AWS_ACCESS_KEY_ID` /
-   `AWS_SECRET_ACCESS_KEY`.
-   - App code assumes `S3_BLOG_KEY=blog/posts.json` and sends
-     `ServerSideEncryption: AES256` on writes.
-6. **Backup S3 bucket.** Create private bucket `summate-learning-backups` in
+5. **Backup S3 bucket.** Create private bucket `summate-learning-backups` in
    `ap-south-1` (Block all public access, default SSE-S3; lifecycle rule to
    expire `postgres/*` after 35 days). Bucket policy and IAM user policy are in
    `docs/deploy-plan.md` §3.9. On the VPS, put the `summate-learning-backup`
@@ -86,7 +77,7 @@ DNS A records -> this server
    sudo systemctl daemon-reload
    sudo systemctl enable --now summate-backup.timer
    ```
-7. **GitHub.** Settings → Environments → `Production`. Add the secrets and
+6. **GitHub.** Settings → Environments → `Production`. Add the secrets and
    variables from `.env.example` (note `.env.example` also says `Production`
    is the environment name; the repo already has `Production` and `Preview`).
    `NEXT_PUBLIC_*` are build args, so they go in the repository's Actions
@@ -94,7 +85,7 @@ DNS A records -> this server
    (`ssh-keygen -t ed25519 -f summate-deploy -N ''`), append
    `summate-deploy.pub` to `~ubuntu/.ssh/authorized_keys`, and store the
    private key as `PROD_SSH_PRIVATE_KEY`.
-8. Run **Backend** and **Web** once (Actions → Run workflow) to build the first
+7. Run **Backend** and **Web** once (Actions → Run workflow) to build the first
    images; each ends with a deploy. Run **Deploy config** after adding or
    rotating secrets.
 
@@ -135,9 +126,20 @@ and fails with `fe_sendauth: no password supplied`. Same for the web image:
 - **Scheduled content.** `scheduler` runs `python manage.py publish_scheduled`
   every 5 minutes and triggers website revalidation. Check its logs if a
   scheduled banner or job does not appear.
-- **Blog studio.** `/blogs/admin` on the site, password in
-  `BLOG_ADMIN_PASSWORD`. Posts are stored in S3 (`blog/posts.json`); S3
-  versioning keeps history if a bad save needs undoing.
+- **Blog.** Posts are in the CMS and in the nightly database backup. A database
+  with no posts gets the starting ones when the backend boots. The old blog
+  studio kept its posts in S3; copy them over once, from a machine whose AWS
+  login can read that bucket. `--update` replaces posts with the same address,
+  so run it before anyone edits posts in the CMS:
+  ```bash
+  aws s3 cp s3://summate-learning-blogs/blog/posts.json posts.json
+  scp posts.json ubuntu@<ip>:/tmp/
+  # then on the VPS
+  dc exec -T backend /app/docker/entrypoint-secret-shim python manage.py import_blog - --update < /tmp/posts.json
+  ```
+  Posts that were deleted in the studio may come back as starting posts;
+  delete them in the CMS. Then the bucket, the `summate-learning-web` IAM user
+  and the `AWS_*` and `BLOG_ADMIN_PASSWORD` GitHub secrets can go.
 - **Backups.** `deploy/backup.sh` writes
   `/var/backups/summate/summate_db-<UTC timestamp>.dump`, verifies it with
   `pg_restore --list` inside the db container, uploads it to

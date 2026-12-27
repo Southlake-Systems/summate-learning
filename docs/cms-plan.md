@@ -219,7 +219,7 @@ Each phase is its own pull request and leaves the site working.
 **4. Launch.** Staging run with real staff, deployment files, automated backups with a tested restore, error alerts, a short staff guide. Then remove the old admin and tables.
 *Done when:* staff complete five tasks unaided: move a date, open Batch 2, fill a batch, run a scheduled banner, close a job.
 
-**5. Later.** Move blogs, FAQs, leadership, faculty and testimonials into the same admin. Bring applications in-house so confirmed seats are counted automatically.
+**5. Later.** Blogs have moved. Move FAQs, leadership, faculty and testimonials into the same admin. Bring applications in-house so confirmed seats are counted automatically.
 
 Opening a new batch then takes three steps: create the intake, select courses and modes (seats are prefilled), publish.
 

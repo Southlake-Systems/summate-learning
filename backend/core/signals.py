@@ -13,11 +13,12 @@ def log_settings(instance, created, raw=False, **kwargs):
 
 
 def connect():
+    from blog.models import BlogPost
     from careers.models import Department, JobOpening, Office
     from courses.models import Course, CourseBatch, CourseCategory
     from sitecontent.models import AnnouncementBanner, PromoBanner, SiteSetting
 
-    drafted = (Course, CourseBatch, JobOpening, AnnouncementBanner, PromoBanner)
+    drafted = (Course, CourseBatch, JobOpening, BlogPost, AnnouncementBanner, PromoBanner)
     plain = (CourseCategory, Department, Office, SiteSetting)
     for model in drafted:
         published.connect(refresh_website, sender=model)

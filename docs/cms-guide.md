@@ -58,6 +58,14 @@ Type these in course, banner and fee text, and the website fills them in: `{batc
 
 A job leaves the website and Google after its **last day to apply**. Extend the date to keep it up. Choose **Always remote** only when the job stays fully remote.
 
+## Blog
+
+Blog → Add blog post. Fill in the title, summary and post, then Publish.
+
+- **Post:** leave an empty line between paragraphs. `## ` starts a heading, `- ` a bullet, `1. ` a numbered list and `> ` a quote. Write `**bold**` and `[link text](https://example.com)`.
+- **Cover image:** a link to an image. Without one, the card shows the title's first letter.
+- **Date shown:** what readers see, and the order of the posts. It doesn't delay a post. To publish later, set a "go live" time.
+
 ## Site settings
 
 Phone, WhatsApp, emails, address, social links and the application, waitlist and Circle forms. Each is typed once and used everywhere.
@@ -66,7 +74,7 @@ Phone, WhatsApp, emails, address, social links and the application, waitlist and
 
 | Role | Can change |
 | --- | --- |
-| Marketing | Courses, banners, site settings. Can view batches |
+| Marketing | Courses, blog, banners, site settings. Can view batches |
 | Admissions | Batches. Can view courses |
 | Hiring | Jobs, departments, offices |
 | Owner | Everything, including people: Settings → Users |

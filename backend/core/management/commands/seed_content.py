@@ -9,6 +9,7 @@ import json
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
+from django.core.management import call_command
 from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.utils import timezone
@@ -43,6 +44,7 @@ class Command(BaseCommand):
             self.course(order, course, data["batch"])
         self.jobs(data["jobs"], data["office"])
         self.banners(data)
+        call_command("import_blog", stdout=self.stdout)
         self.stdout.write(self.style.SUCCESS("Starting content is loaded."))
 
     def site(self, values):
