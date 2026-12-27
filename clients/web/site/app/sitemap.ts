@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { leadership } from "@/lib/pageContent";
-import { getCourses, getJobs } from "@/lib/content";
-import { getPublishedPosts } from "@/lib/blogs";
+import { getCourses, getJobs, getPosts } from "@/lib/content";
 import { SITE_URL } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -24,8 +23,7 @@ const STATIC_ROUTES = [
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
-  const posts = await getPublishedPosts();
-  const [courses, jobs] = await Promise.all([getCourses(), getJobs()]);
+  const [courses, jobs, posts] = await Promise.all([getCourses(), getJobs(), getPosts()]);
 
   return [
     ...STATIC_ROUTES.map((path) => ({

@@ -3,6 +3,7 @@ from io import StringIO
 
 from django.core.management import call_command
 
+from blog.models import BlogPost
 from careers.models import JobOpening
 from core.management.commands.seed_content import SEED_FILE
 from courses.models import Course, CourseBatch, CourseDelivery
@@ -12,7 +13,7 @@ from .base import FDE, ContentTestCase
 
 class StartingContentTests(ContentTestCase):
     def test_every_record_passes_its_own_rules(self):
-        for model in (Course, CourseDelivery, CourseBatch, JobOpening):
+        for model in (Course, CourseDelivery, CourseBatch, JobOpening, BlogPost):
             for item in model.objects.all():
                 with self.subTest(item=str(item)):
                     item.full_clean()
@@ -20,7 +21,7 @@ class StartingContentTests(ContentTestCase):
     def test_loading_again_keeps_staff_edits(self):
         Course.objects.filter(pk=self.fde.pk).update(tagline="Edited by staff")
         CourseBatch.objects.filter(pk=self.offline.pk).update(seats_total=12)
-        before = {model: model.objects.count() for model in (Course, CourseBatch, CourseDelivery, JobOpening)}
+        before = {model: model.objects.count() for model in (Course, CourseBatch, CourseDelivery, JobOpening, BlogPost)}
         call_command("seed_content", stdout=StringIO())
         self.fde.refresh_from_db()
         self.offline.refresh_from_db()

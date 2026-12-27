@@ -14,11 +14,12 @@ def model_permissions(label, *actions):
 
 EDIT = ("add", "change", "publish")
 ROLES = {
-    # Courses, banners and the site's own details.
+    # Courses, the blog, banners and the site's own details.
     "Marketing": [
         *model_permissions("courses.course", *EDIT),
         *model_permissions("courses.coursecategory", "add", "change"),
         *model_permissions("courses.coursebatch", "view"),
+        *model_permissions("blog.blogpost", *EDIT, "delete"),
         *model_permissions("sitecontent.announcementbanner", *EDIT, "delete"),
         *model_permissions("sitecontent.promobanner", *EDIT, "delete"),
         *model_permissions("sitecontent.sitesetting", "change"),

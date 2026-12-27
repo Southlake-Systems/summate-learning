@@ -35,7 +35,6 @@ WORKDIR /app
 COPY --from=build /app/.next/standalone ./
 COPY --from=build /app/.next/static ./.next/static
 COPY --from=build /app/public ./public
-COPY --from=build /app/data ./data
 COPY docker/entrypoint-secret-shim /usr/local/bin/entrypoint-secret-shim
 RUN chmod 0755 /usr/local/bin/entrypoint-secret-shim \
     && chown -R nodeapp:nodeapp /app

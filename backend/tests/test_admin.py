@@ -7,6 +7,7 @@ from django.test import override_settings
 from django.utils import timezone
 from wagtail.test.utils.form_data import nested_form_data
 
+from blog.models import BlogPost
 from careers.models import JobOpening
 from core.dashboard import attention_items
 from core.models import PreviewPayload
@@ -35,7 +36,7 @@ class AdminTests(ContentTestCase):
 
     def test_every_screen_opens(self):
         self.sign_in()
-        models = (Course, CourseBatch, JobOpening, AnnouncementBanner, PromoBanner)
+        models = (Course, CourseBatch, JobOpening, BlogPost, AnnouncementBanner, PromoBanner)
         paths = ["/cms/", "/cms/settings/sitecontent/sitesetting/%d/" % SiteSetting.load().pk, "/cms/reports/site-history/"]
         for model in models:
             paths += [url(model, "list"), url(model, "add"), url(model, "edit", model.objects.first().pk)]
@@ -105,9 +106,9 @@ class AdminTests(ContentTestCase):
 
     def test_roles_only_reach_their_own_work(self):
         reach = {
-            "Marketing": {Course: True, AnnouncementBanner: True, JobOpening: False, CourseBatch: False},
+            "Marketing": {Course: True, AnnouncementBanner: True, BlogPost: True, JobOpening: False, CourseBatch: False},
             "Admissions": {CourseBatch: True, Course: False, JobOpening: False, AnnouncementBanner: False},
-            "Hiring": {JobOpening: True, Course: False, CourseBatch: False, AnnouncementBanner: False},
+            "Hiring": {JobOpening: True, BlogPost: False, Course: False, CourseBatch: False, AnnouncementBanner: False},
         }
         for role, models in reach.items():
             self.sign_in(role)

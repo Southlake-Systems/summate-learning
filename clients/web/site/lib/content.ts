@@ -91,6 +91,19 @@ export type JobOpening = {
   competencies: string[];
 };
 
+export type BlogPost = {
+  slug: string;
+  title: string;
+  excerpt: string;
+  /** Markdown, drawn by BlogBody. */
+  content: string;
+  coverImage: string;
+  author: string;
+  tags: string[];
+  publishedAt: string;
+  updatedAt: string;
+};
+
 export const getSite = cache(async () => {
   const data = await api<SiteData>("/site/");
   if (!data) throw new Error("The CMS has no site settings.");
@@ -109,9 +122,17 @@ export const getJob = cache(
   async (slug: string) => (await api<{ job: JobOpening }>(`/careers/${encodeURIComponent(slug)}/`))?.job ?? null
 );
 
+/** Published posts, newest first. */
+export const getPosts = cache(async () => (await api<{ posts: BlogPost[] }>("/blog/"))?.posts ?? []);
+
+export const getPost = cache(
+  async (slug: string) => (await api<{ post: BlogPost }>(`/blog/${encodeURIComponent(slug)}/`))?.post ?? null
+);
+
 export type Preview =
   | { kind: "course"; payload: CoursePage }
   | { kind: "job"; payload: JobOpening }
+  | { kind: "post"; payload: BlogPost }
   | { kind: "announcement"; payload: NonNullable<SiteData["banners"]["announcement"]> }
   | { kind: "promo"; payload: NonNullable<SiteData["banners"]["promo"]> };
 

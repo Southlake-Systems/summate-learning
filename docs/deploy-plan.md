@@ -18,6 +18,8 @@ Already done: GitHub Environment `Production` exists and holds
 confirmed decisions are `cms.summatelearning.com` for the admin, env-based
 superuser creation, and S3 for backups.
 
+> **Superseded:** the blog now lives in the CMS database. The S3 blog bucket, its IAM user and `BLOG_ADMIN_PASSWORD` below are no longer used. See `deploy/README.md`.
+
 ## 1. What Summate runs today
 
 Two services and one database:
@@ -334,7 +336,7 @@ for local development only.
   `https://cms.summatelearning.com/health/`; deploy fails if healthchecks
   don't pass (`--wait`). Optional later: Sentry / error alerts.
 
-### 3.8 Blog S3 bucket and IAM policies
+### 3.8 Blog S3 bucket and IAM policies (no longer used)
 
 Bucket: `summate-learning-blogs` (region `ap-south-1`), object key
 `blog/posts.json`. Bucket settings: **Block all public access** on, Object

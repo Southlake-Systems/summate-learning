@@ -30,6 +30,7 @@ INSTALLED_APPS = [
     "sitecontent",
     "courses",
     "careers",
+    "blog",
     "wagtail.contrib.settings",
     "wagtail.users",
     "wagtail.snippets",

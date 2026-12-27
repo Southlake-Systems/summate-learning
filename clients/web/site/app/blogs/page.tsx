@@ -4,10 +4,10 @@ import { ArrowUpRight, PenLine } from "lucide-react";
 import { PageShell, PageHero, Section, CtaBand } from "@/components/site/Page";
 import BlogCard from "@/components/blog/BlogCard";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { getPublishedPosts } from "@/lib/blogs";
+import { getPosts } from "@/lib/content";
 import { pageMeta, SITE_URL } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata: Metadata = pageMeta({
   title: "Blog — Notes on learning and building",
@@ -17,7 +17,7 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default async function BlogsPage() {
-  const posts = await getPublishedPosts();
+  const posts = await getPosts();
   const [featured, ...rest] = posts;
 
   const blogSchema = {
@@ -98,7 +98,7 @@ export default async function BlogsPage() {
             {rest.length > 0 && (
               <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {rest.map((post) => (
-                  <BlogCard key={post.id} post={post} />
+                  <BlogCard key={post.slug} post={post} />
                 ))}
               </div>
             )}

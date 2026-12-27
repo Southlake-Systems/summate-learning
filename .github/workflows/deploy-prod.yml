@@ -52,16 +52,12 @@ jobs:
           VARS_JSON: ${{ toJSON(vars) }}
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
           SECRET_KEY: ${{ secrets.SECRET_KEY }}
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
-          BLOG_ADMIN_PASSWORD: ${{ secrets.BLOG_ADMIN_PASSWORD }}
           DJANGO_SUPERUSER_PASSWORD: ${{ secrets.DJANGO_SUPERUSER_PASSWORD }}
         run: |
           set -euo pipefail
           umask 077
-          for v in DB_PASSWORD SECRET_KEY AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY \
-                   REVALIDATE_SECRET BLOG_ADMIN_PASSWORD; do
+          for v in DB_PASSWORD SECRET_KEY REVALIDATE_SECRET; do
             if [ -z "${!v:-}" ]; then echo "::error::$v is not set in the Production environment"; exit 1; fi
           done
 
@@ -90,8 +86,7 @@ jobs:
           }
           # Every secret referenced by docker-compose.yml must be written,
           # even when empty (the shims skip empty files).
-          for v in DB_PASSWORD SECRET_KEY AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY \
-                   REVALIDATE_SECRET BLOG_ADMIN_PASSWORD DJANGO_SUPERUSER_PASSWORD; do
+          for v in DB_PASSWORD SECRET_KEY REVALIDATE_SECRET DJANGO_SUPERUSER_PASSWORD; do
             write_secret "$(printf '%s' "$v" | tr 'A-Z' 'a-z')" "${!v:-}"
           done
 
