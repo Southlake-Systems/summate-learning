@@ -63,7 +63,8 @@ A job leaves the website and Google after its **last day to apply**. Extend the 
 Blog → Add blog post. Fill in the title, summary and post, then Publish.
 
 - **Post:** leave an empty line between paragraphs. `## ` starts a heading, `- ` a bullet, `1. ` a numbered list and `> ` a quote. Write `**bold**` and `[link text](https://example.com)`.
-- **Cover image:** a link to an image. Without one, the card shows the title's first letter.
+- **Upload a cover image:** choose or upload an image from the library. Without one, the card shows the title's first letter.
+- **Author profile link:** where clicking the author's name goes. Leave it empty to show the name as plain text.
 - **Date shown:** what readers see, and the order of the posts. It doesn't delay a post. To publish later, set a "go live" time.
 
 ## Site settings

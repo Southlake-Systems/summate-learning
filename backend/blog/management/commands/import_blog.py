@@ -54,6 +54,7 @@ class Command(BaseCommand):
         post.body = data["content"]
         post.cover_image = data.get("coverImage", "")
         post.author = data.get("author") or "Summate Learning"
+        post.author_link = data.get("authorLink", "")
         post.tags = data.get("tags", [])
         post.published_on = shown.date()  # The old site showed this date in UTC.
         post.live, post.has_unpublished_changes = live, not live

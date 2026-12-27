@@ -25,11 +25,22 @@ class BlogPost(WebsitePreview, PreviewableMixin, DraftStateMixin, RevisionMixin,
     excerpt = models.TextField("summary", max_length=400, help_text="One or two sentences. Shown on the blog page and in Google.")
     # The website draws this small set of Markdown itself, so a post can never inject HTML.
     body = models.TextField("post", help_text=BODY_HELP)
+    cover_upload = models.ForeignKey(
+        "wagtailimages.Image", verbose_name="upload a cover image", null=True, blank=True, on_delete=models.SET_NULL, related_name="+",
+        help_text="Upload or choose an image. Without one, the card shows the title's first letter.",
+    )
+    # Legacy links from the imported blog. Kept so existing posts keep their image;
+    # editors now upload an image instead.
     cover_image = models.CharField(
-        max_length=500, blank=True, help_text="A full image link, or a path on the website such as /hero_right.webp.",
+        "cover image link", max_length=500, blank=True,
+        help_text="Legacy cover image link. Not editable in the admin.",
         validators=[RegexValidator(r"^(https?://|/)[^\s\"\\]+$", "Start with https:// or /, with no spaces or quotes.")],
     )
     author = models.CharField(max_length=100, default="Summate Learning")
+    author_link = models.URLField(
+        "author profile link", max_length=500, blank=True,
+        help_text="Where clicking the author's name goes. Leave empty to show the name as plain text.",
+    )
     published_on = models.DateField(
         "date shown", default=timezone.localdate, help_text="Also sets the order, newest first. To publish later, set a schedule instead.",
     )
@@ -42,7 +53,8 @@ class BlogPost(WebsitePreview, PreviewableMixin, DraftStateMixin, RevisionMixin,
         MultiFieldPanel([FieldPanel("title"), FieldPanel("excerpt"), FieldPanel("body")], heading="Post"),
         MultiFieldPanel([
             FieldRowPanel([FieldPanel("author"), FieldPanel("published_on")]),
-            FieldPanel("cover_image"),
+            FieldPanel("author_link"),
+            FieldPanel("cover_upload"),
             FieldPanel("tags"),
             FieldPanel("slug"),
         ], heading="Details"),

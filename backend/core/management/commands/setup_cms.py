@@ -3,6 +3,7 @@
 from django.contrib.auth.models import Group, Permission
 from django.core.management import call_command
 from django.core.management.base import BaseCommand
+from wagtail.models import Collection, GroupCollectionPermission
 
 ACCESS = "wagtailadmin.access_admin"
 
@@ -35,6 +36,10 @@ ROLES = {
         *model_permissions("careers.office", "add", "change"),
     ],
 }
+# Wagtail's image library checks collection permissions, not just model ones.
+COLLECTION_ROLES = {
+    "Marketing": model_permissions("wagtailimages.image", "add", "change", "choose"),
+}
 
 
 class Command(BaseCommand):
@@ -51,6 +56,13 @@ class Command(BaseCommand):
             if missing:
                 self.stderr.write(f"{name}: unknown permissions {', '.join(missing)}")
             group.permissions.set([found[w] for w in (*wanted, ACCESS) if w in found])
+        for name, wanted in COLLECTION_ROLES.items():
+            group = Group.objects.get(name=name)
+            root = Collection.get_first_root_node()
+            for label in wanted:
+                app, codename = label.split(".")
+                permission = Permission.objects.get(content_type__app_label=app, codename=codename)
+                GroupCollectionPermission.objects.get_or_create(group=group, collection=root, permission=permission)
         # Wagtail makes these for its own pages, which this site doesn't use.
         Group.objects.filter(name__in=["Editors", "Moderators"], user__isnull=True).delete()
         # So Wagtail knows which records are in use before anyone deletes one.

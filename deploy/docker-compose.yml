@@ -90,6 +90,8 @@ services:
       GUNICORN_TIMEOUT: ${GUNICORN_TIMEOUT:-60}
       DJANGO_SUPERUSER_USERNAME: ${DJANGO_SUPERUSER_USERNAME:-admin}
       DJANGO_SUPERUSER_EMAIL: ${DJANGO_SUPERUSER_EMAIL:-}
+    volumes:
+      - media:/app/media
     secrets:
       - db_password
       - secret_key
@@ -189,5 +191,6 @@ networks:
 
 volumes:
   pgdata:
+  media:
   caddy_data:
   caddy_config:
