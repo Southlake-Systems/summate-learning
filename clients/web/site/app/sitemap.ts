@@ -9,6 +9,7 @@ const STATIC_ROUTES = [
   "/",
   "/about",
   "/courses",
+  "/placement",
   "/faculty",
   "/leadership",
   "/founder",

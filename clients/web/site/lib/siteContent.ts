@@ -22,6 +22,7 @@ export const nav: {
 } = {
   links: [
     { label: "Courses", href: "/courses" },
+    { label: "Placement", href: "/placement" },
     { label: "Blog", href: "/blogs" },
     { label: "Summate Circle", href: "/circle" },
     {
@@ -484,6 +485,7 @@ export const footer = {
         { label: "Leadership", href: "/leadership" },
         { label: "Managing Director", href: "/founder" },
         { label: "Faculty & Mentors", href: "/faculty" },
+        { label: "Placement", href: "/placement" },
         { label: "Careers", href: "/careers" },
       ],
     },

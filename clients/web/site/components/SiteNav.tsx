@@ -85,15 +85,15 @@ export default function SiteNav() {
             width={200}
             height={52}
             priority
-            className="h-[50px] w-auto object-contain transition-transform duration-200 group-hover:scale-[1.015]"
+            className="h-[42px] w-auto object-contain transition-transform duration-200 group-hover:scale-[1.015] xl:h-[50px]"
           />
         </Link>
 
         {/* Desktop navigation */}
-        <nav ref={navRef} className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
+        <nav ref={navRef} className="hidden items-center gap-0.5 lg:flex xl:gap-1" aria-label="Primary navigation">
           {nav.links.map((link) => {
             const active = isActive(pathname, link);
-            const base = `relative inline-flex min-h-11 items-center gap-1 rounded-full px-3.5 py-2 text-[14px] font-semibold transition-colors duration-200 ${
+            const base = `relative inline-flex min-h-11 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-semibold transition-colors duration-200 xl:px-3.5 xl:text-[14px] ${
               active ? "text-[#1C5E6E]" : "text-[#2A444A] hover:text-[#0F2A31]"
             }`;
 
@@ -177,7 +177,7 @@ export default function SiteNav() {
 
           <Link
             href={apply.href}
-            className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F2A93B] px-5 py-2.5 text-[14px] font-semibold text-[#0F2A31] transition-colors duration-200 hover:bg-[#D98A1F] hover:text-[#0F2A31]"
+            className="group inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full bg-[#F2A93B] px-4 py-2.5 text-[13px] font-semibold text-[#0F2A31] transition-colors duration-200 hover:bg-[#D98A1F] hover:text-[#0F2A31] xl:px-5 xl:text-[14px]"
           >
             {applyLabel}
             <Icon
