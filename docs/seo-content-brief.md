@@ -69,7 +69,7 @@ Word target: 1,000–1,200.
 - Exact business name: Summate Learning LLP
 - Category: Educational institution / Training centre
 - Address: 43/1574, Suite No. 053, Calm Workspaces, Kochappilly Road, Palarivattom, Ernakulam, Kerala 682025
-- Phone: +91 92928 38222
+- Phone: +91 92072 77700
 - Description: 750 characters, same wording as the homepage answer.
 - 10 Q&As pre-written by the content team (fees, format, who it's for, location, online access).
 - 5–10 real reviews before promoting the profile.

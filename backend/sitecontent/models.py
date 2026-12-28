@@ -13,7 +13,7 @@ from core.live_text import HELP as LIVE_HELP
 from core.live_text import check_live_text, validate_live_text
 from core.previews import WebsitePreview
 
-phone_validator = RegexValidator(r"^\+\d[\d ]{8,16}$", "Start with the country code, such as +91 92928 38222.")
+phone_validator = RegexValidator(r"^\+\d[\d ]{8,16}$", "Start with the country code, such as +91 92072 77700.")
 
 
 class SiteSetting(BaseGenericSetting):
